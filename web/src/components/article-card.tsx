@@ -6,7 +6,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArticlePhoto, isAiImage, photoCreditText, primaryPhoto } from "./article-photo";
+import { ArticlePhoto, photoCreditText, primaryPhoto } from "./article-photo";
 import { MapPin } from "lucide-react";
 import type { Article } from "@/lib/types";
 import { formatDateWIB, formatViews } from "@/lib/format";
@@ -80,7 +80,6 @@ export function ArticleGallery({ article }: { article: Article }) {
         <ArticlePhoto article={article} sizes="(max-width: 768px) 100vw, 768px" priority className="object-cover" />
       </div>
       <figcaption className="px-4 py-2 text-xs text-muted">
-        {isAiImage(first) && <span className="mr-1 rounded bg-surface-alt px-1.5 py-0.5 font-semibold text-ink">Ilustrasi AI</span>}
         {caption}
         {first.credit_url && (
           <>

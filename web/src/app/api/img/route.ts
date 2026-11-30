@@ -24,7 +24,7 @@ const MAX_BYTES = 20_000_000;
 function fail(status: number) {
   return new Response(null, {
     status,
-    headers: { "Cache-Control": "public, max-age=300, s-maxage=3600" },
+    headers: { "Cache-Control": "public, max-age=300, s-maxage=600" },
   });
 }
 
@@ -53,7 +53,7 @@ export async function GET(req: Request) {
   }
 
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 12000);
+  const timer = setTimeout(() => ctrl.abort(), 6000);
   try {
     const res = await fetch(target, {
       signal: ctrl.signal,

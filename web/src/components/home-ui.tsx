@@ -4,24 +4,17 @@
 // milik iTAP. Placeholder tetap jujur: tidak menebak/mengarang foto.
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { CHANNEL_STYLE } from "@/lib/channel-style";
-import { articleIllustration } from "@/lib/illustrations";
+import { ArticlePhoto } from "@/components/article-photo";
 import type { Article } from "@/lib/types";
 import { formatDateWIB, formatViews } from "@/lib/format";
 import { channelLabel } from "@/lib/labels";
 import { useLanguage } from "@/components/language-provider";
 
 function Photo({ article, sizes, priority }: { article: Article; sizes: string; size?: "sm" | "md"; dark?: boolean; priority?: boolean }) {
-  const g = article.gallery[0];
-  if (g?.url) {
-    return <Image src={g.url} alt={g.alt} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />;
-  }
-  // Belum ada foto asli -> ilustrasi kanal (bukan foto peristiwa; alt jujur).
-  const ill = articleIllustration(article);
-  return <Image src={ill.src} alt={ill.alt} fill sizes={sizes} priority={priority} className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" data-illustration="true" />;
+  return <ArticlePhoto article={article} sizes={sizes} priority={priority} showAiBadge={!sizes.startsWith("72")} />;
 }
 
 
@@ -70,6 +63,7 @@ export function RowCard({ article, rank }: { article: Article; rank?: number }) 
         <div className="flex flex-1 flex-col p-4">
           <p className={`text-[11px] font-bold uppercase tracking-widest ${st.text}`}>{channelLabel(article.channel, lang)}</p>
           <h3 className="mt-1 line-clamp-3 text-base font-bold leading-snug text-ink group-hover:text-accent group-hover:underline">{article.title_id}</h3>
+          {article.body_id[0] && <p className="mt-1 line-clamp-2 text-xs text-muted">{article.body_id[0]}</p>}
           <p className="mt-auto flex items-center gap-1 pt-3 text-xs text-muted">
             <MapPin className="size-3 shrink-0" aria-hidden="true" />
             <span className="truncate">{formatDateWIB(article.published_at, lang)} · {article.location_name}</span>

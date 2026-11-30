@@ -12,8 +12,9 @@ const csp = [
   "default-src 'self'",
   isDev ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'" : "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
-  // https: = foto milik media sumber pada kartu berita agregasi (dimuat
-  // langsung dari situs penerbit tanpa referrer, dengan kredit).
+  // Foto media sumber dilayani lewat proxy /api/img (self); https: tetap
+  // diizinkan karena proxy mengalihkan (302) ke situs penerbit yang
+  // memblokir fetch server.
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "media-src 'self' blob:",

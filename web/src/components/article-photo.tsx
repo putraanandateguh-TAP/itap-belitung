@@ -5,7 +5,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Article, GalleryItem } from "@/lib/types";
 import { articleIllustration } from "@/lib/illustrations";
 
@@ -34,6 +34,20 @@ export function AiBadge({ className = "", label = "Ilustrasi AI" }: { className?
   );
 }
 
+/** Foto media sumber dilayani lewat proxy+cache iTAP (/api/img) supaya
+ * tidak kena proteksi hotlink dan ukurannya ringan di HP. */
+export function proxied(url: string, sizes = "640px"): string {
+  const fixed = /^(\d+)px$/.exec(sizes.trim());
+  let w = 640;
+  if (fixed) {
+    const px = Number(fixed[1]);
+    w = px <= 120 ? 320 : px <= 300 ? 480 : px <= 640 ? 640 : 960;
+  } else if (sizes.includes("100vw") && !sizes.includes("50vw")) {
+    w = 960;
+  }
+  return `/api/img?u=${encodeURIComponent(url.replace(/^http:\/\//, "https://"))}&w=${w}`;
+}
+
 /** Mengisi kontainer ber-`relative` (pakai `fill`). */
 export function ArticlePhoto({
   article,
@@ -50,13 +64,21 @@ export function ArticlePhoto({
 }) {
   const g = primaryPhoto(article);
   const [failed, setFailed] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  // Gambar bisa gagal sebelum hidrasi (onError React belum terpasang):
+  // cek ulang setelah mount supaya tetap jatuh ke ilustrasi.
+  useEffect(() => {
+    const el = imgRef.current;
+    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
+  }, []);
   const ill = articleIllustration(article);
 
   if (g?.url && !failed && isRemote(g)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- foto milik media sumber, dimuat dari situs aslinya
       <img
-        src={g.url.replace(/^http:\/\//, "https://")}
+        ref={imgRef}
+        src={proxied(g.url, sizes)}
         alt={g.alt}
         loading={priority ? "eager" : "lazy"}
         referrerPolicy="no-referrer"

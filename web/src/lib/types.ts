@@ -3,6 +3,21 @@
 
 export type Channel = "berita" | "kuliner" | "wisata" | "sejarah" | "budaya" | "legenda";
 
+/** Foto/ilustrasi artikel. `ai` = ilustrasi buatan AI (wajib berlabel
+ * "Ilustrasi AI"); `remote` = gambar milik media sumber (agregasi berita),
+ * ditampilkan langsung dari situs aslinya dengan kredit; `credit` +
+ * `credit_url` = pemilik foto & halaman lisensinya (mis. Wikimedia Commons). */
+export type GalleryItem = {
+  alt: string;
+  caption: string;
+  url?: string | null;
+  credit?: string;
+  credit_url?: string;
+  license?: string;
+  ai?: boolean;
+  remote?: boolean;
+};
+
 export type ArticleStatus = "draft" | "review" | "published" | "unpublished" | "returned";
 
 export interface Category {
@@ -25,7 +40,7 @@ export interface Article {
   body_en: string[] | null;
   /** Galeri: tiap item boleh membawa URL foto publik (Storage
    * article-images). Tanpa url, komponen merender placeholder jujur. */
-  gallery: { alt: string; caption: string; url?: string }[];
+  gallery: GalleryItem[];
   location_name: string;
   location_lat: number | null;
   location_lng: number | null;

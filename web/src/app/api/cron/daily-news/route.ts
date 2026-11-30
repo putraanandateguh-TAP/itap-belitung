@@ -20,17 +20,24 @@
 //   13 artikel kabar lama body-nya kosong sehingga pengunjung tidak bisa
 //   membaca apa pun di iTAP; artikel agregasi baru tidak boleh kosong lagi.
 //   published_at = tanggal RSS.
+// - Pengayaan 30 Nov 2026 (lib/news-enrich): tautan Google News didekode
+//   ke URL asli; og:description jadi deskripsi singkat (paragraf 1) dan
+//   og:image jadi thumbnail berkredit media (dimuat dari situs penerbit).
+//   source_url = URL asli bila berhasil didekode. Gagal -> deskripsi RSS
+//   + ilustrasi kanal Belitung. Tiap jalan juga melengkapi maks
+//   BACKFILL_MAX artikel agregasi lama yang galerinya masih kosong.
 // - Hanya item <= 7 hari terakhir yang diambil.
 // - author_id = profil superadmin (dipilih saat jalan); bila tidak ada,
 //   job GAGAL terlihat — jangan karang UUID penulis.
 // - Bila RSS mati / bentuk berubah: job gagal terlihat (console.error +
 //   results "gagal: ..."), artikel lama tetap tampil.
 import { NextResponse } from "next/server";
-import { and, asc, eq, isNotNull } from "drizzle-orm";
+import { and, asc, desc, eq, isNotNull, sql } from "drizzle-orm";
 import { cronAuth } from "@/lib/cron-auth";
 import { getDb, isDbConfigured } from "@/lib/db";
 import * as t from "@/lib/db/schema";
-import { fetchText, parseRss, slugify, todayWIB, urlHash8 } from "@/lib/market-parse";
+import { fetchText, parseRss, slugify, todayWIB, urlHash8, type RssItem } from "@/lib/market-parse";
+import { enrichNewsLink, mapLimit, newsBodyAndGallery } from "@/lib/news-enrich";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -38,6 +45,7 @@ export const maxDuration = 60;
 const FEED_URL = "https://news.google.com/rss/search?q=Belitung&hl=id&gl=ID&ceid=ID:id";
 const MAX_NEW = 10;
 const MAX_AGE_DAYS = 7;
+const BACKFILL_MAX = 8;
 
 export async function GET(req: Request) {
   const denied = cronAuth(req);
@@ -114,8 +122,9 @@ export async function GET(req: Request) {
   let inserted = 0;
   let skippedDuplicate = 0;
   let skippedOld = 0;
+  const candidates: { item: RssItem; title: string; slug: string }[] = [];
   for (const item of items) {
-    if (inserted >= MAX_NEW) break;
+    if (candidates.length >= MAX_NEW) break;
     if (!item.pubDate || item.pubDate.getTime() < cutoff) {
       skippedOld++;
       continue;
@@ -131,20 +140,30 @@ export async function GET(req: Request) {
     if (title.endsWith(suffix)) title = title.slice(0, -suffix.length).trim();
     if (!title) continue;
     let slug = slugify(title);
-    if (knownSlugs.has(slug)) slug = `${slug}-${urlHash8(item.link)}`;
+    // Judul sama = berita sama (source_url lama bisa sudah URL asli).
     if (knownSlugs.has(slug)) {
       skippedDuplicate++;
       continue;
     }
-    // Deskripsi RSS jadi paragraf pertama body agar halaman artikel
-    // agregasi tidak kosong. Deskripsi Google News hanya cuplikan — bukan
-    // isi penuh — jadi banner agregasi + tombol "Baca di <sumber>" tetap
-    // ditampilkan di halaman artikel. Bila deskripsi kosong, body tetap
-    // "" (perilaku lama) supaya job tidak gagal karena satu item.
-    const desc = (item.description || "").replace(/\s+/g, " ").trim();
-    const bodyId = desc
-      ? `${desc}\n\nCatatan redaksi: ringkasan ini adalah cuplikan dari ${item.source}; baca versi lengkapnya melalui tautan sumber di halaman ini.`
-      : "";
+    if (candidates.some((c) => c.slug === slug)) slug = `${slug}-${urlHash8(item.link)}`;
+    candidates.push({ item, title, slug });
+  }
+
+  // Pengayaan paralel (dekode Google News + og meta); gagal -> fallback.
+  const enriched = await mapLimit(candidates, 3, (c) =>
+    enrichNewsLink(c.item.link, c.title).catch(() => ({ realUrl: null, description: null, image: null })),
+  );
+  let withImage = 0;
+  for (let i = 0; i < candidates.length; i++) {
+    const { item, title, slug } = candidates[i];
+    const e = enriched[i];
+    const sourceUrl = e.realUrl ?? item.link;
+    if (knownUrls.has(sourceUrl)) {
+      skippedDuplicate++;
+      continue;
+    }
+    const { bodyId, gallery } = newsBodyAndGallery(e, title, item.source, item.description);
+    if (e.image) withImage++;
     await db
       .insert(t.articles)
       .values({
@@ -156,25 +175,52 @@ export async function GET(req: Request) {
         titleEn: null,
         bodyId,
         bodyEn: null,
-        gallery: [],
+        gallery,
         locationName: "Belitung",
         locationLat: null,
         locationLng: null,
         source: item.source,
-        sourceUrl: item.link,
+        sourceUrl,
         external: true,
         status: "published",
         publishedAt: item.pubDate,
         views: 0,
       })
       .onConflictDoNothing();
-    knownUrls.add(item.link);
+    knownUrls.add(sourceUrl);
     knownSlugs.add(slug);
     inserted++;
   }
 
+  // Lengkapi artikel agregasi lama yang belum punya deskripsi/thumbnail.
+  let backfilled = 0;
+  try {
+    const old = await db
+      .select({ id: t.articles.id, titleId: t.articles.titleId, source: t.articles.source, sourceUrl: t.articles.sourceUrl })
+      .from(t.articles)
+      .where(and(eq(t.articles.channel, "berita"), eq(t.articles.external, true), sql`${t.articles.gallery} = '[]'::jsonb`, isNotNull(t.articles.sourceUrl)))
+      .orderBy(desc(t.articles.publishedAt))
+      .limit(BACKFILL_MAX);
+    const res = await mapLimit(old, 3, (r) =>
+      enrichNewsLink(r.sourceUrl as string, r.titleId).catch(() => ({ realUrl: null, description: null, image: null })),
+    );
+    for (let i = 0; i < old.length; i++) {
+      const r = old[i];
+      const e = res[i];
+      if (!e.realUrl) continue; // coba lagi besok
+      const { bodyId, gallery } = newsBodyAndGallery(e, r.titleId, r.source ?? "media sumber");
+      await db
+        .update(t.articles)
+        .set({ gallery, ...(e.description ? { bodyId } : {}), ...(e.realUrl ? { sourceUrl: e.realUrl } : {}) })
+        .where(eq(t.articles.id, r.id));
+      backfilled++;
+    }
+  } catch (err) {
+    console.error("[daily-news] backfill gagal (artikel baru tetap masuk):", err);
+  }
+
   const results = {
-    berita: `ok: ${inserted} baru dari ${items.length} item RSS (${skippedDuplicate} duplikat dilewati, ${skippedOld} lebih tua dari ${MAX_AGE_DAYS} hari dilewati)`,
+    berita: `ok: ${inserted} baru (${withImage} berfoto) dari ${items.length} item RSS (${skippedDuplicate} duplikat dilewati, ${skippedOld} lebih tua dari ${MAX_AGE_DAYS} hari dilewati); ${backfilled} artikel lama dilengkapi`,
   };
   console.log("[daily-news]", JSON.stringify({ date: today, results }));
   return NextResponse.json({ ok: true, date: today, results });

@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = await getArticle(slug);
   if (!article || article.status !== "published") return { title: "Artikel tidak ditemukan" };
-  const ogImage = article.gallery.find((g) => g.url)?.url ?? "/og.png";
+  const ogImage = article.gallery.find((g) => g.url && !g.remote)?.url ?? "/og.png";
   return {
     title: article.title_id,
     description: article.body_id[0]?.slice(0, 160) ?? article.title_id,
@@ -50,7 +50,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const [related, comments, categoryNameValue] = await Promise.all([getRelated(slug), listComments(slug), categoryName(article.category_id, lang)]);
 
   const base = siteUrl();
-  const heroUrl = article.gallery.find((g) => g.url)?.url;
+  const heroRaw = article.gallery.find((g) => g.url && !g.remote)?.url;
+  const heroUrl = heroRaw ? (heroRaw.startsWith("/") ? `${base}${heroRaw}` : heroRaw) : undefined;
   return (
     <article className="mx-auto max-w-3xl py-8">
       <JsonLd

@@ -4,6 +4,8 @@
 // Gagal di langkah mana pun -> null (artikel tetap tampil dengan ilustrasi
 // kanal Belitung), job tidak ikut gagal. Tidak ada kunci/rahasia di sini.
 
+import { cleanText } from "@/lib/text-clean";
+
 const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36";
 
@@ -56,24 +58,12 @@ export async function resolveGoogleNews(url: string): Promise<string | null> {
   }
 }
 
-function decodeEntities(s: string): string {
-  return s
-    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&quot;/g, '"')
-    .replace(/&apos;|&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&");
-}
-
 function meta(html: string, names: string[]): string | null {
   for (const n of names) {
     const a = new RegExp(`<meta[^>]+(?:property|name)=["']${n}["'][^>]*content=["']([^"']+)`, "i").exec(html);
     const b = new RegExp(`<meta[^>]+content=["']([^"']+)["'][^>]*(?:property|name)=["']${n}["']`, "i").exec(html);
     const v = (a ?? b)?.[1];
-    if (v) return decodeEntities(v).trim();
+    if (v) return cleanText(v);
   }
   return null;
 }
@@ -82,10 +72,12 @@ function meta(html: string, names: string[]): string | null {
  * rapi <= maxLen di batas kalimat. null bila terlalu pendek / sama judul. */
 export function cleanDescription(raw: string | null, title: string, maxLen = 300): string | null {
   if (!raw) return null;
-  let d = raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  let d = cleanText(cleanText(raw).replace(/<[^>]+>/g, " "));
   for (let i = 0; i < 3; i++) {
     d = d
+      .replace(/^[\w.]{2,30}\s*\|\s*[A-Za-z .]{2,30}\s*[-–—]\s+/, "")
       .replace(/^[A-Za-z .]{2,30}\s\|\s/, "")
+      .replace(/^[A-Z][A-Z .]{2,30}, [A-Za-z .]{2,40}\s[-–—]\s+/, "")
       .replace(/^[A-Z][A-Z0-9 .,()/]{2,50}\s*[-–—:]+\s*/, "")
       .trim();
   }
@@ -118,6 +110,30 @@ export function cleanDescription(raw: string | null, title: string, maxLen = 300
   return d;
 }
 
+/** Pastikan URL gambar benar-benar bisa dimuat (HTTP 200 + image/*, bukan
+ * SVG, ukuran wajar). Dipakai saat ingest; gagal -> fallback ilustrasi. */
+export async function isLoadableImage(url: string, timeoutMs = 7000): Promise<boolean> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, redirect: "follow", headers: { "User-Agent": UA, Accept: "image/avif,image/webp,image/*,*/*;q=0.8" } });
+    const type = res.headers.get("content-type") ?? "";
+    const len = Number(res.headers.get("content-length") ?? "0");
+    await res.body?.cancel().catch(() => {});
+    // 401/403/429 = penerbit memblokir fetch server, belum tentu browser;
+    // tetap dipakai (proxy /api/img mengalihkan ke URL asli, onError -> ilustrasi).
+    if (res.status === 404 || res.status === 410) return false;
+    if (!res.ok) return true; // 401/403/429/5xx: belum tentu rusak di browser
+    return /^image\//i.test(type) && !/svg/i.test(type) && (len === 0 || (len > 1000 && len < 25_000_000));
+  } catch (e) {
+    // Hanya DNS/sertifikat gagal yang pasti rusak; timeout/reset belum tentu.
+    const code = ((e as { cause?: { code?: string } }).cause?.code ?? "").toUpperCase();
+    return !/ENOTFOUND|CERT|SELF_SIGNED|UNABLE_TO_VERIFY/.test(code);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export type NewsEnrichment = { realUrl: string | null; description: string | null; image: string | null };
 
 export async function enrichNewsLink(link: string, title: string): Promise<NewsEnrichment> {
@@ -132,7 +148,7 @@ export async function enrichNewsLink(link: string, title: string): Promise<NewsE
     try {
       const u = new URL(img, realUrl);
       if (u.protocol === "http:") u.protocol = "https:";
-      if (u.protocol === "https:" && !/\.svg(\?|$)/i.test(u.pathname)) image = u.toString();
+      if (u.protocol === "https:" && !/\.svg(\?|$)/i.test(u.pathname) && (await isLoadableImage(u.toString()))) image = u.toString();
     } catch {
       image = null;
     }

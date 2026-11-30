@@ -37,6 +37,7 @@ import { cronAuth } from "@/lib/cron-auth";
 import { getDb, isDbConfigured } from "@/lib/db";
 import * as t from "@/lib/db/schema";
 import { fetchText, parseRss, slugify, todayWIB, urlHash8, type RssItem } from "@/lib/market-parse";
+import { cleanText } from "@/lib/text-clean";
 import { enrichNewsLink, mapLimit, newsBodyAndGallery } from "@/lib/news-enrich";
 
 export const dynamic = "force-dynamic";
@@ -135,7 +136,7 @@ export async function GET(req: Request) {
     }
     // Google News menempel " - Nama Media" di akhir judul; buang bila
     // sama dengan <source> supaya judul tidak ganda.
-    let title = item.title;
+    let title = cleanText(item.title);
     const suffix = ` - ${item.source}`;
     if (title.endsWith(suffix)) title = title.slice(0, -suffix.length).trim();
     if (!title) continue;

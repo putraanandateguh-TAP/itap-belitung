@@ -64,26 +64,35 @@ export function ArticlePhoto({
 }) {
   const g = primaryPhoto(article);
   const [failed, setFailed] = useState(false);
+  // Foto media sumber: 0 = lewat proxy iTAP, 1 = URL asli langsung (bila
+  // penerbit memblokir server), lalu ilustrasi.
+  const [stage, setStage] = useState(0);
   const imgRef = useRef<HTMLImageElement>(null);
   // Gambar bisa gagal sebelum hidrasi (onError React belum terpasang):
   // cek ulang setelah mount supaya tetap jatuh ke ilustrasi.
   useEffect(() => {
     const el = imgRef.current;
-    if (el && el.complete && el.naturalWidth === 0) setFailed(true);
+    if (el && el.complete && el.naturalWidth === 0) onImgError();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const ill = articleIllustration(article);
+  function onImgError() {
+    if (g && isRemote(g) && stage === 0) setStage(1);
+    else setFailed(true);
+  }
 
   if (g?.url && !failed && isRemote(g)) {
     return (
       // eslint-disable-next-line @next/next/no-img-element -- foto milik media sumber, dimuat dari situs aslinya
       <img
         ref={imgRef}
-        src={proxied(g.url, sizes)}
+        key={stage}
+        src={stage === 0 ? proxied(g.url, sizes) : g.url.replace(/^http:\/\//, "https://")}
         alt={g.alt}
         loading={priority ? "eager" : "lazy"}
         referrerPolicy="no-referrer"
         decoding="async"
-        onError={() => setFailed(true)}
+        onError={onImgError}
         className={`absolute inset-0 h-full w-full ${className}`}
       />
     );

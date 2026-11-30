@@ -97,7 +97,10 @@ export function cleanDescription(raw: string | null, title: string, maxLen = 300
     .trim();
   if (d.length < 40) return null;
   const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-  if (norm(d) === norm(title) || norm(title).startsWith(norm(d))) return null;
+  // Cuplikan RSS Google News sering cuma "judul + nama media" -> bukan deskripsi.
+  const nd = norm(d);
+  const nt = norm(title);
+  if (nd === nt || nt.startsWith(nd) || (nd.startsWith(nt.slice(0, 40)) && nd.length - nt.length < 40)) return null;
   if (d.length > maxLen) {
     const cut = d.slice(0, maxLen);
     const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));

@@ -3,14 +3,28 @@
     "diperbarui": "2026-12-04",
     "catatan": "Lowongan dari sumber publik; lamar langsung lewat link resmi. iTAP tidak memungut biaya apa pun.",
     "jumlah": {
-      "belitung": 53,
-      "babel_lainnya": 166,
-      "total": 219
+      "belitung": 54,
+      "babel_lainnya": 167,
+      "total": 221
     },
     "cakupan_babel_lainnya": "Lowongan JobStreet dan sumber lain dengan lokasi Bangka/Pangkal Pinang/Sungailiat/sejenis yang tayang sejak 2026-10-23. Lowongan lebih lama masih bisa ada di sumber aslinya.",
     "otomatis": "GitHub Actions update-data.yml (scripts/update_loker_web.py): JobStreet, NyamanKerje, Glints, Loker.id"
   },
   "lowongan": [
+    {
+      "judul": "Social Media Content Specialist",
+      "perusahaan": "Lorin Resort Belitung",
+      "lokasi": "Sijuk, Belitung, Kepulauan Bangka Belitung, Indonesia",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-12-04",
+      "dicek": "2026-12-04",
+      "sumber": "Glints",
+      "link": "https://glints.com/id/opportunities/jobs/social-media-content-specialist/8ec6ba9b-00c2-46e2-a321-7d8066d7ad81",
+      "ringkasan": null,
+      "bagian": "Belitung",
+      "batas_lamaran": null
+    },
     {
       "judul": "Staff Pengawas Lapangan",
       "perusahaan": "Omah Tumbuh Potensi",
@@ -721,6 +735,20 @@
       "link": "https://id.jobstreet.com/id/job/95493131",
       "ringkasan": "Menyusun dan menjalankan kegiatan pemasaran untuk PT Graha Amarta Perkasa di Belitung.",
       "bagian": "Belitung"
+    },
+    {
+      "judul": "Elektrikal",
+      "perusahaan": "PT PAYUNG MITRAJAYA MANDIRI",
+      "lokasi": "Bakam, Bangka, Kepulauan Bangka Belitung, Indonesia",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-12-04",
+      "dicek": "2026-12-04",
+      "sumber": "Glints",
+      "link": "https://glints.com/id/opportunities/jobs/elektrikal/ba50f13d-e2bb-4c20-abed-1a49369f62af",
+      "ringkasan": null,
+      "bagian": "Babel lainnya",
+      "batas_lamaran": null
     },
     {
       "judul": "Admin Ramp Kelapa Sawit",

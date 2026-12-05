@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-05 09:28 WIB",
+ "diperbarui": "2026-12-05 20:25 WIB",
  "sumber": "https://cctv.belitung.go.id/",
  "items": [
   {
@@ -251,8 +251,8 @@
    "wilayah": "Tanjungpandan",
    "kategori": "Pelabuhan",
    "portal": "https://cctv.belitung.go.id/?page=detail&id=32",
-   "live": true,
-   "yt": "Dxsbq1aUa-4"
+   "live": false,
+   "yt": null
   },
   {
    "id": 33,
@@ -260,8 +260,8 @@
    "wilayah": "Tanjungpandan",
    "kategori": "Pelabuhan",
    "portal": "https://cctv.belitung.go.id/?page=detail&id=33",
-   "live": true,
-   "yt": "Dxsbq1aUa-4"
+   "live": false,
+   "yt": null
   }
  ]
 }

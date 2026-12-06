@@ -8,11 +8,10 @@ import {
   ArrowRight, BookOpen, Briefcase, ChevronRight, Clock3, CloudSun, Coins, DollarSign, LayoutGrid,
   MoonStar, PenLine, ShoppingBasket, Siren, TrendingUp, type LucideIcon,
 } from "lucide-react";
-import { getFeatured, getLatest, getPopular, listArticles } from "@/lib/data";
+import { getFeaturedCached, getLatestCached, getPopularCached, getChannelTeasersCached, getDailyPricesCached, getMarketRatesCached, listJobsCached } from "@/lib/data";
 import { channelLabel } from "@/lib/labels";
 import { formatDateLoose, formatRupiah } from "@/lib/format";
-import { getDailyPrices, getMarketRates, listJobs } from "@/lib/data";
-import { getDailySnapshot } from "@/lib/daily";
+import { getDailySnapshotCached } from "@/lib/daily";
 import { formatUpdatedWIB, isCacheStale, parsePrayerPayload, parseWeatherPayload } from "@/lib/daily-parse";
 import type { Article, Channel } from "@/lib/types";
 import { getServerLang } from "@/lib/i18n-server";
@@ -26,6 +25,13 @@ import { JsonLd } from "@/components/json-ld";
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const CHANNEL_ORDER: Channel[] = ["berita", "kuliner", "wisata", "sejarah", "budaya", "legenda"];
+
+// CATATAN CACHE: halaman ini WAJIB dinamis karena getServerLang() membaca
+// cookie bahasa — `export const revalidate` (ISR) TIDAK berlaku di sini
+// (sudah dibuktikan: build tetap menandai "/" sebagai ƒ Dynamic). Jadi
+// kecepatan dicapai lewat cache DATA 5 menit (unstable_cache di lib/data.ts
+// + lib/daily.ts, varian *Cached di bawah) + 1 query teaser kanal, bukan
+// ISR. Bahasa per pengunjung tetap benar karena render tetap per-request.
 const CHANNEL_KICKER: Record<Channel, string> = {
   berita: "home.kickerBerita",
   kuliner: "home.kickerKuliner",
@@ -92,21 +98,21 @@ function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: Luci
 export default async function HomePage() {
   const lang = await getServerLang();
   const [featured, latest, popular, prices, rates, jobs, weatherSnap, prayerSnap] = await Promise.all([
-    getFeatured(),
-    getLatest(6),
-    getPopular(5),
-    getDailyPrices(),
-    getMarketRates(),
-    listJobs(),
-    getDailySnapshot("weather"),
-    getDailySnapshot("prayer"),
+    getFeaturedCached(),
+    getLatestCached(6),
+    getPopularCached(5),
+    getDailyPricesCached(),
+    getMarketRatesCached(),
+    listJobsCached(),
+    getDailySnapshotCached("weather"),
+    getDailySnapshotCached("prayer"),
   ]);
   const weather = weatherSnap ? parseWeatherPayload(weatherSnap.payload) : null;
   const prayer = prayerSnap ? parsePrayerPayload(prayerSnap.payload) : null;
   const weatherNow = weather?.days[0]?.items[0];
-  const channelTeasers = await Promise.all(
-    CHANNEL_ORDER.map(async (c) => ({ channel: c, items: (await listArticles({ channel: c, page: 1, perPage: 8 })).items })),
-  );
+  // perChannel 8 dipertahankan: beranda dedupe antar seksi lalu slice 6,
+  // jadi butuh buffer 2 di atas yang tampil (dulu listArticles perPage 8).
+  const channelTeasers = await getChannelTeasersCached(CHANNEL_ORDER, 8);
 
   // Sorotan: artikel berfoto pertama (featured -> populer -> kanal); tanpa
   // foto sama sekali, pakai featured dengan latar kanal (jujur, tanpa foto karangan).

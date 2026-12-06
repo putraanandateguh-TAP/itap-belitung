@@ -12,6 +12,7 @@
 // tulis memakai `can()` dari lib/auth + konteks profil pemanggil (ctx).
 // RLS schema.sql adalah pertahanan kedua untuk akses langsung via client.
 import { and, asc, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { unstable_cache } from "next/cache";
 import { getDb, isDbConfigured } from "./db";
 import * as t from "./db/schema";
 import { can, getCurrentProfile, isAdmin, type SessionProfile } from "./auth";
@@ -122,6 +123,115 @@ export async function listArticles(opts: {
   const items = rows.map((r) => toArticle(r, slugById.get(r.categoryId ?? "") ?? ""));
   return paginate(items, opts.page ?? 1, opts.perPage ?? PER_PAGE);
 }
+
+/**
+ * Teaser artikel terbaru per kanal dalam SATU round trip DB.
+ * Pengganti 6x listArticles() di beranda (dulu: 6 query artikel full +
+ * 6 query kategori, tanpa LIMIT — semua artikel tiap kanal ikut ketarik).
+ * Hasilnya identik dengan listArticles({ channel, page: 1, perPage }) per kanal.
+ */
+export async function getChannelTeasers(
+  channels: Channel[],
+  perChannel = 3,
+): Promise<{ channel: Channel; items: Article[] }[]> {
+  if (useSeed()) {
+    return Promise.all(
+      channels.map(async (c) => ({
+        channel: c,
+        items: (await seed.listArticles({ channel: c, page: 1, perPage: perChannel })).items,
+      })),
+    );
+  }
+  const db = getDb();
+  const channelList = sql.join(
+    channels.map((c) => sql`${c}`),
+    sql`, `,
+  );
+  const raw = await db.execute(sql`
+    select ranked.*, cat.slug as "categorySlug" from (
+      select a.id, a.author_id as "authorId", a.category_id as "categoryId",
+        a.channel, a.slug, a.title_id as "titleId", a.title_en as "titleEn",
+        a.body_id as "bodyId", a.body_en as "bodyEn", a.gallery,
+        a.location_name as "locationName", a.location_lat as "locationLat",
+        a.location_lng as "locationLng", a.source, a.source_url as "sourceUrl",
+        a.external, a.status, a.published_at as "publishedAt", a.views,
+        a.created_at as "createdAt", a.updated_at as "updatedAt",
+        row_number() over (partition by a.channel order by a.published_at desc, a.created_at desc) as rn
+      from ${t.articles} a
+      where a.status = 'published' and a.channel in (${channelList})
+    ) ranked
+    left join ${t.categories} cat on cat.id = ranked."categoryId"
+    where ranked.rn <= ${perChannel}
+    order by ranked.channel, ranked.rn
+  `);
+  const rows = (Array.isArray(raw) ? raw : (raw as unknown as { rows: unknown[] }).rows ?? []) as unknown as (ArticleRow & {
+    categorySlug?: string;
+    rn: number;
+  })[];
+  // db.execute mengembalikan baris mentah: kolom timestamp datang sebagai
+  // string (bukan Date seperti di query builder Drizzle) — koersi dulu
+  // supaya toArticle() bisa memanggil .toISOString().
+  for (const row of rows) {
+    if (row.publishedAt != null) row.publishedAt = new Date(row.publishedAt);
+    row.createdAt = new Date(row.createdAt);
+    row.updatedAt = new Date(row.updatedAt);
+  }
+  const byChannel = new Map<Channel, Article[]>();
+  for (const row of rows) {
+    const list = byChannel.get(row.channel as Channel) ?? [];
+    list.push(toArticle(row, row.categorySlug));
+    byChannel.set(row.channel as Channel, list);
+  }
+  return channels.map((c) => ({ channel: c, items: byChannel.get(c) ?? [] }));
+}
+
+// ---------------------------------------------------------------------------
+// Cache data beranda (5 menit).
+// Beranda WAJIB dinamis — getServerLang() membaca cookie bahasa, jadi
+// `export const revalidate` (ISR) tidak berlaku di halaman ini. Sebagai
+// gantinya data di-cache di sini via unstable_cache: request dalam jendela
+// 5 menit tidak menyentuh DB sama sekali, tapi bahasa per pengunjung tetap
+// benar karena render halaman tetap per-request. Semua nilai kembaliannya
+// JSON-safe (tanggal sudah string ISO di toArticle/tipe data), jadi aman
+// disimpan di Data Cache Vercel. Argumen ikut jadi kunci cache.
+// ---------------------------------------------------------------------------
+const HOME_CACHE_SECONDS = 300;
+
+export const getFeaturedCached = unstable_cache(
+  () => getFeatured(),
+  ["home-featured"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const getLatestCached = unstable_cache(
+  (limit: number) => getLatest(limit),
+  ["home-latest"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const getPopularCached = unstable_cache(
+  (limit: number) => getPopular(limit),
+  ["home-popular"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const getDailyPricesCached = unstable_cache(
+  () => getDailyPrices(),
+  ["home-prices"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const getMarketRatesCached = unstable_cache(
+  () => getMarketRates(),
+  ["home-rates"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const listJobsCached = unstable_cache(
+  () => listJobs(),
+  ["home-jobs"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const getChannelTeasersCached = unstable_cache(
+  (channels: Channel[], perChannel: number) => getChannelTeasers(channels, perChannel),
+  ["home-teasers"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
 
 export async function getArticle(slug: string, opts?: { countView?: boolean }): Promise<Article | null> {
   if (useSeed()) return seed.getArticle(slug);

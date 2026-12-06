@@ -4,8 +4,8 @@
     "catatan": "Lowongan dari sumber publik; lamar langsung lewat link resmi. iTAP tidak memungut biaya apa pun.",
     "jumlah": {
       "belitung": 54,
-      "babel_lainnya": 164,
-      "total": 218
+      "babel_lainnya": 165,
+      "total": 219
     },
     "cakupan_babel_lainnya": "Lowongan JobStreet dan sumber lain dengan lokasi Bangka/Pangkal Pinang/Sungailiat/sejenis yang tayang sejak 2026-10-23. Lowongan lebih lama masih bisa ada di sumber aslinya.",
     "otomatis": "GitHub Actions update-data.yml (scripts/update_loker_web.py): JobStreet, NyamanKerje, Glints, Loker.id"
@@ -735,6 +735,20 @@
       "link": "https://id.jobstreet.com/id/job/95493131",
       "ringkasan": "Menyusun dan menjalankan kegiatan pemasaran untuk PT Graha Amarta Perkasa di Belitung.",
       "bagian": "Belitung"
+    },
+    {
+      "judul": "Marketing",
+      "perusahaan": "PT MARITIM BABEL JAYA",
+      "lokasi": "Pangkal Balam, Pangkal Pinang, Kepulauan Bangka Belitung, Indonesia",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-12-06",
+      "dicek": "2026-12-06",
+      "sumber": "Glints",
+      "link": "https://glints.com/id/opportunities/jobs/marketing/b50d3652-92f1-4071-95bb-b1d1b82f8ca5",
+      "ringkasan": null,
+      "bagian": "Babel lainnya",
+      "batas_lamaran": null
     },
     {
       "judul": "Elektrikal",

@@ -186,16 +186,18 @@ export async function getChannelTeasers(
 }
 
 // ---------------------------------------------------------------------------
-// Cache data beranda (5 menit).
+// Cache data beranda (15 menit — ronde 3, 6 Des 2026: dari 5 mnt.
+// Berita di situs ini terbit beberapa kali sehari, jadi basi 15 mnt
+// masih segar; imbalannya jauh lebih jarang kena cold load.)
 // Beranda WAJIB dinamis — getServerLang() membaca cookie bahasa, jadi
 // `export const revalidate` (ISR) tidak berlaku di halaman ini. Sebagai
 // gantinya data di-cache di sini via unstable_cache: request dalam jendela
-// 5 menit tidak menyentuh DB sama sekali, tapi bahasa per pengunjung tetap
+// 15 menit tidak menyentuh DB sama sekali, tapi bahasa per pengunjung tetap
 // benar karena render halaman tetap per-request. Semua nilai kembaliannya
 // JSON-safe (tanggal sudah string ISO di toArticle/tipe data), jadi aman
 // disimpan di Data Cache Vercel. Argumen ikut jadi kunci cache.
 // ---------------------------------------------------------------------------
-const HOME_CACHE_SECONDS = 300;
+const HOME_CACHE_SECONDS = 900;
 
 export const getFeaturedCached = unstable_cache(
   () => getFeatured(),

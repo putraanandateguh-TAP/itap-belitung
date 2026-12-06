@@ -232,6 +232,42 @@ export const getChannelTeasersCached = unstable_cache(
   ["home-teasers"],
   { revalidate: HOME_CACHE_SECONDS },
 );
+export const listArticlesCached = unstable_cache(
+  (opts: { channel?: Channel; category?: string; page?: number; perPage?: number }) => listArticles(opts),
+  ["articles-list"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const listCategoriesCached = unstable_cache(
+  (channel?: Channel) => listCategories(channel),
+  ["categories-list"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+
+// --- Cache halaman artikel + kanal (ronde 2, 6 Des 2026) ------------------
+// Alasan sama: halaman dinamis (cookie bahasa + searchParams), jadi cache
+// di lapisan data. Pembacaan artikel di-cache; hitungan view TIDAK ikut
+// di-cache — increment dipisah (lihat incrementArticleViews) supaya angka
+// view di DB tetap naik sekali per sesi, cuma tampilannya bisa basi ≤5 mnt.
+export const getArticleCached = unstable_cache(
+  (slug: string) => getArticle(slug),
+  ["article"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const getRelatedCached = unstable_cache(
+  (slug: string, limit: number) => getRelated(slug, limit),
+  ["article-related"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const listCommentsCached = unstable_cache(
+  (slug: string) => listComments(slug),
+  ["article-comments"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const categoryNameCached = unstable_cache(
+  (id: string, lang: Lang) => categoryName(id, lang),
+  ["category-name"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
 
 export async function getArticle(slug: string, opts?: { countView?: boolean }): Promise<Article | null> {
   if (useSeed()) return seed.getArticle(slug);
@@ -245,15 +281,25 @@ export async function getArticle(slug: string, opts?: { countView?: boolean }): 
   // juga — tanpa ini satu kali buka halaman menaikkan 3x (bug 19 Nov 2026).
   // Halaman artikel menghitung sekali per sesi lewat cookie itap_read_<slug>.
   if (row.status === "published" && opts?.countView) {
-    await db.execute(sql`select public.increment_article_views(${row.id})`).catch(() => undefined);
+    await incrementArticleViews(row.id);
     row.views += 1;
   }
   return toArticle(row, await categorySlugById(db, row.categoryId));
 }
 
+/** Naikkan view artikel 1x (RPC atomik). Dipisah dari getArticle supaya
+ *  pembacaan artikel bisa di-cache (getArticleCached) tanpa ikut
+ *  meng-cache hitungan view — increment jalan terpisah, paralel dengan
+ *  bacaan cache di halaman artikel. */
+export async function incrementArticleViews(articleId: string): Promise<void> {
+  if (useSeed()) return;
+  const db = getDb();
+  await db.execute(sql`select public.increment_article_views(${articleId})`).catch(() => undefined);
+}
+
 export async function getRelated(slug: string, limit = 4): Promise<Article[]> {
   if (useSeed()) return seed.getRelated(slug, limit);
-  const article = await getArticle(slug);
+  const article = await getArticleCached(slug);
   if (!article) return [];
   const db = getDb();
   const rows = await db.select().from(t.articles)

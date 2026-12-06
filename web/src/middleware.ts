@@ -20,6 +20,14 @@ export async function middleware(request: NextRequest) {
     }
   }
   if (!url || !anon) return response;
+  // Lewati refresh sesi bila pengunjung tidak membawa cookie auth Supabase
+  // (anonim — mayoritas traffic): getUser() adalah 1 round trip jaringan
+  // ke Supabase Auth di setiap request sebelum halaman mulai dimuat.
+  // Cookie auth @supabase/ssr selalu berawalan "sb-" — tanpa itu tidak ada
+  // sesi yang bisa di-refresh, jadi lewati dengan aman. Pengguna yang
+  // login tetap melewati jalur normal di bawah.
+  const hasAuthCookie = request.cookies.getAll().some((c) => c.name.startsWith("sb-"));
+  if (!hasAuthCookie) return response;
   const supabase = createServerClient(url, anon, {
     cookies: {
       getAll() { return request.cookies.getAll(); },

@@ -6,8 +6,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cookies } from "next/headers";
 import { MapPin } from "lucide-react";
-import { getArticle, getRelated, listComments } from "@/lib/data";
-import { categoryName } from "@/lib/data";
+import { getArticleCached, getRelatedCached, listCommentsCached, incrementArticleViews } from "@/lib/data";
+import { categoryNameCached } from "@/lib/data";
 import { channelLabel } from "@/lib/labels";
 import { ArticleCard, ArticleGallery } from "@/components/article-card";
 import { formatDateWIB, formatViews } from "@/lib/format";
@@ -19,7 +19,7 @@ import { JsonLd } from "@/components/json-ld";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticle(slug);
+  const article = await getArticleCached(slug);
   if (!article || article.status !== "published") return { title: "Artikel tidak ditemukan" };
   const ogImage = article.gallery.find((g) => g.url && !g.remote)?.url ?? "/og.png";
   return {
@@ -43,11 +43,20 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // saat artikel pertama kali dibuka (cookie sesi). Tanpa ini, satu kali buka
   // halaman menaikkan 3x (generateMetadata + halaman + getRelated memanggil
   // getArticle) — mis. 906 -> 909 dari satu kunjungan (bug 19 Nov 2026).
+  // Ronde 2: bacaan artikel di-cache 5 menit (getArticleCached); increment
+  // view jalan terpisah paralel — angka view di DB tetap naik 1x/sesi,
+  // cuma angka yang tampil bisa basi ≤5 menit (bukan masalah: angka view
+  // memang aproksimasi, bukan hitungan real-time).
   const alreadyRead = (await cookies()).has(`itap_read_${slug}`);
-  const article = await getArticle(slug, { countView: !alreadyRead });
+  const article = await getArticleCached(slug);
   if (!article || article.status !== "published") notFound();
   const lang = await getServerLang();
-  const [related, comments, categoryNameValue] = await Promise.all([getRelated(slug), listComments(slug), categoryName(article.category_id, lang)]);
+  const [related, comments, categoryNameValue] = await Promise.all([
+    getRelatedCached(slug, 4),
+    listCommentsCached(slug),
+    categoryNameCached(article.category_id, lang),
+    !alreadyRead ? incrementArticleViews(article.id) : Promise.resolve(null),
+  ]);
 
   const base = siteUrl();
   const heroRaw = article.gallery.find((g) => g.url && !g.remote)?.url;

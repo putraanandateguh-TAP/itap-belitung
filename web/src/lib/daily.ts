@@ -4,6 +4,7 @@
 // dari REFRESH_AFTER_MS, sumber disegarkan SEKALI (dibatasi per instance
 // tiap 15 menit, timeout 5 dtk) lalu di-upsert. Gagal → pakai cache lama.
 import { and, desc, eq } from "drizzle-orm";
+import { unstable_cache } from "next/cache";
 import { getDb, isDbConfigured } from "./db";
 import * as t from "./db/schema";
 import * as seed from "./data-seed";
@@ -58,6 +59,15 @@ export async function getDailySnapshot(source: DailySource, scopeKey = "belitung
     stale: row.asOfDate < today,
   };
 }
+
+// Cache snapshot harian buat beranda (5 menit) — alasan sama seperti cache
+// data beranda di lib/data.ts: halaman dinamis (cookie bahasa), jadi cache
+// di lapisan data. Nilai kembalian JSON-safe (fetched_at sudah string ISO).
+export const getDailySnapshotCached = unstable_cache(
+  (source: DailySource, scopeKey = "belitung") => getDailySnapshot(source, scopeKey),
+  ["home-snapshot"],
+  { revalidate: 300 },
+);
 
 /** Daftar cerita budaya. Tanpa DB: seed 5 cerita asli KB situs lama
  * (M5 — lihat data-seed.ts CULTURE_STORIES_SEED). */

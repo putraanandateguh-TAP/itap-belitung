@@ -4,10 +4,10 @@ import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site-url";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cookies } from "next/headers";
+import ReadMarker from "./read-marker";
 import { MapPin } from "lucide-react";
-import { getArticle, getRelated, listComments } from "@/lib/data";
-import { categoryName } from "@/lib/data";
+import { getArticleCached, getRelatedCached, listCommentsCached } from "@/lib/data";
+import { categoryNameCached } from "@/lib/data";
 import { channelLabel } from "@/lib/labels";
 import { ArticleCard, ArticleGallery } from "@/components/article-card";
 import { formatDateWIB, formatViews } from "@/lib/format";
@@ -19,7 +19,7 @@ import { JsonLd } from "@/components/json-ld";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getArticle(slug);
+  const article = await getArticleCached(slug);
   if (!article || article.status !== "published") return { title: "Artikel tidak ditemukan" };
   const ogImage = article.gallery.find((g) => g.url && !g.remote)?.url ?? "/og.png";
   return {
@@ -43,17 +43,49 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // saat artikel pertama kali dibuka (cookie sesi). Tanpa ini, satu kali buka
   // halaman menaikkan 3x (generateMetadata + halaman + getRelated memanggil
   // getArticle) — mis. 906 -> 909 dari satu kunjungan (bug 19 Nov 2026).
-  const alreadyRead = (await cookies()).has(`itap_read_${slug}`);
-  const article = await getArticle(slug, { countView: !alreadyRead });
+  // Ronde 2: bacaan artikel di-cache 5 menit (getArticleCached); increment
+  // view jalan terpisah paralel — angka view di DB tetap naik 1x/sesi,
+  // cuma angka yang tampil bisa basi ≤5 menit (bukan masalah: angka view
+  // memang aproksimasi, bukan hitungan real-time).
+  // Ronde 3: increment pindah ke after() — respons tidak menunggu RPC view
+  // (hemat 1 round trip di jalur kritis); dan prefetch tidak menghitung
+  // view (prefetch BUKAN kunjungan — halaman tidak dirender saat prefetch).
+  // DIBATALKAN 6 Des 17:52: after() terverifikasi TIDAK jalan di server
+  // ini (callback terdaftar tapi tidak pernah dieksekusi, tanpa error) —
+  // view berhenti naik. Kembali ke pola ronde 2 (await di Promise.all),
+  // sama seperti kode produksi semula yang await di dalam getArticle.
+  // Hemat 20–50 mdtk tidak sebanding dengan hilangnya hitungan view
+  // ("Banyak dicari" bergantung pada angka ini).
+  // Hitung view sekali per sesi: cookie itap_read_<slug> dipasang
+  // ReadMarker (client, saat halaman tampil) — halaman menghitung view
+  // hanya bila cookie belum ada (tanpa ini satu kali buka menaikkan 3x:
+  // generateMetadata + halaman + getRelated memanggil getArticle —
+  // bug 19 Nov 2026). Cookie TIDAK dipasang middleware: cookie respons
+  // middleware ikut terlihat oleh cookies() di render yang sama, jadi
+  // kunjungan pertama selalu terbaca "sudah dibaca" dan view TIDAK PERNAH
+  // naik (ditemukan 6 Des 17:55 — angka "Banyak dicari" beku sejak 19 Nov;
+  // diperbaiki ronde 3 dengan ReadMarker). Prefetch tidak me-mount
+  // ReadMarker, jadi prefetch tidak memasang cookie dan kunjungan asli
+  // sesudahnya tetap terhitung.
+  // View TIDAK dihitung di server saat render: RPC increment lambat
+  // (~0,6–2 dtk) dan menahan total halaman artikel (TTFB cepat karena
+  // skeleton, total 0,6–2 dtk). Yang menghitung adalah beacon POST
+  // /api/articles/:slug/view dari ReadMarker — latensinya tidak terasa.
+  const article = await getArticleCached(slug);
   if (!article || article.status !== "published") notFound();
   const lang = await getServerLang();
-  const [related, comments, categoryNameValue] = await Promise.all([getRelated(slug), listComments(slug), categoryName(article.category_id, lang)]);
+  const [related, comments, categoryNameValue] = await Promise.all([
+    getRelatedCached(slug, 4),
+    listCommentsCached(slug),
+    categoryNameCached(article.category_id, lang),
+  ]);
 
   const base = siteUrl();
   const heroRaw = article.gallery.find((g) => g.url && !g.remote)?.url;
   const heroUrl = heroRaw ? (heroRaw.startsWith("/") ? `${base}${heroRaw}` : heroRaw) : undefined;
   return (
     <article className="mx-auto max-w-3xl py-8">
+      <ReadMarker slug={slug} />
       <JsonLd
         data={{
           "@context": "https://schema.org",

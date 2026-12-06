@@ -54,6 +54,13 @@ const nextConfig: NextConfig = {
   // Situs statis lama tetap hidup di root repo sampai cutover (arsitektur P7).
   // Aplikasi Next.js ini tinggal di web/; deploy Vercel memakai Root Directory = web.
   reactStrictMode: true,
+  // Router cache: halaman dinamis yang sudah dikunjungi dipakai ulang
+  // 30 detik (tombol kembali / kunjungan ulang terasa instan). Tidak
+  // mengubah hitungan view — kunjungan ulang dalam satu sesi memang
+  // tidak dihitung ulang (cookie itap_read_). (Ronde 3, 6 Des 2026.)
+  experimental: {
+    staleTimes: { dynamic: 30 },
+  },
   // Alihkan rute lama/pendek ke rute kanal yang benar (bug 19 Nov 2026:
   // /berita, /wisata, /kuliner, /daftar mengembalikan 404). /daftar tidak
   // punya halaman sendiri — pendaftaran ada di /masuk (mode "daftar").

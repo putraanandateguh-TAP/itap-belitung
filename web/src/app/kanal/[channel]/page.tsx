@@ -3,7 +3,7 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site-url";
 import { notFound } from "next/navigation";
-import { listArticles, listCategories } from "@/lib/data";
+import { listArticlesCached, listCategoriesCached } from "@/lib/data";
 import { CHANNELS } from "@/lib/seed-data";
 import type { Channel } from "@/lib/types";
 import { ArticleCard } from "@/components/article-card";
@@ -62,8 +62,8 @@ export default async function ChannelPage({
   const page = Number(sp.page ?? "1") || 1;
   const sort = sp.sort === "terpopuler" ? "terpopuler" : "terbaru";
   const [result, categories] = await Promise.all([
-    listArticles({ channel: ch, category: sp.category, page }),
-    listCategories(ch),
+    listArticlesCached({ channel: ch, category: sp.category, page }),
+    listCategoriesCached(ch),
   ]);
   // Urutan: kanal memakai sort yang sama dengan pencarian (terbaru/terpopuler).
   const items = sort === "terpopuler" ? [...result.items].sort((a, b) => b.views - a.views) : result.items;

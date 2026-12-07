@@ -2,8 +2,8 @@
  "source": "PIHPS Nasional Bank Indonesia (pasar tradisional Tanjung Pandan)",
  "source_url": "https://www.bi.go.id/hargapangan",
  "market": "Pasar tradisional Tanjung Pandan (pantauan PIHPS Bank Indonesia)",
- "source_date": "2026-12-04",
- "fetched_at": "2026-12-04T18:34:28+07:00",
+ "source_date": "2026-12-07",
+ "fetched_at": "2026-12-07T14:47:29+07:00",
  "items": [
   {
    "id": "pihps-beras-kualitas-bawah-i",
@@ -12,7 +12,7 @@
    "unit": "kg",
    "previous_price": 12200,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 12.200)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 12.200)."
   },
   {
    "id": "pihps-beras-kualitas-bawah-ii",
@@ -21,7 +21,7 @@
    "unit": "kg",
    "previous_price": 14400,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 14.400)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 14.400)."
   },
   {
    "id": "pihps-beras-kualitas-medium-i",
@@ -30,7 +30,7 @@
    "unit": "kg",
    "previous_price": 17100,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 17.100)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 17.100)."
   },
   {
    "id": "pihps-beras-kualitas-medium-ii",
@@ -39,7 +39,7 @@
    "unit": "kg",
    "previous_price": 16150,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 16.150)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 16.150)."
   },
   {
    "id": "pihps-beras-kualitas-super-i",
@@ -48,7 +48,7 @@
    "unit": "kg",
    "previous_price": 17550,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 17.550)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 17.550)."
   },
   {
    "id": "pihps-beras-kualitas-super-ii",
@@ -57,7 +57,7 @@
    "unit": "kg",
    "previous_price": 17350,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 17.350)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 17.350)."
   },
   {
    "id": "pihps-daging-ayam-ras-segar",
@@ -66,7 +66,7 @@
    "unit": "kg",
    "previous_price": 44750,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 44.750)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 44.750)."
   },
   {
    "id": "pihps-daging-sapi-kualitas-1",
@@ -75,7 +75,7 @@
    "unit": "kg",
    "previous_price": 170000,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 170.000)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 170.000)."
   },
   {
    "id": "pihps-daging-sapi-kualitas-2",
@@ -84,7 +84,7 @@
    "unit": "kg",
    "previous_price": 150000,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 150.000)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 150.000)."
   },
   {
    "id": "pihps-telur-ayam-ras-segar",
@@ -93,52 +93,52 @@
    "unit": "kg",
    "previous_price": 30600,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 30.600)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 30.600)."
   },
   {
    "id": "pihps-bawang-merah-ukuran-sedang",
    "commodity": "Bawang Merah Ukuran Sedang",
-   "price": 45250,
+   "price": 45750,
    "unit": "kg",
    "previous_price": 45250,
-   "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 45.250)."
+   "status": "naik",
+   "change_note": "Naik Rp 500 (1,1%) dari Rp 45.250 (04/12/2026)."
   },
   {
    "id": "pihps-bawang-putih-ukuran-sedang",
    "commodity": "Bawang Putih Ukuran Sedang",
-   "price": 36750,
+   "price": 37250,
    "unit": "kg",
    "previous_price": 36750,
-   "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 36.750)."
+   "status": "naik",
+   "change_note": "Naik Rp 500 (1,4%) dari Rp 36.750 (04/12/2026)."
   },
   {
    "id": "pihps-cabai-merah-keriting",
    "commodity": "Cabai Merah Keriting",
-   "price": 95000,
+   "price": 120000,
    "unit": "kg",
    "previous_price": 95000,
-   "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 95.000)."
+   "status": "naik",
+   "change_note": "Naik Rp 25.000 (26,3%) dari Rp 95.000 (04/12/2026)."
   },
   {
    "id": "pihps-cabai-rawit-hijau",
    "commodity": "Cabai Rawit Hijau",
-   "price": 76250,
+   "price": 78750,
    "unit": "kg",
    "previous_price": 76250,
-   "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 76.250)."
+   "status": "naik",
+   "change_note": "Naik Rp 2.500 (3,3%) dari Rp 76.250 (04/12/2026)."
   },
   {
    "id": "pihps-cabai-rawit-merah",
    "commodity": "Cabai Rawit Merah",
-   "price": 103750,
+   "price": 125000,
    "unit": "kg",
    "previous_price": 103750,
-   "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 103.750)."
+   "status": "naik",
+   "change_note": "Naik Rp 21.250 (20,5%) dari Rp 103.750 (04/12/2026)."
   },
   {
    "id": "pihps-minyak-goreng-kemasan-bermerk-1",
@@ -147,7 +147,7 @@
    "unit": "liter",
    "previous_price": 21750,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 21.750)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 21.750)."
   },
   {
    "id": "pihps-minyak-goreng-kemasan-bermerk-2",
@@ -156,7 +156,7 @@
    "unit": "liter",
    "previous_price": 16500,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 16.500)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 16.500)."
   },
   {
    "id": "pihps-gula-pasir-kualitas-premium",
@@ -165,7 +165,7 @@
    "unit": "kg",
    "previous_price": 19750,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 19.750)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 19.750)."
   },
   {
    "id": "pihps-gula-pasir-lokal",
@@ -174,7 +174,7 @@
    "unit": "kg",
    "previous_price": 19250,
    "status": "—",
-   "change_note": "Sama dengan 03/12/2026 (Rp 19.250)."
+   "change_note": "Sama dengan 04/12/2026 (Rp 19.250)."
   }
  ]
 }

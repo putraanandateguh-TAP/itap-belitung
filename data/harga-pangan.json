@@ -1,17 +1,17 @@
 {
- "tanggal_sumber": "08-12-2026",
- "tanggal_sebelumnya": "07/12/2026",
+ "tanggal_sumber": "09-12-2026",
+ "tanggal_sebelumnya": "08/12/2026",
  "lokasi": "Pasar tradisional Tanjung Pandan (pantauan PIHPS Bank Indonesia)",
- "diambil": "2026-12-08 15:17 WIB",
+ "diambil": "2026-12-09 14:43 WIB",
  "sumber": "PIHPS Nasional Bank Indonesia (pasar tradisional Tanjung Pandan)",
  "url": "https://www.bi.go.id/hargapangan",
  "items": [
   {
    "komoditas": "Beras Kualitas Bawah I",
-   "harga": 12200,
+   "harga": 12100,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 12.200).",
+   "status": "turun",
+   "perubahan": "Turun Rp 100 (0,8%) dari Rp 12.200 (08/12/2026).",
    "harga_sebelumnya": 12200
   },
   {
@@ -19,7 +19,7 @@
    "harga": 14400,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 14.400).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 14.400).",
    "harga_sebelumnya": 14400
   },
   {
@@ -27,7 +27,7 @@
    "harga": 17100,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 17.100).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 17.100).",
    "harga_sebelumnya": 17100
   },
   {
@@ -35,7 +35,7 @@
    "harga": 16150,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 16.150).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 16.150).",
    "harga_sebelumnya": 16150
   },
   {
@@ -43,7 +43,7 @@
    "harga": 17550,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 17.550).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 17.550).",
    "harga_sebelumnya": 17550
   },
   {
@@ -51,7 +51,7 @@
    "harga": 17350,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 17.350).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 17.350).",
    "harga_sebelumnya": 17350
   },
   {
@@ -59,7 +59,7 @@
    "harga": 44750,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 44.750).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 44.750).",
    "harga_sebelumnya": 44750
   },
   {
@@ -67,7 +67,7 @@
    "harga": 170000,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 170.000).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 170.000).",
    "harga_sebelumnya": 170000
   },
   {
@@ -75,7 +75,7 @@
    "harga": 150000,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 150.000).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 150.000).",
    "harga_sebelumnya": 150000
   },
   {
@@ -83,7 +83,7 @@
    "harga": 30600,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 30.600).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 30.600).",
    "harga_sebelumnya": 30600
   },
   {
@@ -91,23 +91,23 @@
    "harga": 45750,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 45.750).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 45.750).",
    "harga_sebelumnya": 45750
   },
   {
    "komoditas": "Bawang Putih Ukuran Sedang",
-   "harga": 37250,
+   "harga": 36250,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 37.250).",
+   "status": "turun",
+   "perubahan": "Turun Rp 1.000 (2,7%) dari Rp 37.250 (08/12/2026).",
    "harga_sebelumnya": 37250
   },
   {
    "komoditas": "Cabai Merah Keriting",
-   "harga": 120000,
+   "harga": 115000,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 120.000).",
+   "status": "turun",
+   "perubahan": "Turun Rp 5.000 (4,2%) dari Rp 120.000 (08/12/2026).",
    "harga_sebelumnya": 120000
   },
   {
@@ -115,15 +115,15 @@
    "harga": 78750,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 78.750).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 78.750).",
    "harga_sebelumnya": 78750
   },
   {
    "komoditas": "Cabai Rawit Merah",
-   "harga": 125000,
+   "harga": 123750,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 125.000).",
+   "status": "turun",
+   "perubahan": "Turun Rp 1.250 (1,0%) dari Rp 125.000 (08/12/2026).",
    "harga_sebelumnya": 125000
   },
   {
@@ -131,7 +131,7 @@
    "harga": 21750,
    "satuan": "liter",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 21.750).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 21.750).",
    "harga_sebelumnya": 21750
   },
   {
@@ -139,7 +139,7 @@
    "harga": 16500,
    "satuan": "liter",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 16.500).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 16.500).",
    "harga_sebelumnya": 16500
   },
   {
@@ -147,15 +147,15 @@
    "harga": 19750,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 19.750).",
+   "perubahan": "Sama dengan 08/12/2026 (Rp 19.750).",
    "harga_sebelumnya": 19750
   },
   {
    "komoditas": "Gula Pasir Lokal",
-   "harga": 19250,
+   "harga": 19500,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 07/12/2026 (Rp 19.250).",
+   "status": "naik",
+   "perubahan": "Naik Rp 250 (1,3%) dari Rp 19.250 (08/12/2026).",
    "harga_sebelumnya": 19250
   }
  ]

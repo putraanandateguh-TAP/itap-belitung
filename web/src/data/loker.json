@@ -3,14 +3,28 @@
     "diperbarui": "2026-12-09",
     "catatan": "Lowongan dari sumber publik; lamar langsung lewat link resmi. iTAP tidak memungut biaya apa pun.",
     "jumlah": {
-      "belitung": 54,
-      "babel_lainnya": 167,
-      "total": 221
+      "belitung": 55,
+      "babel_lainnya": 168,
+      "total": 223
     },
     "cakupan_babel_lainnya": "Lowongan JobStreet dan sumber lain dengan lokasi Bangka/Pangkal Pinang/Sungailiat/sejenis yang tayang sejak 2026-10-23. Lowongan lebih lama masih bisa ada di sumber aslinya.",
     "otomatis": "GitHub Actions update-data.yml (scripts/update_loker_web.py): JobStreet, NyamanKerje, Glints, Loker.id"
   },
   "lowongan": [
+    {
+      "judul": "Credit Marketing Officer",
+      "perusahaan": "PT. Internusa Tribuana Citra Multi Finance (ITC Multi Finance)",
+      "lokasi": "Tanjung Pandan, Belitung, Kepulauan Bangka Belitung, Indonesia",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-12-09",
+      "dicek": "2026-12-09",
+      "sumber": "Glints",
+      "link": "https://glints.com/id/opportunities/jobs/credit-marketing-officer/ad33a95c-585a-4309-8b6a-49f24909e245",
+      "ringkasan": null,
+      "bagian": "Belitung",
+      "batas_lamaran": null
+    },
     {
       "judul": "Social Media Content Specialist",
       "perusahaan": "Lorin Resort Belitung",
@@ -102,7 +116,7 @@
       "kategori": "Pendidikan",
       "gaji": null,
       "tanggal_posting": "2026-11-23",
-      "dicek": "2026-12-08",
+      "dicek": "2026-12-09",
       "sumber": "NyamanKerje (Pemkab Belitung Timur)",
       "link": "https://nyamankerje.beltim.go.id/lowongan-kerja/01a1c479-b884-72f8-8357-17ffc1069c24",
       "ringkasan": "Membuka rekrutmen guru (Sejarah, BK, dan posisi lain) serta tenaga kependidikan SMA Unggul Garuda di Senyubuk, Kelapa Kampit (batas lamaran 18 Des 2026).",
@@ -116,7 +130,7 @@
       "kategori": "Sales",
       "gaji": null,
       "tanggal_posting": "2026-11-23",
-      "dicek": "2026-12-08",
+      "dicek": "2026-12-09",
       "sumber": "NyamanKerje (Pemkab Belitung Timur)",
       "link": "https://nyamankerje.beltim.go.id/lowongan-kerja/01a1e1d3-9e7e-71c2-9a33-1988df9f6483",
       "ringkasan": "Menjadi sales taking order di CV Arjuna Prima Manggar, Jl. Jend. Sudirman, Desa Mekar Jaya (batas lamaran 31 Des 2026).",
@@ -735,6 +749,20 @@
       "link": "https://id.jobstreet.com/id/job/95493131",
       "ringkasan": "Menyusun dan menjalankan kegiatan pemasaran untuk PT Graha Amarta Perkasa di Belitung.",
       "bagian": "Belitung"
+    },
+    {
+      "judul": "Human Resources (HR) Staff MHIS Bangka",
+      "perusahaan": "Mutiara Harapan Islamic School Bangka",
+      "lokasi": "Gabek, Pangkal Pinang, Kepulauan Bangka Belitung, Indonesia",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-12-09",
+      "dicek": "2026-12-09",
+      "sumber": "Glints",
+      "link": "https://glints.com/id/opportunities/jobs/human-resources-hr-staff-mhis-bangka/b0bd306e-0fd4-4e5e-bcf2-e30f2dbfdd39",
+      "ringkasan": null,
+      "bagian": "Babel lainnya",
+      "batas_lamaran": null
     },
     {
       "judul": "Driver Dumptruck (Supir)",

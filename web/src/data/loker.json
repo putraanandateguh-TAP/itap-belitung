@@ -4,8 +4,8 @@
     "catatan": "Lowongan dari sumber publik; lamar langsung lewat link resmi. iTAP tidak memungut biaya apa pun.",
     "jumlah": {
       "belitung": 55,
-      "babel_lainnya": 168,
-      "total": 223
+      "babel_lainnya": 170,
+      "total": 225
     },
     "cakupan_babel_lainnya": "Lowongan JobStreet dan sumber lain dengan lokasi Bangka/Pangkal Pinang/Sungailiat/sejenis yang tayang sejak 2026-10-23. Lowongan lebih lama masih bisa ada di sumber aslinya.",
     "otomatis": "GitHub Actions update-data.yml (scripts/update_loker_web.py): JobStreet, NyamanKerje, Glints, Loker.id"
@@ -116,7 +116,7 @@
       "kategori": "Pendidikan",
       "gaji": null,
       "tanggal_posting": "2026-11-23",
-      "dicek": "2026-12-09",
+      "dicek": "2026-12-10",
       "sumber": "NyamanKerje (Pemkab Belitung Timur)",
       "link": "https://nyamankerje.beltim.go.id/lowongan-kerja/01a1c479-b884-72f8-8357-17ffc1069c24",
       "ringkasan": "Membuka rekrutmen guru (Sejarah, BK, dan posisi lain) serta tenaga kependidikan SMA Unggul Garuda di Senyubuk, Kelapa Kampit (batas lamaran 18 Des 2026).",
@@ -130,7 +130,7 @@
       "kategori": "Sales",
       "gaji": null,
       "tanggal_posting": "2026-11-23",
-      "dicek": "2026-12-09",
+      "dicek": "2026-12-10",
       "sumber": "NyamanKerje (Pemkab Belitung Timur)",
       "link": "https://nyamankerje.beltim.go.id/lowongan-kerja/01a1e1d3-9e7e-71c2-9a33-1988df9f6483",
       "ringkasan": "Menjadi sales taking order di CV Arjuna Prima Manggar, Jl. Jend. Sudirman, Desa Mekar Jaya (batas lamaran 31 Des 2026).",
@@ -749,6 +749,34 @@
       "link": "https://id.jobstreet.com/id/job/95493131",
       "ringkasan": "Menyusun dan menjalankan kegiatan pemasaran untuk PT Graha Amarta Perkasa di Belitung.",
       "bagian": "Belitung"
+    },
+    {
+      "judul": "IDXTERNSHIP PROGRAM",
+      "perusahaan": "Bursa Efek Indonesia Kantor Perwakilan Bangka Belitung",
+      "lokasi": "Bukitintan, Pangkal Pinang, Kepulauan Bangka Belitung, Indonesia",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-12-10",
+      "dicek": "2026-12-10",
+      "sumber": "Glints",
+      "link": "https://glints.com/id/opportunities/jobs/idxternship-program/629ed4f1-38cb-41a4-ac93-d9eebb9950f0",
+      "ringkasan": null,
+      "bagian": "Babel lainnya",
+      "batas_lamaran": null
+    },
+    {
+      "judul": "Teknisi Smartphone (OPPO SERVICE CENTER Pangkal Pinang - Bangka)",
+      "perusahaan": "PT SELALU BAHAGIA SEJAHTERA",
+      "lokasi": "Taman Sari, Pangkal Pinang, Kepulauan Bangka Belitung, Indonesia",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-12-10",
+      "dicek": "2026-12-10",
+      "sumber": "Glints",
+      "link": "https://glints.com/id/opportunities/jobs/teknisi-smartphone-oppo-service-center-pangkal-pinang-bangka/5e3984b3-8db4-4f34-a32f-561e550e3ac0",
+      "ringkasan": null,
+      "bagian": "Babel lainnya",
+      "batas_lamaran": null
     },
     {
       "judul": "Human Resources (HR) Staff MHIS Bangka",

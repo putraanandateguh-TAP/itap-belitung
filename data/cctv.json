@@ -1,5 +1,5 @@
 {
- "diperbarui": "2026-12-10 04:09 WIB",
+ "diperbarui": "2026-12-10 17:28 WIB",
  "sumber": "https://cctv.belitung.go.id/",
  "items": [
   {
@@ -71,7 +71,7 @@
    "wilayah": "Sijuk",
    "kategori": "Wisata",
    "portal": "https://cctv.belitung.go.id/?page=detail&id=4",
-   "live": false,
+   "live": true,
    "yt": null
   },
   {
@@ -98,7 +98,7 @@
    "wilayah": "Sijuk",
    "kategori": "Wisata",
    "portal": "https://cctv.belitung.go.id/?page=detail&id=17",
-   "live": false,
+   "live": true,
    "yt": null
   },
   {

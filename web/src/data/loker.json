@@ -3,9 +3,9 @@
     "diperbarui": "2026-12-12",
     "catatan": "Lowongan dari sumber publik; lamar langsung lewat link resmi. iTAP tidak memungut biaya apa pun.",
     "jumlah": {
-      "belitung": 52,
-      "babel_lainnya": 162,
-      "total": 214
+      "belitung": 53,
+      "babel_lainnya": 164,
+      "total": 217
     },
     "cakupan_babel_lainnya": "Lowongan JobStreet dan sumber lain dengan lokasi Bangka/Pangkal Pinang/Sungailiat/sejenis yang tayang sejak 2026-10-23. Lowongan lebih lama masih bisa ada di sumber aslinya.",
     "otomatis": "GitHub Actions update-data.yml (scripts/update_loker_web.py): JobStreet, NyamanKerje, Glints, Loker.id"
@@ -49,6 +49,20 @@
       "dicek": "2026-12-12",
       "sumber": "Glints",
       "link": "https://glints.com/id/opportunities/jobs/staff-pengawas-lapangan/ab75ccb6-5193-4576-83b9-3a191a2fbee0",
+      "ringkasan": null,
+      "bagian": "Belitung",
+      "batas_lamaran": null
+    },
+    {
+      "judul": "Mekanik Mobil",
+      "perusahaan": "PT INTINUSA MITRA SUKSES",
+      "lokasi": "Belitung",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-11-27",
+      "dicek": "2026-12-12",
+      "sumber": "Loker.id",
+      "link": "https://www.loker.id/teknik/otomotif/mekanik-mobil-pt-intinusa-mitra-sukses-belitung-2.html",
       "ringkasan": null,
       "bagian": "Belitung",
       "batas_lamaran": null
@@ -916,6 +930,34 @@
       "dicek": "2026-12-12",
       "sumber": "Glints",
       "link": "https://glints.com/id/opportunities/jobs/sales-to-bangka-belitung-home-appliances/2808dbaf-7276-4a5a-acfb-39c2119cde75",
+      "ringkasan": null,
+      "bagian": "Babel lainnya",
+      "batas_lamaran": null
+    },
+    {
+      "judul": "Sales Koordinator",
+      "perusahaan": "Toyota Istana Agung",
+      "lokasi": "Pangkal Pinang",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-11-27",
+      "dicek": "2026-12-12",
+      "sumber": "Loker.id",
+      "link": "https://www.loker.id/penjualan/manajemen-penjualan/sales-kordinator-toyota-istana-agung-pangkal-pinang.html",
+      "ringkasan": null,
+      "bagian": "Babel lainnya",
+      "batas_lamaran": null
+    },
+    {
+      "judul": "Sales Marketing",
+      "perusahaan": "Toyota Istana Agung",
+      "lokasi": "Pangkal Pinang",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-11-27",
+      "dicek": "2026-12-12",
+      "sumber": "Loker.id",
+      "link": "https://www.loker.id/penjualan/konsultan-penjualan/sales-marketing-toyota-istana-agung-pangkal-pinang.html",
       "ringkasan": null,
       "bagian": "Babel lainnya",
       "batas_lamaran": null

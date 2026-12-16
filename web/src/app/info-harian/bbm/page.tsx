@@ -32,9 +32,11 @@ export default async function BbmPage() {
       <header>
         <h1 className="text-xl font-bold text-ink">{t(lang, "info.fuelTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "info.fuelDesc")}</p>
-        <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
           <span>{t(lang, "info.fuelEffective", { date: fmtDate(bbm.effective_since, lang) })}</span>
-          <span>· {t(lang, "info.fuelChecked", { date: fmtDate(bbm.checked_at, lang) })}</span>
+          {/* Tanggal cek tampil eksplisit: harga BBM ini kurasi manual,
+              pembaca berhak tahu kapan terakhir diverifikasi. */}
+          <span>· <strong className="font-semibold text-ink">{lang === "en" ? "Last checked" : "Terakhir dicek"} {fmtDate(bbm.checked_at, lang)}</strong></span>
           {stale && <Badge tone="example">{t(lang, "daily.stale")}</Badge>}
         </p>
       </header>

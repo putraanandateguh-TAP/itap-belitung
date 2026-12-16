@@ -1027,13 +1027,14 @@ function marketRatesFromJson(): MarketRates | null {
     })),
     fx_source: fx.sumber,
     fx_fetched_at: fxAt,
+    source_kind: "json",
   };
 }
 
 export async function getMarketRates(): Promise<MarketRates> {
   if (useSeed()) return seed.getMarketRates();
   const db = getDb();
-  const rows = await db.select().from(t.marketRates).orderBy(desc(t.marketRates.asOf)).limit(30);
+  const rows = await db.select().from(t.marketRates).orderBy(desc(t.marketRates.asOf)).limit(120);
   // 23 Nov 2026: JSON GitHub Actions (BCA e-Rate, Antam, 3x sehari) dipakai
   // bila lebih baru dari baris DB (cron Vercel harian, kurs mid-market Yahoo).
   const fromJson = marketRatesFromJson();
@@ -1042,7 +1043,15 @@ export async function getMarketRates(): Promise<MarketRates> {
     rows.find((r) => r.kind === kind && (!symbol || r.symbol === symbol));
   const ihsg = byKind("ihsg");
   const gold = byKind("emas");
-  const currencies = rows.filter((r) => r.kind === "kurs");
+  // Dedupe: baris terurut asOf terbaru dulu, ambil SATU baris terbaru per
+  // simbol. Tanpa ini tabel kurs menampilkan mata uang yang sama 3x dari
+  // 3 hari berbeda (bug 16 Des 2026: 24 entri untuk 8 mata uang).
+  const seenSymbols = new Set<string>();
+  const currencies = rows.filter((r) => {
+    if (r.kind !== "kurs" || seenSymbols.has(r.symbol)) return false;
+    seenSymbols.add(r.symbol);
+    return true;
+  });
   const details = (r: (typeof rows)[number] | undefined) =>
     (r?.details ?? {}) as Record<string, number>;
   // Sumber tampilan dibaca dari details.source yang ditulis cron
@@ -1063,12 +1072,17 @@ export async function getMarketRates(): Promise<MarketRates> {
     ihsg: {
       value: Number(ihsg?.value ?? 0), change: ihsgD.change ?? 0, percent: ihsgD.percent ?? 0,
       as_of: (ihsg?.asOf ?? new Date()).toISOString(), source: detailStr(ihsg, "source") ?? "Bursa Efek Indonesia",
-      fetched_at: new Date().toISOString(),
+      // fetched_at = waktu data di DB (as_of), BUKAN waktu request — dulu
+      // new Date() sehingga data lama selalu tampak baru (bug 16 Des 2026).
+      fetched_at: (ihsg?.asOf ?? new Date()).toISOString(),
     },
     gold: {
       price_1g: Number(gold?.value ?? 0), previous: goldD.previous ?? 0,
       date: (gold?.asOf ?? new Date()).toISOString().slice(0, 10),
-      source: detailStr(gold, "source") ?? "Antam", fetched_at: new Date().toISOString(),
+      // Jangan klaim Antam bila sumber baris DB tidak tercatat: jalur DB
+      // adalah proksi COMEX, bukan harga Antam.
+      source: detailStr(gold, "source") ?? "Sumber publik (jalur cadangan DB)",
+      fetched_at: (gold?.asOf ?? new Date()).toISOString(),
     },
     currencies: currencies.map((r) => {
       const d = details(r);
@@ -1079,8 +1093,11 @@ export async function getMarketRates(): Promise<MarketRates> {
         buy_bn: d.buy_bn ?? v, sell_bn: d.sell_bn ?? v,
       };
     }),
-    fx_source: detailStr(currencies[0], "source") ?? "BCA",
+    // Jangan klaim BCA bila sumber baris DB tidak tercatat: jalur DB
+    // adalah kurs tengah Yahoo Finance, bukan e-Rate BCA.
+    fx_source: detailStr(currencies[0], "source") ?? "Sumber publik (jalur cadangan DB)",
     fx_fetched_at: fxFetchedAt,
+    source_kind: "db",
   };
 }
 

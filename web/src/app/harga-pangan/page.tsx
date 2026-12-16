@@ -46,6 +46,9 @@ export default async function HargaPanganPage() {
       </header>
 
       <div className="flex flex-wrap gap-2" aria-label="Ringkasan perubahan">
+        {/* Tanggal sumber tampil menonjol: PIHPS H-1 itu normal, tapi
+            pembaca harus bisa melihat umur datanya tanpa menebak. */}
+        <Badge tone="info">{t(lang, "food.marketLabel")}: {formatDateLoose(prices.source_date, lang)}</Badge>
         <Badge tone="info">{t(lang, "food.commodities", { count: prices.items.length })}</Badge>
         <Badge tone="rejected">{t(lang, "food.upCount", { count: naik })}</Badge>
         <Badge tone="active">{t(lang, "food.downCount", { count: turun })}</Badge>
@@ -58,7 +61,7 @@ export default async function HargaPanganPage() {
           <thead>
             <tr className="border-b border-line bg-surface text-xs uppercase text-muted">
               <th scope="col" className="px-4 py-3">{t(lang, "food.commodity")}</th>
-              <th scope="col" className="px-4 py-3">{t(lang, "food.todayPrice")}</th>
+              <th scope="col" className="px-4 py-3">{lang === "en" ? "Price (source date above)" : "Harga (tanggal sumber di atas)"}</th>
               <th scope="col" className="px-4 py-3">{t(lang, "food.change")}</th>
             </tr>
           </thead>

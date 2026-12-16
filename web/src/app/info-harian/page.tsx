@@ -60,7 +60,9 @@ export default async function InfoHarianPage() {
       </div>
 
       <p className="text-xs text-muted">
-        {t(lang, "info.hubSources")}
+        {lang === "en"
+          ? "Data sources: BMKG (weather, earthquakes), Kemenag via MyQuran (prayer times). Food prices from Bank Indonesia PIHPS (Tanjung Pandan market, usually previous-day data). FX, JCI and gold normally come from BCA, Yahoo Finance and emasantam.id via the scheduled JSON update; when that update is stale the site falls back to Yahoo Finance mid-market FX and a COMEX gold proxy, and the /kurs page labels that fallback honestly. Fuel prices from Pertamina Patra Niaga. Pages without data show an honest message, not estimated figures."
+          : "Sumber data: BMKG (cuaca, gempa), Kemenag via MyQuran (jadwal salat). Harga pangan dari PIHPS Bank Indonesia (pasar Tanjung Pandan, umumnya data hari sebelumnya). Kurs, IHSG dan emas normalnya dari BCA, Yahoo Finance dan emasantam.id lewat update JSON terjadwal; bila update itu basi, situs memakai cadangan kurs tengah Yahoo Finance dan proksi emas COMEX, dan halaman /kurs melabeli cadangan itu apa adanya. Harga BBM dari Pertamina Patra Niaga. Halaman yang datanya belum tersedia menampilkan pesan jujur, bukan angka perkiraan."}
       </p>
     </div>
   );

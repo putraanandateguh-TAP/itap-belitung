@@ -84,6 +84,19 @@ function isExpired(batas: string | null | undefined, today: string): boolean {
   return d != null && d < today;
 }
 
+/** Lowongan tanpa tenggat tidak pernah kedaluwarsa lewat isExpired, jadi
+ * ekor daftar berisi item berbulan-bulan yang ikut terhitung. Sembunyikan
+ * saat baca bila umurnya (dari tanggal posting, cadangan tanggal dicek)
+ * sudah >45 hari dan tidak ada batas_lamaran. */
+const NO_DEADLINE_MAX_AGE_DAYS = 45;
+function isStaleWithoutDeadline(job: CareerJob, today: string): boolean {
+  if (deadlineDate(job.batas_lamaran)) return false;
+  const posted = deadlineDate(job.tanggal_posting) ?? deadlineDate(job.dicek);
+  if (!posted) return false;
+  const ageMs = Date.parse(`${today}T00:00:00Z`) - Date.parse(`${posted}T00:00:00Z`);
+  return ageMs > NO_DEADLINE_MAX_AGE_DAYS * 86_400_000;
+}
+
 function toIsoWib(date: string | null | undefined): string {
   const d = deadlineDate(date) ?? todayWIB();
   return `${d}T00:00:00+07:00`;
@@ -106,7 +119,7 @@ export function loadCuratedJobs(now = todayWIB()): JobListing[] {
     if (!url) continue;
     const key = normUrl(url);
     if (!key || seen.has(key)) continue;
-    if (isExpired(job.batas_lamaran, now)) continue;
+    if (isExpired(job.batas_lamaran, now) || isStaleWithoutDeadline(job, now)) continue;
     seen.add(key);
     items.push({
       id: jobId(url),

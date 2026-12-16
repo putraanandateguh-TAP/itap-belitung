@@ -171,6 +171,10 @@ export interface MarketRates {
   currencies: { code: string; buy_erate: number; sell_erate: number; buy_tt: number; sell_tt: number; buy_bn: number; sell_bn: number }[];
   fx_source: string;
   fx_fetched_at: string;
+  /** Jalur data yang benar-benar dipakai: "json" = BCA e-Rate + Antam dari
+   * keuangan.json; "db" = cadangan DB (Yahoo mid-market + proksi COMEX).
+   * Label tampilan WAJIB mengikuti ini, jangan klaim BCA/Antam di jalur db. */
+  source_kind?: "json" | "db";
 }
 
 export interface JobListing {

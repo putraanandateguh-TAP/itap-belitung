@@ -136,6 +136,12 @@ export default async function HomePage() {
   const fard = prayer?.times.filter((p) => ["Subuh", "Zuhur", "Asar", "Magrib", "Isya"].includes(p.label)) ?? [];
   const nextPrayer = fard.find((p) => p.time > now) ?? fard[0];
   const usd = rates.currencies.find((c) => c.code === "USD")?.sell_erate ?? 0;
+  // PIHPS memang H-1: jangan labeli "hari ini" bila tanggal sumbernya bukan
+  // hari ini (WIB) — tampilkan tanggal sumbernya di judul kartu.
+  const todayWib = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+  const foodTitle = prices.source_date === todayWib
+    ? t(lang, "home.foodPrices")
+    : `${lang === "en" ? "Food prices" : "Harga pangan"} · ${lang === "en" ? "source" : "sumber"} ${formatDateLoose(prices.source_date, lang)}`;
   const firstPrice = prices.items[0];
 
   const base = siteUrl();
@@ -292,7 +298,7 @@ export default async function HomePage() {
                 <p className="text-sm text-muted">{t(lang, "home.prayerUnavailable")}</p>
               )}
             </InfoCard>
-            <InfoCard icon={ShoppingBasket} title={t(lang, "home.foodPrices")} href="/harga-pangan" linkLabel={t(lang, "home.viewAllPrices")}>
+            <InfoCard icon={ShoppingBasket} title={foodTitle} href="/harga-pangan" linkLabel={t(lang, "home.viewAllPrices")}>
               <ul className="flex flex-col gap-1.5 text-sm">
                 {prices.items.slice(0, 4).map((it) => (
                   <li key={it.id} className="flex justify-between gap-2">

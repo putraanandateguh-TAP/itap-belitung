@@ -1,11 +1,11 @@
 {
  "ihsg": {
   "nilai": 5076.01,
-  "perubahan": -44.5,
-  "persen": -0.87,
+  "perubahan": -94.49,
+  "persen": -1.83,
   "waktu_pasar": "2026-12-16 16:00 WIB",
   "sumber": "Yahoo Finance (^JKSE, tertunda)",
-  "diambil": "2026-12-16 17:13 WIB"
+  "diambil": "2026-12-17 02:27 WIB"
  },
  "kurs": {
   "data": {
@@ -25,8 +25,8 @@
    },
    "SGD": {
     "erate": [
-     14005.68,
-     14225.79
+     13986.37,
+     14206.15
     ],
     "tt": [
      13904.6,
@@ -39,8 +39,8 @@
    },
    "EUR": {
     "erate": [
-     19563.64,
-     19879.84
+     19455.9,
+     19768.72
     ],
     "tt": [
      19452.39,
@@ -53,8 +53,8 @@
    },
    "AUD": {
     "erate": [
-     11680.08,
-     11890.83
+     11639.91,
+     11846.39
     ],
     "tt": [
      11570.66,
@@ -67,8 +67,8 @@
    },
    "JPY": {
     "erate": [
-     112.37,
-     114.57
+     112.25,
+     114.44
     ],
     "tt": [
      111.62,
@@ -95,8 +95,8 @@
    },
    "CNH": {
     "erate": [
-     2705.8,
-     2771.39
+     2704.87,
+     2770.44
     ],
     "tt": [
      2646.32,
@@ -123,13 +123,13 @@
    }
   },
   "sumber": "BCA (e-Rate, TT Counter, Bank Notes) · beli/jual",
-  "diambil": "2026-12-16 17:13 WIB"
+  "diambil": "2026-12-17 02:27 WIB"
  },
  "emas": {
   "harga": 2483000,
   "sebelumnya": 2471000,
   "tanggal": "16 Desember 2026",
   "sumber": "emasantam.id (Antam 1 gram, situs non-resmi)",
-  "diambil": "2026-12-16 17:13 WIB"
+  "diambil": "2026-12-17 02:27 WIB"
  }
 }

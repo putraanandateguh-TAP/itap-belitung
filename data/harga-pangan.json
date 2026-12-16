@@ -1,8 +1,8 @@
 {
- "tanggal_sumber": "15-12-2026",
- "tanggal_sebelumnya": "14/12/2026",
+ "tanggal_sumber": "16-12-2026",
+ "tanggal_sebelumnya": "15/12/2026",
  "lokasi": "Pasar tradisional Tanjung Pandan (pantauan PIHPS Bank Indonesia)",
- "diambil": "2026-12-15 23:51 WIB",
+ "diambil": "2026-12-16 17:13 WIB",
  "sumber": "PIHPS Nasional Bank Indonesia (pasar tradisional Tanjung Pandan)",
  "url": "https://www.bi.go.id/hargapangan",
  "items": [
@@ -11,7 +11,7 @@
    "harga": 12100,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 12.100).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 12.100).",
    "harga_sebelumnya": 12100
   },
   {
@@ -19,7 +19,7 @@
    "harga": 14400,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 14.400).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 14.400).",
    "harga_sebelumnya": 14400
   },
   {
@@ -27,7 +27,7 @@
    "harga": 17100,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 17.100).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 17.100).",
    "harga_sebelumnya": 17100
   },
   {
@@ -35,7 +35,7 @@
    "harga": 16150,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 16.150).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 16.150).",
    "harga_sebelumnya": 16150
   },
   {
@@ -43,7 +43,7 @@
    "harga": 17550,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 17.550).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 17.550).",
    "harga_sebelumnya": 17550
   },
   {
@@ -51,15 +51,15 @@
    "harga": 17450,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 17.450).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 17.450).",
    "harga_sebelumnya": 17450
   },
   {
    "komoditas": "Daging Ayam Ras Segar",
-   "harga": 45500,
+   "harga": 45000,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 45.500).",
+   "status": "turun",
+   "perubahan": "Turun Rp 500 (1,1%) dari Rp 45.500 (15/12/2026).",
    "harga_sebelumnya": 45500
   },
   {
@@ -67,7 +67,7 @@
    "harga": 170000,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 170.000).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 170.000).",
    "harga_sebelumnya": 170000
   },
   {
@@ -75,7 +75,7 @@
    "harga": 150000,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 150.000).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 150.000).",
    "harga_sebelumnya": 150000
   },
   {
@@ -83,15 +83,15 @@
    "harga": 30200,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 30.200).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 30.200).",
    "harga_sebelumnya": 30200
   },
   {
    "komoditas": "Bawang Merah Ukuran Sedang",
-   "harga": 45750,
+   "harga": 47000,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 45.750).",
+   "status": "naik",
+   "perubahan": "Naik Rp 1.250 (2,7%) dari Rp 45.750 (15/12/2026).",
    "harga_sebelumnya": 45750
   },
   {
@@ -99,23 +99,23 @@
    "harga": 36250,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 36.250).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 36.250).",
    "harga_sebelumnya": 36250
   },
   {
    "komoditas": "Cabai Merah Keriting",
-   "harga": 105000,
+   "harga": 102500,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 105.000).",
+   "status": "turun",
+   "perubahan": "Turun Rp 2.500 (2,4%) dari Rp 105.000 (15/12/2026).",
    "harga_sebelumnya": 105000
   },
   {
    "komoditas": "Cabai Rawit Hijau",
-   "harga": 75000,
+   "harga": 72500,
    "satuan": "kg",
-   "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 75.000).",
+   "status": "turun",
+   "perubahan": "Turun Rp 2.500 (3,3%) dari Rp 75.000 (15/12/2026).",
    "harga_sebelumnya": 75000
   },
   {
@@ -123,7 +123,7 @@
    "harga": 112500,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 112.500).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 112.500).",
    "harga_sebelumnya": 112500
   },
   {
@@ -131,7 +131,7 @@
    "harga": 21750,
    "satuan": "liter",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 21.750).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 21.750).",
    "harga_sebelumnya": 21750
   },
   {
@@ -139,7 +139,7 @@
    "harga": 16500,
    "satuan": "liter",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 16.500).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 16.500).",
    "harga_sebelumnya": 16500
   },
   {
@@ -147,7 +147,7 @@
    "harga": 19750,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 19.750).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 19.750).",
    "harga_sebelumnya": 19750
   },
   {
@@ -155,7 +155,7 @@
    "harga": 19500,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 14/12/2026 (Rp 19.500).",
+   "perubahan": "Sama dengan 15/12/2026 (Rp 19.500).",
    "harga_sebelumnya": 19500
   }
  ]

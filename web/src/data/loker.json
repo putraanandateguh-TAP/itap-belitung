@@ -4,8 +4,8 @@
     "catatan": "Lowongan dari sumber publik; lamar langsung lewat link resmi. iTAP tidak memungut biaya apa pun.",
     "jumlah": {
       "belitung": 48,
-      "babel_lainnya": 143,
-      "total": 191
+      "babel_lainnya": 144,
+      "total": 192
     },
     "cakupan_babel_lainnya": "Lowongan JobStreet dan sumber lain dengan lokasi Bangka/Pangkal Pinang/Sungailiat/sejenis yang tayang sejak 2026-10-23. Lowongan lebih lama masih bisa ada di sumber aslinya.",
     "otomatis": "GitHub Actions update-data.yml (scripts/update_loker_web.py): JobStreet, NyamanKerje, Glints, Loker.id"
@@ -665,6 +665,20 @@
       "ringkasan": null,
       "bagian": "Belitung",
       "batas_lamaran": "2026-12-31"
+    },
+    {
+      "judul": "SALES AREA PANGKAL PINANG",
+      "perusahaan": "PT SWAKARYA INSAN MANDIRI CENTRAL 4",
+      "lokasi": "Gerunggang, Pangkal Pinang, Kepulauan Bangka Belitung, Indonesia",
+      "kategori": null,
+      "gaji": null,
+      "tanggal_posting": "2026-12-17",
+      "dicek": "2026-12-17",
+      "sumber": "Glints",
+      "link": "https://glints.com/id/opportunities/jobs/sales-area-pangkal-pinang/453bcecd-4e24-4938-9e5b-827f38df7977",
+      "ringkasan": null,
+      "bagian": "Babel lainnya",
+      "batas_lamaran": null
     },
     {
       "judul": "Account Officer",

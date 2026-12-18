@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { SectionIllustration } from "@/components/section-illustration";
 import { SECTION_ILLUSTRATIONS } from "@/lib/illustrations";
 import Link from "next/link";
-import { ArrowRight, CloudSun, Fuel, Megaphone, MoonStar, PhoneCall, Plane, ShoppingBasket, Siren, TrendingUp, BookOpen } from "lucide-react";
+import { CloudSun, Fuel, Megaphone, MoonStar, PhoneCall, Plane, ShoppingBasket, Siren, TrendingUp, BookOpen } from "lucide-react";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 
@@ -35,10 +35,10 @@ export default async function InfoHarianPage() {
   const lang = await getServerLang();
   const ITEMS = items(lang);
   return (
-    <div className="flex flex-col gap-6 py-8">
+    <div className="flex flex-col gap-8 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.title")}</h1>
-        <p className="mt-1 text-sm text-muted">
+        <h1 className="page-title">{t(lang, "info.title")}</h1>
+        <p className="page-lead">
           {t(lang, "info.hubDesc")}
         </p>
       </header>
@@ -47,19 +47,22 @@ export default async function InfoHarianPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {ITEMS.map((it) => (
-          <article key={it.href} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
-              <it.icon className="size-5 text-accent" aria-hidden="true" /> {it.title}
+          <article key={it.href} className="flex flex-col rounded-[14px] border border-line bg-canvas p-5 shadow-card transition-colors hover:border-gold">
+            <h2 className="flex items-center gap-2.5 text-base font-bold tracking-tight text-ink">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy-soft text-surface-dark">
+                <it.icon className="size-[18px]" aria-hidden="true" />
+              </span>
+              {it.title}
             </h2>
-            <p className="mt-2 text-sm text-muted">{it.desc}</p>
-            <Link href={it.href} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-              {t(lang, "info.open", { title: it.title.toLowerCase() })} <ArrowRight className="size-4" aria-hidden="true" />
+            <p className="mt-2 flex-1 text-sm text-muted">{it.desc}</p>
+            <Link href={it.href} className="link-plain mt-3">
+              {t(lang, "info.open", { title: it.title.toLowerCase() })}
             </Link>
           </article>
         ))}
       </div>
 
-      <p className="text-xs text-muted">
+      <p className="max-w-[75ch] text-xs leading-5 text-muted">
         {lang === "en"
           ? "Data sources: BMKG (weather, earthquakes), Kemenag via MyQuran (prayer times). Food prices from Bank Indonesia PIHPS (Tanjung Pandan market, usually previous-day data). FX, JCI and gold normally come from BCA, Yahoo Finance and emasantam.id via the scheduled JSON update; when that update is stale the site falls back to Yahoo Finance mid-market FX and a COMEX gold proxy, and the /kurs page labels that fallback honestly. Fuel prices from Pertamina Patra Niaga. Pages without data show an honest message, not estimated figures."
           : "Sumber data: BMKG (cuaca, gempa), Kemenag via MyQuran (jadwal salat). Harga pangan dari PIHPS Bank Indonesia (pasar Tanjung Pandan, umumnya data hari sebelumnya). Kurs, IHSG dan emas normalnya dari BCA, Yahoo Finance dan emasantam.id lewat update JSON terjadwal; bila update itu basi, situs memakai cadangan kurs tengah Yahoo Finance dan proksi emas COMEX, dan halaman /kurs melabeli cadangan itu apa adanya. Harga BBM dari Pertamina Patra Niaga. Halaman yang datanya belum tersedia menampilkan pesan jujur, bukan angka perkiraan."}

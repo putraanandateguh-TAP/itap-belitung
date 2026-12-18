@@ -4,7 +4,6 @@
 import type { Metadata } from "next";
 import { getMarketRates } from "@/lib/data";
 import { formatDateLoose, formatDateTimeLoose, formatNumber, formatRupiah } from "@/lib/format";
-import { Badge } from "@/components/ui";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 
@@ -32,75 +31,75 @@ export default async function KursPage() {
     : t(lang, "rates.tableTitle");
 
   return (
-    <div className="flex flex-col gap-6 py-8">
+    <div className="flex flex-col gap-8 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "rates.title")}</h1>
-        <p className="mt-1 text-sm text-muted">{t(lang, "rates.lastUpdated")}: {formatDateTimeLoose(rates.fx_fetched_at, lang)}. {t(lang, "rates.notAdvice")}</p>
+        <h1 className="page-title">{t(lang, "rates.title")}</h1>
+        <p className="page-lead">{t(lang, "rates.lastUpdated")}: {formatDateTimeLoose(rates.fx_fetched_at, lang)}. {t(lang, "rates.notAdvice")}</p>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <article className="rounded-lg border border-line bg-canvas p-4 shadow-card">
-          <h2 className="text-xs font-medium uppercase tracking-wider text-muted">{usdTitle}</h2>
-          <p className="mt-1 text-lg font-bold text-ink">{usd ? formatRupiah(usd.sell_erate) : "—"}</p>
-          <p className="text-sm text-muted">{isDb ? (lang === "en" ? "Mid-market rate, not a bank buy/sell rate." : "Kurs tengah pasar, bukan kurs beli/jual bank.") : <>{t(lang, "rates.buy")} {usd ? formatRupiah(usd.buy_erate) : "—"} · {t(lang, "rates.sell")} {usd ? formatRupiah(usd.sell_erate) : "—"}</>}</p>
+        <article className="card-data">
+          <h2 className="stat-label">{usdTitle}</h2>
+          <p className="stat-value">{usd ? formatRupiah(usd.sell_erate) : "—"}</p>
+          <p className="mt-1 text-sm tabular-nums text-muted">{isDb ? (lang === "en" ? "Mid-market rate, not a bank buy/sell rate." : "Kurs tengah pasar, bukan kurs beli/jual bank.") : <>{t(lang, "rates.buy")} {usd ? formatRupiah(usd.buy_erate) : "—"}, {t(lang, "rates.sell")} {usd ? formatRupiah(usd.sell_erate) : "—"}</>}</p>
         </article>
-        <article className="rounded-lg border border-line bg-canvas p-4 shadow-card">
-          <h2 className="text-xs font-medium uppercase tracking-wider text-muted">IHSG</h2>
-          <p className="mt-1 text-lg font-bold text-ink">{formatNumber(rates.ihsg.value)}</p>
-          <p className="text-sm">
+        <article className="card-data">
+          <h2 className="stat-label">IHSG</h2>
+          <p className="stat-value">{formatNumber(rates.ihsg.value)}</p>
+          <p className="mt-1 text-sm tabular-nums">
             <span className={rates.ihsg.change < 0 ? "font-semibold text-danger" : "font-semibold text-success"}>
               {rates.ihsg.change < 0 ? "↓" : "↑"} {formatNumber(rates.ihsg.change)} ({rates.ihsg.percent}%)
             </span>{" "}
-            <span className="text-muted">· {formatDateLoose(rates.ihsg.as_of, lang)}</span>
+            <span className="text-muted">per {formatDateLoose(rates.ihsg.as_of, lang)}</span>
           </p>
           <p className="mt-1 text-xs text-muted">{rates.ihsg.source}</p>
         </article>
-        <article className="rounded-lg border border-line bg-canvas p-4 shadow-card">
-          <h2 className="text-xs font-medium uppercase tracking-wider text-muted">{goldTitle}</h2>
-          <p className="mt-1 text-lg font-bold text-ink">{formatRupiah(rates.gold.price_1g)}</p>
-          <p className="text-sm">
+        <article className="card-data">
+          <h2 className="stat-label">{goldTitle}</h2>
+          <p className="stat-value">{formatRupiah(rates.gold.price_1g)}</p>
+          <p className="mt-1 text-sm tabular-nums">
             <span className={rates.gold.price_1g < rates.gold.previous ? "font-semibold text-danger" : "font-semibold text-success"}>
               {rates.gold.price_1g < rates.gold.previous ? `↓ ${t(lang, "rates.down")}` : `↑ ${t(lang, "rates.up")}`} {formatRupiah(Math.abs(rates.gold.price_1g - rates.gold.previous))}
             </span>{" "}
-            <span className="text-muted">{t(lang, "rates.from")} {formatRupiah(rates.gold.previous)} · {formatDateLoose(rates.gold.date, lang)}</span>
+            <span className="text-muted">{t(lang, "rates.from")} {formatRupiah(rates.gold.previous)}, {formatDateLoose(rates.gold.date, lang)}</span>
           </p>
           <p className="mt-1 text-xs text-muted">{rates.gold.source}</p>
         </article>
       </div>
 
       <section aria-labelledby="kurs-table">
-        <h2 id="kurs-table" className="text-lg font-semibold text-ink">{tableTitle}</h2>
-        <p className="mt-1 text-sm text-muted">{rates.fx_source} · {t(lang, "food.fetchedLabel")}: {formatDateTimeLoose(rates.fx_fetched_at, lang)}</p>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-canvas" tabIndex={0} role="region" aria-label={t(lang, "rates.tableAria")}>
-          <table className="w-full text-left text-sm">
+        <h2 id="kurs-table" className="section-title">{tableTitle}</h2>
+        <p className="mt-2 text-sm text-muted">{rates.fx_source}. {t(lang, "food.fetchedLabel")}: {formatDateTimeLoose(rates.fx_fetched_at, lang)}</p>
+        <div className="mt-4 overflow-x-auto rounded-[14px] border border-line bg-canvas" tabIndex={0} role="region" aria-label={t(lang, "rates.tableAria")}>
+          <table className="data-table">
             <caption className="sr-only">{t(lang, "rates.caption")}</caption>
             <thead>
-              <tr className="border-b border-line bg-surface text-xs uppercase text-muted">
-                <th scope="col" className="px-4 py-3">{t(lang, "rates.currency")}</th>
+              <tr>
+                <th scope="col">{t(lang, "rates.currency")}</th>
                 {isDb ? (
-                  <th scope="col" className="px-4 py-3">{lang === "en" ? "Mid-market rate" : "Kurs tengah"}</th>
+                  <th scope="col" className="num">{lang === "en" ? "Mid-market rate" : "Kurs tengah"}</th>
                 ) : (
                   <>
-                    <th scope="col" className="px-4 py-3">{t(lang, "rates.erateBuy")}</th>
-                    <th scope="col" className="px-4 py-3">{t(lang, "rates.erateSell")}</th>
-                    <th scope="col" className="px-4 py-3">{t(lang, "rates.ttBuy")}</th>
-                    <th scope="col" className="px-4 py-3">{t(lang, "rates.ttSell")}</th>
+                    <th scope="col" className="num">{t(lang, "rates.erateBuy")}</th>
+                    <th scope="col" className="num">{t(lang, "rates.erateSell")}</th>
+                    <th scope="col" className="num">{t(lang, "rates.ttBuy")}</th>
+                    <th scope="col" className="num">{t(lang, "rates.ttSell")}</th>
                   </>
                 )}
               </tr>
             </thead>
             <tbody>
               {rates.currencies.map((c) => (
-                <tr key={c.code} className="border-b border-line last:border-0">
-                  <td className="px-4 py-3 font-semibold text-ink">{c.code}</td>
+                <tr key={c.code}>
+                  <td className="font-semibold text-ink">{c.code}</td>
                   {isDb ? (
-                    <td className="px-4 py-3">{formatRupiah(c.sell_erate)}</td>
+                    <td className="num">{formatRupiah(c.sell_erate)}</td>
                   ) : (
                     <>
-                      <td className="px-4 py-3">{formatRupiah(c.buy_erate)}</td>
-                      <td className="px-4 py-3">{formatRupiah(c.sell_erate)}</td>
-                      <td className="px-4 py-3">{formatRupiah(c.buy_tt)}</td>
-                      <td className="px-4 py-3">{formatRupiah(c.sell_tt)}</td>
+                      <td className="num">{formatRupiah(c.buy_erate)}</td>
+                      <td className="num">{formatRupiah(c.sell_erate)}</td>
+                      <td className="num">{formatRupiah(c.buy_tt)}</td>
+                      <td className="num">{formatRupiah(c.sell_tt)}</td>
                     </>
                   )}
                 </tr>

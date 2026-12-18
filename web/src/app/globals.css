@@ -214,4 +214,86 @@
     scroll-snap-align: start;
     flex: 0 0 auto;
   }
+
+  /* ======================================================================
+     Penerapan skill frontend-design (19 Des 2026) — identitas iTAP:
+     portal warga Pulau Belitung (granit, laut, warisan timah-lada,
+     mercusuar). Brand tidak diganti; yang dibuang adalah tell generik:
+     eyebrow ALL-CAPS di semua seksi, panah di semua tautan, meta
+     titik-tengah, ubin pelangi, gradient wash dekoratif, dan kartu
+     seragam ala SaaS-kit. Emas dipakai sebagai garis penanda struktural
+     ("cahaya di granit"), bukan dekorasi. Radius mengikuti peran:
+     permukaan fitur 20px, kartu data 14px, kontrol 10px/pill.
+     ====================================================================== */
+
+  /* Kepala seksi: garis emas pendek + judul sentence-case. Garisnya
+     penanda struktur (seksi baru), menggantikan kicker huruf kapital. */
+  .section-head {
+    @apply flex items-end justify-between gap-4;
+  }
+  .section-title {
+    @apply relative pt-3 text-xl font-bold tracking-tight text-ink;
+  }
+  .section-title::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 36px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--color-gold);
+  }
+
+  /* Judul halaman dalam: skala tegas, lead maks ~65 karakter per baris. */
+  .page-title {
+    @apply text-[32px] font-bold leading-[38px] tracking-tight text-surface-dark;
+  }
+  .page-lead {
+    @apply mt-2 max-w-[65ch] text-base text-muted;
+  }
+
+  /* Kartu data: radius peran data (14px), bayangan satu tingkat. */
+  .card-data {
+    @apply rounded-[14px] border border-line bg-canvas p-5 shadow-card;
+  }
+  .stat-label {
+    @apply text-sm font-medium text-muted;
+  }
+  .stat-value {
+    @apply mt-1 text-[28px] font-bold leading-[34px] tracking-tight text-ink tabular-nums;
+  }
+
+  /* Tabel data: angka rata kanan tabular agar kolom sejajar dan mudah
+     dibandingkan; kepala sentence-case; baris hover halus. */
+  .data-table {
+    @apply w-full text-left text-sm;
+  }
+  .data-table thead th {
+    @apply border-b border-line bg-surface px-4 py-3 text-sm font-semibold text-muted;
+  }
+  .data-table tbody td {
+    @apply border-b border-line px-4 py-3;
+  }
+  .data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .data-table tbody tr {
+    transition: background-color var(--motion-fast) var(--motion-ease);
+  }
+  .data-table tbody tr:hover {
+    background: var(--color-navy-soft);
+  }
+  .data-table .num {
+    @apply text-right tabular-nums;
+  }
+  .data-table th.num {
+    @apply text-right;
+  }
+
+  /* Tautan teks polos: tanpa panah tempelan; affordance dari warna +
+     underline saat hover/fokus. */
+  .link-plain {
+    @apply inline-flex items-center text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent;
+  }
 }

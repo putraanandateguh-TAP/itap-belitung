@@ -5,7 +5,7 @@
 // gambar, ikon, teks, atau kode Satam. Data tetap dari sumber yang sama.
 import Link from "next/link";
 import {
-  ArrowRight, BookOpen, Briefcase, ChevronRight, Clock3, CloudSun, Coins, DollarSign, LayoutGrid,
+  BookOpen, Briefcase, ChevronRight, Clock3, CloudSun, Coins, DollarSign, LayoutGrid,
   MoonStar, PenLine, ShoppingBasket, Siren, TrendingUp, type LucideIcon,
 } from "lucide-react";
 import { getFeaturedCached, getLatestCached, getPopularCached, getChannelTeasersCached, getDailyPricesCached, getMarketRatesCached, listJobsCached } from "@/lib/data";
@@ -32,46 +32,37 @@ const CHANNEL_ORDER: Channel[] = ["berita", "kuliner", "wisata", "sejarah", "bud
 // kecepatan dicapai lewat cache DATA 5 menit (unstable_cache di lib/data.ts
 // + lib/daily.ts, varian *Cached di bawah) + 1 query teaser kanal, bukan
 // ISR. Bahasa per pengunjung tetap benar karena render tetap per-request.
-const CHANNEL_KICKER: Record<Channel, string> = {
-  berita: "home.kickerBerita",
-  kuliner: "home.kickerKuliner",
-  wisata: "home.kickerWisata",
-  sejarah: "home.kickerSejarah",
-  budaya: "home.kickerBudaya",
-  legenda: "home.kickerLegenda",
-};
-
 /** Jam sekarang di WIB, "HH:MM". */
 function nowHHMM(): string {
   return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta" }).format(new Date());
 }
 
-function SectionHead({ id, kicker, title, href, linkLabel }: { id: string; kicker?: string; title: string; href?: string; linkLabel?: string }) {
+function SectionHead({ id, title, href, linkLabel }: { id: string; title: string; href?: string; linkLabel?: string }) {
   return (
-    <div className="flex items-end justify-between gap-4">
-      <div>
-        {kicker && <p className="text-[11px] font-bold uppercase tracking-widest text-muted">{kicker}</p>}
-        <h2 id={id} className="mt-1 text-xl font-bold text-ink">{title}</h2>
-      </div>
+    <div className="section-head">
+      <h2 id={id} className="section-title">{title}</h2>
       {href && linkLabel && (
-        <Link href={href} className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-line bg-canvas px-3 text-sm font-semibold text-surface-dark shadow-sm hover:bg-navy-soft focus-visible:outline-2 focus-visible:outline-accent">
-          {linkLabel} <ArrowRight className="size-4" aria-hidden="true" />
+        <Link href={href} className="link-plain shrink-0 pb-1">
+          {linkLabel}
         </Link>
       )}
     </div>
   );
 }
 
-function QuickTile({ href, icon: Icon, label, value, tone }: { href: string; icon: LucideIcon; label: string; value: string; tone: string }) {
+/* Ubin info cepat seragam putih-navy (frontend-design: warna pelangi per
+   ubin adalah dekorasi tanpa makna; yang membedakan ubin adalah ikon dan
+   angkanya, bukan warnanya). */
+function QuickTile({ href, icon: Icon, label, value }: { href: string; icon: LucideIcon; label: string; value: string }) {
   return (
     <li>
-      <Link href={href} className={`flex h-full min-w-[150px] items-center gap-3 rounded-2xl border px-3 py-2.5 shadow-sm hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent ${tone}`}>
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-canvas shadow-sm">
+      <Link href={href} className="flex h-full min-w-[150px] items-center gap-3 rounded-[14px] border border-line bg-canvas px-3 py-2.5 shadow-sm transition-colors hover:border-gold focus-visible:outline-2 focus-visible:outline-accent">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-navy-soft text-surface-dark">
           <Icon className="size-[18px]" aria-hidden="true" />
         </span>
         <span className="min-w-0">
           <span className="block text-[11px] leading-4 text-muted">{label}</span>
-          <span className="block truncate text-sm font-bold text-ink">{value}</span>
+          <span className="block truncate text-sm font-bold tabular-nums text-ink">{value}</span>
         </span>
       </Link>
     </li>
@@ -80,7 +71,7 @@ function QuickTile({ href, icon: Icon, label, value, tone }: { href: string; ico
 
 function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: LucideIcon; title: string; children: React.ReactNode; href: string; linkLabel: string }) {
   return (
-    <article className="flex flex-col rounded-3xl border border-line bg-canvas p-5 shadow-card">
+    <article className="flex flex-col rounded-[20px] border border-line bg-canvas p-5 shadow-card">
       <h3 className="flex items-center gap-2 text-base font-bold text-ink">
         <span className="flex size-8 items-center justify-center rounded-full bg-navy-soft text-surface-dark">
           <Icon className="size-4" aria-hidden="true" />
@@ -88,8 +79,8 @@ function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: Luci
         {title}
       </h3>
       <div className="mt-3 flex-1">{children}</div>
-      <Link href={href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-        {linkLabel} <ArrowRight className="size-4" aria-hidden="true" />
+      <Link href={href} className="link-plain mt-4">
+        {linkLabel}
       </Link>
     </article>
   );
@@ -170,53 +161,55 @@ export default async function HomePage() {
           },
         ]}
       />
-      {/* Judul ringkas + chip cuaca */}
-      <section aria-labelledby="hero-title" className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-ink">{t(lang, "home.heroKicker")}</p>
-            <h1 id="hero-title" className="mt-1 text-[26px] font-bold leading-tight text-surface-dark md:text-[32px]">
-              {t(lang, "home.heroTitle")} <span className="text-accent">{t(lang, "home.heroTitleAccent")}</span>
+      {/* Hero editorial: judul besar satu warna (tanpa kata aksen, tanpa
+          kicker huruf kapital), subjudul tampil, cuaca sebagai panel navy
+          bergaris emas — satu momen berani, sisanya tenang. */}
+      <section aria-labelledby="hero-title" className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-2xl">
+            <h1 id="hero-title" className="text-[34px] font-bold leading-[40px] tracking-tight text-surface-dark md:text-[44px] md:leading-[50px]">
+              {t(lang, "home.heroTitle")} {t(lang, "home.heroTitleAccent")}
             </h1>
-            <p className="sr-only">{t(lang, "home.heroSub")}</p>
+            <p className="mt-3 max-w-[60ch] text-base text-muted">{t(lang, "home.heroSub")}</p>
           </div>
           <Link
             href="/info-harian/cuaca"
-            className="inline-flex items-center gap-3 self-start rounded-2xl border border-amber-200 bg-gold-soft px-4 py-2 shadow-sm hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent md:self-auto"
+            className="relative inline-flex items-center gap-3 self-start overflow-hidden rounded-[14px] bg-surface-dark py-3 pl-5 pr-4 shadow-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:self-auto"
           >
-            <CloudSun className="size-7 text-gold-ink" aria-hidden="true" />
-            <span className="text-sm text-gold-ink">
+            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[3px] bg-gold" />
+            <CloudSun className="size-7 text-gold" aria-hidden="true" />
+            <span className="text-sm text-white/85">
               {weather && weatherNow ? (
                 <>
-                  <b className="text-lg text-ink">{weatherNow.temp !== null ? `${weatherNow.temp}°` : "—"}</b> {weatherNow.desc}
-                  <span className="block text-xs">BMKG · Tanjung Pandan</span>
+                  <b className="text-lg tabular-nums text-ink-on-dark">{weatherNow.temp !== null ? `${weatherNow.temp}°` : "—"}</b> {weatherNow.desc}
+                  <span className="block text-xs text-white/70">BMKG, Tanjung Pandan</span>
                 </>
               ) : (
                 <>
-                  <b className="text-ink">{t(lang, "home.weatherChip")}</b>
-                  <span className="block text-xs">BMKG · Tanjung Pandan</span>
+                  <b className="text-ink-on-dark">{t(lang, "home.weatherChip")}</b>
+                  <span className="block text-xs text-white/70">BMKG, Tanjung Pandan</span>
                 </>
               )}
             </span>
-            <ChevronRight className="size-4 text-gold-ink" aria-hidden="true" />
+            <ChevronRight className="size-4 text-white/70" aria-hidden="true" />
           </Link>
         </div>
 
         {/* Ubin info cepat — bisa digeser di HP */}
         <ul className="swipe-row -mx-4 gap-3 px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0" aria-label={t(lang, "home.quickInfo")}>
-          <QuickTile href="/info-harian/salat" icon={Clock3} tone="border-emerald-200 bg-emerald-50 text-emerald-700"
+          <QuickTile href="/info-harian/salat" icon={Clock3}
             label={t(lang, "home.tileNextPrayer")} value={nextPrayer ? `${nextPrayer.label} ${nextPrayer.time}` : t(lang, "home.tileSeeSchedule")} />
           {firstPrice && (
-            <QuickTile href="/harga-pangan" icon={ShoppingBasket} tone="border-orange-200 bg-orange-50 text-orange-700"
+            <QuickTile href="/harga-pangan" icon={ShoppingBasket}
               label={firstPrice.commodity} value={`${formatRupiah(firstPrice.price)}/${firstPrice.unit}`} />
           )}
-          <QuickTile href="/kurs" icon={DollarSign} tone="border-blue-200 bg-blue-50 text-blue-700"
+          <QuickTile href="/kurs" icon={DollarSign}
             label={t(lang, "home.tileUsd")} value={usd ? formatRupiah(usd) : "—"} />
-          <QuickTile href="/lowongan" icon={Briefcase} tone="border-violet-200 bg-violet-50 text-violet-700"
+          <QuickTile href="/lowongan" icon={Briefcase}
             label={t(lang, "home.jobs")} value={t(lang, "home.tileJobsValue", { n: jobs.length })} />
-          <QuickTile href="/info-harian/darurat" icon={Siren} tone="border-rose-200 bg-rose-50 text-rose-700"
-            label={t(lang, "home.tileEmergency")} value="110 · 113 · 118" />
-          <QuickTile href="/info-harian" icon={LayoutGrid} tone="border-line bg-navy-soft text-surface-dark"
+          <QuickTile href="/info-harian/darurat" icon={Siren}
+            label={t(lang, "home.tileEmergency")} value="110, 113, 118" />
+          <QuickTile href="/info-harian" icon={LayoutGrid}
             label={t(lang, "home.tileMore")} value={t(lang, "home.tileAllInfo")} />
         </ul>
       </section>
@@ -224,11 +217,11 @@ export default async function HomePage() {
       {/* Sorotan berfoto + kabar terbaru */}
       <div className="grid gap-6 lg:grid-cols-[1.65fr_1fr]">
         {hero && <HeroStory article={hero} />}
-        <section aria-labelledby="terbaru-title" className="rounded-[28px] border border-line bg-canvas p-4 shadow-card md:p-5">
-          <div className="flex items-center justify-between gap-3 px-2">
-            <h2 id="terbaru-title" className="text-[13px] font-bold uppercase tracking-widest text-surface-dark">{t(lang, "home.latestNews")}</h2>
-            <Link href="/kanal/berita" className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-              {t(lang, "home.allNews")} <ArrowRight className="size-4" aria-hidden="true" />
+        <section aria-labelledby="terbaru-title" className="rounded-[20px] border border-line bg-canvas p-4 shadow-card md:p-5">
+          <div className="section-head px-2">
+            <h2 id="terbaru-title" className="section-title">{t(lang, "home.latestNews")}</h2>
+            <Link href="/kanal/berita" className="link-plain shrink-0 pb-1">
+              {t(lang, "home.allNews")}
             </Link>
           </div>
           <ul className="mt-2 flex flex-col divide-y divide-line">
@@ -239,15 +232,16 @@ export default async function HomePage() {
 
       {/* Terpopuler bernomor + info harian */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <section aria-labelledby="populer-title" className="rounded-[28px] border border-line bg-gradient-to-b from-navy-soft to-canvas p-5 shadow-card">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-muted">{t(lang, "home.popularKicker")}</p>
-          <h2 id="populer-title" className="mt-1 text-xl font-bold text-ink">{t(lang, "home.mostSought")}</h2>
+        {/* Peringkat adalah urutan nyata, jadi nomornya bermakna — emas
+            sebagai penanda peringkat, tanpa gradient wash. */}
+        <section aria-labelledby="populer-title" className="rounded-[20px] border border-line bg-canvas p-5 shadow-card">
+          <h2 id="populer-title" className="section-title">{t(lang, "home.mostSought")}</h2>
           <ol className="mt-3 flex flex-col divide-y divide-line">
             {popularUnique.map((a, i) => (
               <li key={a.id} className="flex items-start gap-3 py-3">
-                <span aria-hidden="true" className="w-8 shrink-0 text-xl font-bold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</span>
+                <span aria-hidden="true" className="w-8 shrink-0 text-xl font-bold tabular-nums text-gold-ink">{i + 1}</span>
                 <div className="min-w-0">
-                  <p className={`text-[11px] font-bold uppercase tracking-widest ${CHANNEL_STYLE[a.channel].text}`}>{channelLabel(a.channel, lang)}</p>
+                  <p className={`text-xs font-semibold ${CHANNEL_STYLE[a.channel].text}`}>{channelLabel(a.channel, lang)}</p>
                   <Link href={`/artikel/${a.slug}`} className="font-semibold leading-snug text-ink hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
                     {a.title_id}
                   </Link>
@@ -259,7 +253,7 @@ export default async function HomePage() {
         </section>
 
         <section aria-labelledby="info-title" className="lg:col-span-2">
-          <SectionHead id="info-title" kicker={t(lang, "home.infoKicker")} title={t(lang, "home.dailyInfo")} href="/info-harian" linkLabel={t(lang, "common.showMore")} />
+          <SectionHead id="info-title" title={t(lang, "home.dailyInfo")} href="/info-harian" linkLabel={t(lang, "common.showMore")} />
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {/* Kartu cuaca + salat (M5, A5): dari cache yang sama dengan
                 /api/daily/*; tanpa cache tampilkan pesan jujur, bukan angka karangan. */}
@@ -331,7 +325,6 @@ export default async function HomePage() {
         <section key={channel} aria-labelledby={`kanal-${channel}`}>
           <SectionHead
             id={`kanal-${channel}`}
-            kicker={t(lang, CHANNEL_KICKER[channel])}
             title={channelLabel(channel, lang)}
             href={`/kanal/${channel}`}
             linkLabel={t(lang, "home.allChannel", { channel: channelLabel(channel, lang).toLowerCase() })}
@@ -344,11 +337,11 @@ export default async function HomePage() {
         </section>
       ))}
 
-      {/* CTA kontributor + produk — kartu navy dengan tombol emas */}
-      <section aria-labelledby="cta-title" className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-surface-dark via-surface-dark to-accent-dark px-6 py-10 text-ink-on-dark md:px-12">
-        <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-gold/20 blur-2xl" />
-        <p className="text-[11px] font-bold uppercase tracking-widest text-gold">{t(lang, "home.ctaKicker")}</p>
-        <h2 id="cta-title" className="mt-2 text-2xl font-bold">{t(lang, "home.ctaTitle")}</h2>
+      {/* CTA kontributor + produk — navy solid bergaris emas, tanpa
+          gradient/blob dekoratif. */}
+      <section aria-labelledby="cta-title" className="relative overflow-hidden rounded-[20px] bg-surface-dark px-6 py-10 text-ink-on-dark md:px-12">
+        <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[3px] bg-gold" />
+        <h2 id="cta-title" className="text-2xl font-bold tracking-tight">{t(lang, "home.ctaTitle")}</h2>
         <p className="mt-2 max-w-xl text-base text-white/85">{t(lang, "home.ctaSub")}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/kontributor/tulis" className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-surface-dark hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">

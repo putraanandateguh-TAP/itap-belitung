@@ -87,6 +87,24 @@ export default async function JualBeliPage({
         sortLabels={SORT_LABELS}
       />
 
+      {result.total === 0 && (
+        <section aria-label={lang === "en" ? "How to post an offer" : "Cara pasang penawaran"} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
+          <h2 className="text-base font-bold text-ink">{lang === "en" ? "Belitung marketplace — be the first to post" : "Pasar warga Belitung — jadi yang pertama pasang"}</h2>
+          <p className="mt-2 text-sm text-muted">{lang === "en"
+            ? "No offers yet, and iTAP does not invent listings. Categories ready for your goods: vehicles, electronics, household, clothing, hobbies, property and more. Post with a real photo, honest condition and price; transactions happen directly between buyer and seller."
+            : "Belum ada penawaran, dan iTAP tidak mengarang listing. Kategori siap untuk barangmu: kendaraan, elektronik, rumah tangga, pakaian, hobi, properti, dan lainnya. Pasang dengan foto asli, kondisi dan harga jujur; transaksi langsung antara pembeli dan penjual."}</p>
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-muted">
+            <li>{lang === "en" ? "Tap Post an offer and sign in." : "Ketuk Pasang penawaran lalu masuk akun."}</li>
+            <li>{lang === "en" ? "Add photos, category, condition, price and location in Belitung." : "Isi foto, kategori, kondisi, harga, dan lokasi di Belitung."}</li>
+            <li>{lang === "en" ? "Read the marketplace rules, then publish — buyers contact you directly." : "Baca aturan jual beli, lalu terbitkan — pembeli menghubungimu langsung."}</li>
+          </ol>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <ButtonLink href="/jual-beli/pasang">{t(lang, "market.postFirst")}</ButtonLink>
+            <ButtonLink href="/jual-beli/aturan" variant="secondary">{t(lang, "market.rules")}</ButtonLink>
+          </div>
+        </section>
+      )}
+
       {result.items.length === 0 ? (
         <EmptyState
           title={t(lang, "market.empty")}

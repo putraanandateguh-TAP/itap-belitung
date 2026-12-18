@@ -8,6 +8,7 @@ import { formatDateLoose, formatDateTimeLoose, formatRupiah } from "@/lib/format
 import { Badge } from "@/components/ui";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
+import { OfficialLinks } from "@/components/official-links";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/harga-pangan" },
@@ -82,6 +83,10 @@ export default async function HargaPanganPage() {
       <p className="text-sm text-muted">
         {t(lang, "food.note")}
       </p>
+      <OfficialLinks
+        note={lang === "en" ? "Prices from Bank Indonesia PIHPS (Tanjung Pandan traditional market, usually previous-day). PIHPS publishes prices, not stock levels — stock is not shown rather than invented." : "Harga dari PIHPS Bank Indonesia (pasar tradisional Tanjung Pandan, umumnya H-1). PIHPS menerbitkan harga, bukan stok — stok tidak ditampilkan daripada dikarang."}
+        links={[{ href: "https://www.bi.go.id/hargapangan", label: "PIHPS Bank Indonesia — Harga Pangan" }]}
+      />
     </div>
   );
 }

@@ -6,6 +6,7 @@
 import type { Metadata } from "next";
 import { getDailySnapshot } from "@/lib/daily";
 import { DailyStamp } from "@/components/daily-ui";
+import { OfficialLinks } from "@/components/official-links";
 import Link from "next/link";
 import { Banner } from "@/components/ui";
 import { getServerLang } from "@/lib/i18n-server";
@@ -58,6 +59,56 @@ export default async function TransportPage() {
             <p className="mt-2 text-sm text-muted">{g.desc}</p>
           </article>
         ))}
+      </section>
+
+      <section aria-label={en ? "Airlines serving Belitung" : "Maskapai yang melayani Belitung"} className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-base font-bold text-ink">{en ? "Flights — H.A.S. Hanandjoeddin Airport (TJQ)" : "Pesawat — Bandara H.A.S. Hanandjoeddin (TJQ)"}</h2>
+          <p className="mt-1 text-sm text-muted">{en
+            ? "Domestic routes only for now (the airport is international-status but no scheduled international flights yet). Live prices and schedules are on each airline's official site — iTAP does not invent fares."
+            : "Saat ini rute domestik saja (bandara berstatus internasional, tetapi belum ada penerbangan internasional terjadwal). Harga dan jadwal live ada di situs resmi tiap maskapai — iTAP tidak mengarang tarif."}</p>
+        </div>
+        {[
+          { name: "Lion Air", route: "TJQ ⇄ Jakarta (Soekarno-Hatta), Pangkal Pinang, Palembang", href: "https://www.lionair.co.id/" },
+          { name: "Sriwijaya Air", route: "TJQ ⇄ Jakarta (Soekarno-Hatta), Pangkal Pinang", href: "https://www.sriwijayaair.co.id/" },
+          { name: "Batik Air", route: "TJQ ⇄ Jakarta (Soekarno-Hatta)", href: "https://www.batikair.com/" },
+          { name: "Citilink", route: "TJQ ⇄ Jakarta (Soekarno-Hatta)", href: "https://www.citilink.co.id/" },
+          { name: "Garuda Indonesia", route: "TJQ ⇄ Jakarta (Soekarno-Hatta)", href: "https://www.garuda-indonesia.com/" },
+          { name: "Super Air Jet", route: "TJQ ⇄ Jakarta (Soekarno-Hatta)", href: "https://www.superairjet.com/" },
+        ].map((op) => (
+          <article key={op.name} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
+            <h3 className="text-base font-bold text-ink">{op.name}</h3>
+            <p className="mt-1 text-sm text-muted">{en ? "Domestic" : "Domestik"} · {op.route}</p>
+            <a href={op.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent">
+              {en ? `Live prices & schedule — ${op.name}` : `Harga & jadwal live — ${op.name}`}
+            </a>
+          </article>
+        ))}
+      </section>
+
+      <section aria-label={en ? "Ships serving Belitung" : "Kapal yang melayani Belitung"} className="flex flex-col gap-4">
+        <div>
+          <h2 className="text-base font-bold text-ink">{en ? "Ships — Tanjung Pandan Port" : "Kapal — Pelabuhan Tanjung Pandan"}</h2>
+          <p className="mt-1 text-sm text-muted">{en
+            ? "Live ticket prices and sailing schedules are on each operator's official site — iTAP does not invent fares or sailing days."
+            : "Harga tiket dan jadwal layar live ada di situs resmi tiap operator — iTAP tidak mengarang tarif atau hari layar."}</p>
+        </div>
+        {[
+          { name: "Express Bahari (kapal cepat)", route: en ? "Tanjung Pandan ⇄ Pangkalpinang (Pangkal Balam), Bangka" : "Tanjung Pandan ⇄ Pangkalpinang (Pangkal Balam), Bangka", href: "https://expressbahari.com/" },
+          { name: "PELNI — KM Kelimutu", route: en ? "Tanjung Priok ⇄ Tanjung Pandan ⇄ Pontianak and onward ports (liner route)" : "Tanjung Priok ⇄ Tanjung Pandan ⇄ Pontianak dan pelabuhan lanjutan (rute liner)", href: "https://www.pelni.co.id/" },
+        ].map((op) => (
+          <article key={op.name} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
+            <h3 className="text-base font-bold text-ink">{op.name}</h3>
+            <p className="mt-1 text-sm text-muted">{en ? "Domestic" : "Domestik"} · {op.route}</p>
+            <a href={op.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent">
+              {en ? `Live prices & schedule — ${op.name}` : `Harga & jadwal live — ${op.name}`}
+            </a>
+          </article>
+        ))}
+        <OfficialLinks
+          note={en ? "Compare live domestic/international flight prices from Belitung:" : "Bandingkan harga penerbangan domestik/internasional live dari Belitung:"}
+          links={[{ href: "https://www.google.com/travel/flights?q=penerbangan+dari+Tanjung+Pandan+TJQ", label: "Google Flights — dari TJQ" }]}
+        />
       </section>
 
       <section aria-label={en ? "Before you travel" : "Sebelum berangkat"} className="rounded-lg border border-line bg-canvas p-4 shadow-card">

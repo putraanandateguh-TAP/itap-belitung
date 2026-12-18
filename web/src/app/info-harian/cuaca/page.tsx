@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getDailySnapshot } from "@/lib/daily";
 import { parseWeatherPayload } from "@/lib/daily-parse";
 import { DailyEmpty, DailyStamp, DailyUnparsed } from "@/components/daily-ui";
+import { OfficialLinks } from "@/components/official-links";
 import { formatDateWIB } from "@/lib/format";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
@@ -79,6 +80,13 @@ export default async function CuacaPage() {
           </div>
         );
       })()}
+            <OfficialLinks
+              note={lang === "en" ? "Hourly BMKG forecast above, refreshed from BMKG. For Google's live weather view of Tanjung Pandan, open Google Weather:" : "Prakiraan per jam BMKG di atas disegarkan dari BMKG. Untuk tampilan cuaca live Google Tanjung Pandan, buka Google Cuaca:"}
+              links={[
+                { href: "https://www.google.com/search?q=cuaca+Tanjung+Pandan+Belitung", label: lang === "en" ? "Google Weather — Tanjung Pandan" : "Google Cuaca — Tanjung Pandan" },
+                { href: "https://www.bmkg.go.id/cuaca/prakiraan-cuaca", label: "BMKG — Prakiraan Cuaca" },
+              ]}
+            />
     </div>
   );
 }

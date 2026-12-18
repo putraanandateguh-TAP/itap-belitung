@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { getMarketRates } from "@/lib/data";
 import { formatDateLoose, formatDateTimeLoose, formatNumber, formatRupiah } from "@/lib/format";
 import { Badge } from "@/components/ui";
+import { OfficialLinks } from "@/components/official-links";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 
@@ -111,6 +112,17 @@ export default async function KursPage() {
         <p className="mt-3 text-sm text-muted">
           {t(lang, "rates.note")}
         </p>
+        <div className="mt-4">
+          <OfficialLinks
+            note={lang === "en" ? "Check live rates at the official sources used above:" : "Cek kurs live di sumber resmi yang dipakai di atas:"}
+            links={[
+              { href: "https://www.bca.co.id/id/informasi/kurs", label: "BCA — Kurs e-Rate" },
+              { href: "https://finance.yahoo.com/quote/%5EJKSE/", label: "Yahoo Finance — IHSG" },
+              { href: "https://emasantam.id/", label: "Emas Antam — Harga Emas" },
+              { href: "https://www.bi.go.id/id/statistik/informasi-kurs/transaksi-bi/default.aspx", label: "Bank Indonesia — Kurs Transaksi" },
+            ]}
+          />
+        </div>
       </section>
     </div>
   );

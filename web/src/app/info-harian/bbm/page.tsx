@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import bbm from "@/data/bbm.json";
+import { OfficialLinks } from "@/components/official-links";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/info-harian/bbm" },
@@ -67,6 +68,14 @@ export default async function BbmPage() {
           {bbm.source}
         </a>
       </p>
+
+      <OfficialLinks
+        note={lang === "en" ? "Pertamina publishes fuel prices as a web page (no public realtime API) and adjusts at most monthly; prices above are the last verified Bangka Belitung list. Check live prices and promos in MyPertamina:" : "Pertamina menerbitkan harga BBM sebagai halaman web (tanpa API realtime publik) dan menyesuaikan paling sering sebulan sekali; harga di atas daftar Bangka Belitung terakhir terverifikasi. Cek harga live dan promo di MyPertamina:"}
+        links={[
+          { href: "https://mypertamina.id/", label: "MyPertamina" },
+          { href: "https://www.pertamina.com/id/harga-bbm", label: "Pertamina — Harga BBM" },
+        ]}
+      />
     </div>
   );
 }

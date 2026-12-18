@@ -1,6 +1,8 @@
 name: Update info keuangan
 on:
-  schedule: [{cron: "15 2,5,9 * * 1-5"}]   # 09:15, 12:15, 16:15 WIB, Senin-Jumat
+  # Digeser dari :15 ke :40 dan satu jam lebih awal agar tidak antre
+  # tepat sebelum slot update-data (:17) di grup concurrency yang sama.
+  schedule: [{cron: "40 1,4,8 * * 1-5"}]   # 08:40, 11:40, 15:40 WIB, Senin-Jumat
   workflow_dispatch:
 permissions: {contents: write}
 # Grup concurrency SAMA dengan update-data.yml: kedua workflow menulis file
@@ -13,7 +15,12 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
+      # ref: main = ambil main TERBARU saat job benar-benar jalan, bukan SHA
+      # saat jadwal terpicu. Run yang antre berjam-jam di grup concurrency
+      # sebelumnya checkout SHA lama lalu gagal rebase (konflik keuangan.json
+      # dengan commit data harian yang masuk selama antre) — 18 Des 2026.
       - uses: actions/checkout@v4
+        with: {ref: main}
       - run: python3 scripts/update_keuangan.py
       - run: |
           cp data/keuangan.json web/src/data/keuangan.json
@@ -21,4 +28,17 @@ jobs:
           git add data/keuangan.json web/src/data/keuangan.json
           git diff --cached --quiet && echo "Tidak ada perubahan" && exit 0
           git commit -m "info keuangan $(TZ=Asia/Jakarta date '+%F %H:%M') WIB"
-          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
+          for i in 1 2 3; do
+            if git pull --rebase && git push; then exit 0; fi
+            # Konflik rebase (main bergerak selama job jalan): batalkan,
+            # samakan dengan main terbaru, jalankan ulang script di atasnya.
+            git rebase --abort 2>/dev/null || true
+            git fetch origin main && git reset --hard origin/main
+            python3 scripts/update_keuangan.py || exit 1
+            cp data/keuangan.json web/src/data/keuangan.json
+            git add data/keuangan.json web/src/data/keuangan.json
+            git diff --cached --quiet && echo "Sudah sama dengan main" && exit 0
+            git commit -m "info keuangan $(TZ=Asia/Jakarta date '+%F %H:%M') WIB"
+            sleep 5
+          done
+          git push

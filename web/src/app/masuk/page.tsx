@@ -195,7 +195,7 @@ function MasukForm() {
 
   return (
     <div className="mx-auto max-w-md py-10">
-      <h1 className="text-xl font-bold text-ink">{title}</h1>
+      <h1 className="page-title">{title}</h1>
       <p className="mt-1 text-sm text-muted">
         {mode === "reset"
           ? t("auth.resetSub")

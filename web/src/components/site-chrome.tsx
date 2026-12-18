@@ -92,7 +92,7 @@ export function SiteHeader() {
       </a>
       {/* Strip info navy */}
       <div className="bg-surface-dark text-ink-on-dark">
-        <div className="mx-auto flex h-7 max-w-[1200px] items-center justify-between gap-3 px-4 text-xs">
+        <div className="mx-auto flex h-8 max-w-[1200px] items-center justify-between gap-3 px-4 text-xs sm:px-6 lg:px-8">
           <span className="inline-flex min-w-0 items-center gap-1 truncate">
             <MapPin className="size-3 shrink-0 text-gold" aria-hidden="true" /> {t("header.stripPlace")}
           </span>
@@ -101,9 +101,9 @@ export function SiteHeader() {
       </div>
 
       {/* Baris logo + aksi */}
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4">
+      <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-3 px-4 sm:h-16 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-accent" aria-label="iTAP Belitung — Beranda">
-          <Image src="/images/logo-itap-belitung.png" alt="iTAP Belitung" width={1536} height={1024} sizes="132px" className="h-11 w-auto" priority />
+          <Image src="/images/logo-itap-belitung.png" alt="iTAP Belitung" width={1536} height={1024} sizes="132px" className="h-10 w-auto sm:h-11" priority />
         </Link>
 
         <div className="ml-auto flex items-center gap-2">
@@ -147,7 +147,7 @@ export function SiteHeader() {
 
       {/* Baris kanal berbentuk pil — bisa digeser di HP */}
       <nav aria-label={t("nav.mainChannels")} className="border-t border-line/70">
-        <ul ref={pillRow} className="swipe-row relative mx-auto max-w-[1200px] gap-2 px-4 py-2">
+        <ul ref={pillRow} className="swipe-row relative mx-auto max-w-[1200px] gap-1.5 px-4 py-2 sm:px-6 lg:px-8">
           {PILL_LINKS.map((l) => {
             const active = isActive(l.href);
             const Icon = l.icon;
@@ -156,7 +156,7 @@ export function SiteHeader() {
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent ${active ? "bg-surface-dark text-ink-on-dark shadow-sm" : "text-ink hover:bg-navy-soft"}`}
+                  className={`inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-accent ${active ? "bg-surface-dark font-semibold text-ink-on-dark shadow-sm" : "text-muted hover:bg-navy-soft hover:text-surface-dark"}`}
                 >
                   <Icon className={`size-4 ${active ? "text-gold" : "text-muted"}`} aria-hidden="true" />
                   {l.label}
@@ -264,8 +264,8 @@ export function SiteFooter() {
     label: channelLabel(c, lang),
   }));
   return (
-    <footer className="mt-16 rounded-t-[28px] bg-surface-dark pb-24 text-ink-on-dark md:pb-0">
-      <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-12 md:grid-cols-4">
+    <footer className="mt-20 bg-surface-dark pb-24 text-ink-on-dark md:pb-0">
+      <div className="mx-auto grid max-w-[1200px] gap-10 px-4 py-14 sm:px-6 md:grid-cols-4 lg:px-8">
         <div>
           <p className="inline-flex items-center gap-2 text-lg font-bold">
             <span className="inline-flex rounded-xl bg-canvas p-1"><Image src="/images/logo-itap-belitung.png" alt="" width={1536} height={1024} sizes="96px" className="h-8 w-auto" /></span>
@@ -278,43 +278,43 @@ export function SiteFooter() {
         </div>
         <nav aria-label={t("nav.channels")}>
           <p className="text-xs font-bold uppercase tracking-widest text-gold">{t("nav.channels")}</p>
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
+          <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {CHANNEL_LINKS.map((l) => (
-              <li key={l.href}><Link href={l.href} className="text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent">{l.label}</Link></li>
+              <li key={l.href}><Link href={l.href} className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{l.label}</Link></li>
             ))}
             {/* Hub cerita budaya (/budaya) — label dibedakan ("Budaya Belitung")
                 supaya tidak dobel dengan "Budaya" (/kanal/budaya) di atas.
                 Sebelumnya tautan ini salah masuk di kolom "Info Harian". */}
-            <li><Link href="/budaya" className="text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("budaya.title")}</Link></li>
+            <li><Link href="/budaya" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("budaya.title")}</Link></li>
           </ul>
         </nav>
         <nav aria-label={t("nav.dailyInfo")}>
           <p className="text-xs font-bold uppercase tracking-widest text-gold">{t("nav.dailyInfoItap")}</p>
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
-            <li><Link href="/info-harian" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.dailyInfo")}</Link></li>
-            <li><Link href="/ai" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.ai")}</Link></li>
-            <li><Link href="/penerjemah" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.translator")}</Link></li>
-            <li><Link href="/harga-pangan" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.foodPrices")}</Link></li>
-            <li><Link href="/kurs" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.rates")}</Link></li>
-            <li><Link href="/lowongan" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.jobs")}</Link></li>
-            <li><Link href="/produk" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.digitalProducts")}</Link></li>
-            <li><Link href="/jasa" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.services")}</Link></li>
-            <li><Link href="/kedai" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.kedai")}</Link></li>
+          <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+            <li><Link href="/info-harian" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.dailyInfo")}</Link></li>
+            <li><Link href="/ai" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.ai")}</Link></li>
+            <li><Link href="/penerjemah" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.translator")}</Link></li>
+            <li><Link href="/harga-pangan" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.foodPrices")}</Link></li>
+            <li><Link href="/kurs" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.rates")}</Link></li>
+            <li><Link href="/lowongan" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.jobs")}</Link></li>
+            <li><Link href="/produk" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.digitalProducts")}</Link></li>
+            <li><Link href="/jasa" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.services")}</Link></li>
+            <li><Link href="/kedai" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.kedai")}</Link></li>
           </ul>
         </nav>
         <nav aria-label={t("nav.about")}>
           <p className="text-xs font-bold uppercase tracking-widest text-gold">{t("nav.about")}</p>
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
-            <li><Link href="/kontributor" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.becomeContributor")}</Link></li>
-            <li><Link href="/redaksi" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.editorial")}</Link></li>
-            <li><Link href="/privasi" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.privacy")}</Link></li>
-            <li><Link href="/ketentuan" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.terms")}</Link></li>
-            <li><Link href="/masuk" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("common.signInSignUp")}</Link></li>
+          <ul className="mt-4 flex flex-col gap-2.5 text-sm">
+            <li><Link href="/kontributor" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.becomeContributor")}</Link></li>
+            <li><Link href="/redaksi" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.editorial")}</Link></li>
+            <li><Link href="/privasi" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.privacy")}</Link></li>
+            <li><Link href="/ketentuan" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.terms")}</Link></li>
+            <li><Link href="/masuk" className="text-white/80 transition-colors hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("common.signInSignUp")}</Link></li>
           </ul>
         </nav>
       </div>
       <div className="border-t border-surface-dark-deep">
-        <p className="mx-auto max-w-[1200px] px-4 py-4 text-xs text-muted-on-dark">
+        <p className="mx-auto max-w-[1200px] px-4 py-5 text-xs text-muted-on-dark sm:px-6 lg:px-8">
           {t("footer.copyright")}
           {/* P1 (M8): penanda demo di footer ikut saklar yang sama dengan banner atas. */}
           {process.env.NEXT_PUBLIC_DEMO_BANNER !== "false" && ` ${t("footer.demo")}`}

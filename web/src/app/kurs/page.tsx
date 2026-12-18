@@ -32,21 +32,22 @@ export default async function KursPage() {
     : t(lang, "rates.tableTitle");
 
   return (
-    <div className="flex flex-col gap-6 py-8">
+    <div className="flex flex-col gap-8 py-10 md:py-12">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "rates.title")}</h1>
-        <p className="mt-1 text-sm text-muted">{t(lang, "rates.lastUpdated")}: {formatDateTimeLoose(rates.fx_fetched_at, lang)}. {t(lang, "rates.notAdvice")}</p>
+        <p className="kicker">Info harian</p>
+        <h1 className="page-title mt-2">{t(lang, "rates.title")}</h1>
+        <p className="page-lead">{t(lang, "rates.lastUpdated")}: {formatDateTimeLoose(rates.fx_fetched_at, lang)}. {t(lang, "rates.notAdvice")}</p>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <article className="rounded-lg border border-line bg-canvas p-4 shadow-card">
+        <article className="card p-5 md:p-6">
           <h2 className="text-xs font-medium uppercase tracking-wider text-muted">{usdTitle}</h2>
-          <p className="mt-1 text-lg font-bold text-ink">{usd ? formatRupiah(usd.sell_erate) : "—"}</p>
+          <p className="stat-value mt-2">{usd ? formatRupiah(usd.sell_erate) : "—"}</p>
           <p className="text-sm text-muted">{isDb ? (lang === "en" ? "Mid-market rate, not a bank buy/sell rate." : "Kurs tengah pasar, bukan kurs beli/jual bank.") : <>{t(lang, "rates.buy")} {usd ? formatRupiah(usd.buy_erate) : "—"} · {t(lang, "rates.sell")} {usd ? formatRupiah(usd.sell_erate) : "—"}</>}</p>
         </article>
-        <article className="rounded-lg border border-line bg-canvas p-4 shadow-card">
+        <article className="card p-5 md:p-6">
           <h2 className="text-xs font-medium uppercase tracking-wider text-muted">IHSG</h2>
-          <p className="mt-1 text-lg font-bold text-ink">{formatNumber(rates.ihsg.value)}</p>
+          <p className="stat-value mt-2">{formatNumber(rates.ihsg.value)}</p>
           <p className="text-sm">
             <span className={rates.ihsg.change < 0 ? "font-semibold text-danger" : "font-semibold text-success"}>
               {rates.ihsg.change < 0 ? "↓" : "↑"} {formatNumber(rates.ihsg.change)} ({rates.ihsg.percent}%)
@@ -55,9 +56,9 @@ export default async function KursPage() {
           </p>
           <p className="mt-1 text-xs text-muted">{rates.ihsg.source}</p>
         </article>
-        <article className="rounded-lg border border-line bg-canvas p-4 shadow-card">
+        <article className="card p-5 md:p-6">
           <h2 className="text-xs font-medium uppercase tracking-wider text-muted">{goldTitle}</h2>
-          <p className="mt-1 text-lg font-bold text-ink">{formatRupiah(rates.gold.price_1g)}</p>
+          <p className="stat-value mt-2">{formatRupiah(rates.gold.price_1g)}</p>
           <p className="text-sm">
             <span className={rates.gold.price_1g < rates.gold.previous ? "font-semibold text-danger" : "font-semibold text-success"}>
               {rates.gold.price_1g < rates.gold.previous ? `↓ ${t(lang, "rates.down")}` : `↑ ${t(lang, "rates.up")}`} {formatRupiah(Math.abs(rates.gold.price_1g - rates.gold.previous))}
@@ -69,20 +70,20 @@ export default async function KursPage() {
       </div>
 
       <section aria-labelledby="kurs-table">
-        <h2 id="kurs-table" className="text-lg font-semibold text-ink">{tableTitle}</h2>
+        <h2 id="kurs-table" className="text-[22px] font-bold leading-7 text-surface-dark">{tableTitle}</h2>
         <p className="mt-1 text-sm text-muted">{rates.fx_source} · {t(lang, "food.fetchedLabel")}: {formatDateTimeLoose(rates.fx_fetched_at, lang)}</p>
-        <div className="mt-3 overflow-x-auto rounded-lg border border-line bg-canvas" tabIndex={0} role="region" aria-label={t(lang, "rates.tableAria")}>
-          <table className="w-full text-left text-sm">
+        <div className="card mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label={t(lang, "rates.tableAria")}>
+          <table className="data-table w-full text-left text-sm">
             <caption className="sr-only">{t(lang, "rates.caption")}</caption>
             <thead>
-              <tr className="border-b border-line bg-surface text-xs uppercase text-muted">
-                <th scope="col" className="px-4 py-3">{t(lang, "rates.currency")}</th>
+              <tr>
+                <th scope="col" className="text-right">{t(lang, "rates.currency")}</th>
                 {isDb ? (
-                  <th scope="col" className="px-4 py-3">{lang === "en" ? "Mid-market rate" : "Kurs tengah"}</th>
+                  <th scope="col" className="text-right">{lang === "en" ? "Mid-market rate" : "Kurs tengah"}</th>
                 ) : (
                   <>
-                    <th scope="col" className="px-4 py-3">{t(lang, "rates.erateBuy")}</th>
-                    <th scope="col" className="px-4 py-3">{t(lang, "rates.erateSell")}</th>
+                    <th scope="col" className="text-right">{t(lang, "rates.erateBuy")}</th>
+                    <th scope="col" className="text-right">{t(lang, "rates.erateSell")}</th>
                     <th scope="col" className="px-4 py-3">{t(lang, "rates.ttBuy")}</th>
                     <th scope="col" className="px-4 py-3">{t(lang, "rates.ttSell")}</th>
                   </>
@@ -91,16 +92,16 @@ export default async function KursPage() {
             </thead>
             <tbody>
               {rates.currencies.map((c) => (
-                <tr key={c.code} className="border-b border-line last:border-0">
-                  <td className="px-4 py-3 font-semibold text-ink">{c.code}</td>
+                <tr key={c.code}>
+                  <td className="font-bold text-surface-dark">{c.code}</td>
                   {isDb ? (
-                    <td className="px-4 py-3">{formatRupiah(c.sell_erate)}</td>
+                    <td className="text-right font-medium text-ink">{formatRupiah(c.sell_erate)}</td>
                   ) : (
                     <>
-                      <td className="px-4 py-3">{formatRupiah(c.buy_erate)}</td>
-                      <td className="px-4 py-3">{formatRupiah(c.sell_erate)}</td>
-                      <td className="px-4 py-3">{formatRupiah(c.buy_tt)}</td>
-                      <td className="px-4 py-3">{formatRupiah(c.sell_tt)}</td>
+                      <td className="text-right font-medium text-ink">{formatRupiah(c.buy_erate)}</td>
+                      <td className="text-right font-medium text-ink">{formatRupiah(c.sell_erate)}</td>
+                      <td className="text-right font-medium text-ink">{formatRupiah(c.buy_tt)}</td>
+                      <td className="text-right font-medium text-ink">{formatRupiah(c.sell_tt)}</td>
                     </>
                   )}
                 </tr>

@@ -32,24 +32,25 @@ export default async function LowonganPage({
   const updated = formatDateWIB(getJobsUpdatedAt(), lang);
 
   return (
-    <div className="flex flex-col gap-6 py-8">
+    <div className="flex flex-col gap-8 py-10 md:py-12">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "jobs.title")}</h1>
-        <p className="mt-1 text-sm text-muted">
+        <p className="kicker">Info harian</p>
+        <h1 className="page-title mt-2">{t(lang, "jobs.title")}</h1>
+        <p className="page-lead">
           {t(lang, "jobs.subtitle", { count: jobs.length, updated })}
         </p>
       </header>
 
       <SectionIllustration ill={SECTION_ILLUSTRATIONS.lowongan} />
 
-      <form method="get" role="search" aria-label={t(lang, "jobs.searchAria")} className="flex flex-col gap-3 rounded-lg border border-line bg-canvas p-4 sm:flex-row sm:items-end">
+      <form method="get" role="search" aria-label={t(lang, "jobs.searchAria")} className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-end md:p-6">
         <div className="flex flex-1 flex-col gap-1">
           <label htmlFor="loker-q" className="text-sm font-semibold text-ink">{t(lang, "jobs.keyword")}</label>
-          <input id="loker-q" name="q" type="search" defaultValue={sp.q ?? ""} placeholder={t(lang, "jobs.keywordPlaceholder")} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base" />
+          <input id="loker-q" name="q" type="search" defaultValue={sp.q ?? ""} placeholder={t(lang, "jobs.keywordPlaceholder")} className="h-11 rounded-xl border border-line-input bg-canvas px-3.5 text-base" />
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="loker-region" className="text-sm font-semibold text-ink">{t(lang, "jobs.region")}</label>
-          <select id="loker-region" name="region" defaultValue={sp.region ?? ""} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base">
+          <select id="loker-region" name="region" defaultValue={sp.region ?? ""} className="h-11 rounded-xl border border-line-input bg-canvas px-3.5 text-base">
             <option value="">{t(lang, "jobs.allRegions")}</option>
             {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
@@ -66,12 +67,12 @@ export default async function LowonganPage({
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">
           {jobs.map((j) => (
-            <li key={j.id} className="flex flex-col gap-2 rounded-lg border border-line bg-canvas p-4 shadow-card">
+            <li key={j.id} className="card card-hover flex flex-col gap-2 p-5 md:p-6">
               {/* Judul memakai lebar penuh: sebelumnya Badge region di pojok
                   kanan atas menutupi judul, dan lokasi tampil 2x (Badge +
                   baris MapPin). Lokasi kini hanya di baris MapPin di bawah. */}
-              <h2 className="text-base font-semibold text-ink">{j.title}</h2>
-              <p className="text-sm font-semibold text-ink">{j.company}</p>
+              <h2 className="text-lg font-bold leading-snug text-surface-dark">{j.title}</h2>
+              <p className="text-sm font-semibold text-accent">{j.company}</p>
               <p className="flex items-center gap-1 text-sm text-muted">
                 <MapPin className="size-4" aria-hidden="true" /> {j.location}
               </p>
@@ -83,7 +84,7 @@ export default async function LowonganPage({
                 href={j.source_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
+                className="mt-auto inline-flex h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-semibold text-on-accent shadow-sm transition hover:bg-accent-dark hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent"
               >
                 {t(lang, "jobs.applyIn", { source: j.source })} <ExternalLink className="size-4" aria-hidden="true" />
               </a>

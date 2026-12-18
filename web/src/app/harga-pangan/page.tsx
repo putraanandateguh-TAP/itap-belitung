@@ -22,10 +22,11 @@ export default async function HargaPanganPage() {
   const turun = prices.items.filter((i) => i.status === "turun").length;
 
   return (
-    <div className="flex flex-col gap-6 py-8">
+    <div className="flex flex-col gap-8 py-10 md:py-12">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "food.title")}</h1>
-        <p className="mt-1 text-sm text-muted">
+        <p className="kicker">Info harian</p>
+        <h1 className="page-title mt-2">{t(lang, "food.title")}</h1>
+        <p className="page-lead">
           {prices.market} · {t(lang, "food.marketLabel")}: {formatDateLoose(prices.source_date, lang)} · {t(lang, "food.fetchedLabel")}: {formatDateTimeLoose(prices.fetched_at, lang)}
         </p>
         <p className="mt-1 text-sm text-muted">
@@ -55,22 +56,22 @@ export default async function HargaPanganPage() {
         <Badge tone="draft">{t(lang, "food.flatCount", { count: prices.items.length - naik - turun })}</Badge>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-line bg-canvas" tabIndex={0} role="region" aria-label={t(lang, "food.tableAria")}>
-        <table className="w-full text-left text-sm">
+      <div className="card overflow-x-auto" tabIndex={0} role="region" aria-label={t(lang, "food.tableAria")}>
+        <table className="data-table w-full text-left text-sm">
           <caption className="sr-only">{t(lang, "food.caption")}</caption>
           <thead>
-            <tr className="border-b border-line bg-surface text-xs uppercase text-muted">
-              <th scope="col" className="px-4 py-3">{t(lang, "food.commodity")}</th>
-              <th scope="col" className="px-4 py-3">{lang === "en" ? "Price (source date above)" : "Harga (tanggal sumber di atas)"}</th>
-              <th scope="col" className="px-4 py-3">{t(lang, "food.change")}</th>
+            <tr>
+              <th scope="col">{t(lang, "food.commodity")}</th>
+              <th scope="col">{lang === "en" ? "Price (source date above)" : "Harga (tanggal sumber di atas)"}</th>
+              <th scope="col">{t(lang, "food.change")}</th>
             </tr>
           </thead>
           <tbody>
             {prices.items.map((it) => (
-              <tr key={it.id} className="border-b border-line last:border-0">
-                <td className="px-4 py-3 font-semibold text-ink">{it.commodity}</td>
-                <td className="px-4 py-3 text-base font-bold text-ink">{formatRupiah(it.price)} <span className="text-sm font-normal text-muted">{t(lang, "food.per", { unit: it.unit })}</span></td>
-                <td className="px-4 py-3 text-muted">
+              <tr key={it.id}>
+                <td className="font-semibold text-ink">{it.commodity}</td>
+                <td className="text-base font-bold text-surface-dark">{formatRupiah(it.price)} <span className="text-sm font-normal text-muted">{t(lang, "food.per", { unit: it.unit })}</span></td>
+                <td className="text-muted">
                   {it.status === "naik" ? <span className="font-semibold text-danger">{t(lang, "food.up")}</span> : it.status === "turun" ? <span className="font-semibold text-success">{t(lang, "food.down")}</span> : <span>{t(lang, "food.flat")}</span>}
                   {" · "}{it.change_note}
                 </td>

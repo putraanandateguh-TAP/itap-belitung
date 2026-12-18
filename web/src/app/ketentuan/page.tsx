@@ -23,7 +23,7 @@ export default async function KetentuanPage() {
   const SECTIONS = sections(lang);
   return (
     <div className="mx-auto max-w-3xl py-8">
-      <h1 className="text-xl font-bold text-ink">{t(lang, "legal.termsTitle")}</h1>
+      <h1 className="page-title">{t(lang, "legal.termsTitle")}</h1>
       <p className="mt-1 text-sm text-muted">{t(lang, "legal.updated")}</p>
       {SECTIONS.map((s) => (
         <section key={s.h} aria-labelledby={s.h} className="mt-6">

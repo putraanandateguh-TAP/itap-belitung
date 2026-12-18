@@ -51,7 +51,7 @@ export default function ChatInboxPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <div>
-        <h1 className="text-xl font-bold text-ink">{t("chat.title")}</h1>
+        <h1 className="page-title">{t("chat.title")}</h1>
         <p className="mt-1 text-sm text-muted">{t("chat.subtitle")}</p>
       </div>
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}

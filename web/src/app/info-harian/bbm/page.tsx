@@ -30,7 +30,7 @@ export default async function BbmPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.fuelTitle")}</h1>
+        <h1 className="page-title">{t(lang, "info.fuelTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "info.fuelDesc")}</p>
         <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
           <span>{t(lang, "info.fuelEffective", { date: fmtDate(bbm.effective_since, lang) })}</span>

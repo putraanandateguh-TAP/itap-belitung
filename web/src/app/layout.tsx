@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
           )}
           <SiteHeader />
-          <main id="konten" className="mx-auto min-h-[60vh] w-full max-w-[1200px] px-4">
+          <main id="konten" className="mx-auto min-h-[60vh] w-full max-w-[1200px] px-4 sm:px-6 lg:px-8">
             {children}
           </main>
           <SiteFooter />

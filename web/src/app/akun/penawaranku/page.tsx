@@ -77,7 +77,7 @@ export default function PenawarankuPage() {
     <div className="flex flex-col gap-6 py-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">{t("akun.myOffers")}</h1>
+          <h1 className="page-title">{t("akun.myOffers")}</h1>
           <p className="mt-1 text-sm text-muted">{t("akun.myOffersDesc")}</p>
         </div>
         <ButtonLink href="/jual-beli/pasang">{t("akun.postNew")}</ButtonLink>

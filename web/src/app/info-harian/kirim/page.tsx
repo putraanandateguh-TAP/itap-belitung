@@ -54,7 +54,7 @@ function KirimInfoForm() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <div>
-        <h1 className="text-xl font-bold text-ink">Kirim Info Warga</h1>
+        <h1 className="page-title">Kirim Info Warga</h1>
         <p className="mt-1 text-sm text-muted">
           Punya info terbaru soal Belitung — jadwal kapal berubah, jalan ditutup, acara desa, harga di
           pasar? Kirim ke redaksi. Kiriman yang disetujui jadi referensi AI iTAP dan dibaca warga lain.

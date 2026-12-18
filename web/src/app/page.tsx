@@ -50,8 +50,8 @@ function SectionHead({ id, kicker, title, href, linkLabel }: { id: string; kicke
   return (
     <div className="flex items-end justify-between gap-4">
       <div>
-        {kicker && <p className="text-[11px] font-bold uppercase tracking-widest text-muted">{kicker}</p>}
-        <h2 id={id} className="mt-1 text-xl font-bold text-ink">{title}</h2>
+        {kicker && <p className="kicker">{kicker}</p>}
+        <h2 id={id} className="mt-1.5 text-[22px] font-bold leading-7 text-surface-dark md:text-2xl">{title}</h2>
       </div>
       {href && linkLabel && (
         <Link href={href} className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-line bg-canvas px-3 text-sm font-semibold text-surface-dark shadow-sm hover:bg-navy-soft focus-visible:outline-2 focus-visible:outline-accent">
@@ -62,15 +62,15 @@ function SectionHead({ id, kicker, title, href, linkLabel }: { id: string; kicke
   );
 }
 
-function QuickTile({ href, icon: Icon, label, value, tone }: { href: string; icon: LucideIcon; label: string; value: string; tone: string }) {
+function QuickTile({ href, icon: Icon, label, value }: { href: string; icon: LucideIcon; label: string; value: string }) {
   return (
     <li>
-      <Link href={href} className={`flex h-full min-w-[150px] items-center gap-3 rounded-2xl border px-3 py-2.5 shadow-sm hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent ${tone}`}>
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-canvas shadow-sm">
+      <Link href={href} className="card card-hover flex h-full min-w-[158px] items-center gap-3 px-4 py-3 focus-visible:outline-2 focus-visible:outline-accent">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-navy-soft text-surface-dark">
           <Icon className="size-[18px]" aria-hidden="true" />
         </span>
         <span className="min-w-0">
-          <span className="block text-[11px] leading-4 text-muted">{label}</span>
+          <span className="block text-xs leading-4 text-muted">{label}</span>
           <span className="block truncate text-sm font-bold text-ink">{value}</span>
         </span>
       </Link>
@@ -80,9 +80,9 @@ function QuickTile({ href, icon: Icon, label, value, tone }: { href: string; ico
 
 function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: LucideIcon; title: string; children: React.ReactNode; href: string; linkLabel: string }) {
   return (
-    <article className="flex flex-col rounded-3xl border border-line bg-canvas p-5 shadow-card">
+    <article className="card flex flex-col p-5 md:p-6">
       <h3 className="flex items-center gap-2 text-base font-bold text-ink">
-        <span className="flex size-8 items-center justify-center rounded-full bg-navy-soft text-surface-dark">
+        <span className="flex size-9 items-center justify-center rounded-full bg-navy-soft text-surface-dark">
           <Icon className="size-4" aria-hidden="true" />
         </span>
         {title}
@@ -146,7 +146,7 @@ export default async function HomePage() {
 
   const base = siteUrl();
   return (
-    <div className="flex flex-col gap-10 pb-6 pt-6 md:gap-12">
+    <div className="flex flex-col gap-12 pb-4 pt-8 md:gap-16 md:pt-10">
       <JsonLd
         data={[
           {
@@ -174,18 +174,18 @@ export default async function HomePage() {
       <section aria-labelledby="hero-title" className="flex flex-col gap-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-ink">{t(lang, "home.heroKicker")}</p>
-            <h1 id="hero-title" className="mt-1 text-[26px] font-bold leading-tight text-surface-dark md:text-[32px]">
+            <p className="kicker">{t(lang, "home.heroKicker")}</p>
+            <h1 id="hero-title" className="mt-2 text-[30px] font-bold leading-[36px] text-surface-dark md:text-[40px] md:leading-[46px]">
               {t(lang, "home.heroTitle")} <span className="text-accent">{t(lang, "home.heroTitleAccent")}</span>
             </h1>
-            <p className="sr-only">{t(lang, "home.heroSub")}</p>
+            <p className="mt-2 max-w-xl text-base text-muted">{t(lang, "home.heroSub")}</p>
           </div>
           <Link
             href="/info-harian/cuaca"
-            className="inline-flex items-center gap-3 self-start rounded-2xl border border-amber-200 bg-gold-soft px-4 py-2 shadow-sm hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent md:self-auto"
+            className="card card-hover inline-flex items-center gap-3 self-start px-4 py-3 focus-visible:outline-2 focus-visible:outline-accent md:self-auto"
           >
-            <CloudSun className="size-7 text-gold-ink" aria-hidden="true" />
-            <span className="text-sm text-gold-ink">
+            <CloudSun className="size-7 text-accent" aria-hidden="true" />
+            <span className="text-sm text-muted">
               {weather && weatherNow ? (
                 <>
                   <b className="text-lg text-ink">{weatherNow.temp !== null ? `${weatherNow.temp}°` : "—"}</b> {weatherNow.desc}
@@ -198,25 +198,25 @@ export default async function HomePage() {
                 </>
               )}
             </span>
-            <ChevronRight className="size-4 text-gold-ink" aria-hidden="true" />
+            <ChevronRight className="size-4 text-muted" aria-hidden="true" />
           </Link>
         </div>
 
         {/* Ubin info cepat — bisa digeser di HP */}
         <ul className="swipe-row -mx-4 gap-3 px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0" aria-label={t(lang, "home.quickInfo")}>
-          <QuickTile href="/info-harian/salat" icon={Clock3} tone="border-emerald-200 bg-emerald-50 text-emerald-700"
+          <QuickTile href="/info-harian/salat" icon={Clock3}
             label={t(lang, "home.tileNextPrayer")} value={nextPrayer ? `${nextPrayer.label} ${nextPrayer.time}` : t(lang, "home.tileSeeSchedule")} />
           {firstPrice && (
-            <QuickTile href="/harga-pangan" icon={ShoppingBasket} tone="border-orange-200 bg-orange-50 text-orange-700"
+            <QuickTile href="/harga-pangan" icon={ShoppingBasket}
               label={firstPrice.commodity} value={`${formatRupiah(firstPrice.price)}/${firstPrice.unit}`} />
           )}
-          <QuickTile href="/kurs" icon={DollarSign} tone="border-blue-200 bg-blue-50 text-blue-700"
+          <QuickTile href="/kurs" icon={DollarSign}
             label={t(lang, "home.tileUsd")} value={usd ? formatRupiah(usd) : "—"} />
-          <QuickTile href="/lowongan" icon={Briefcase} tone="border-violet-200 bg-violet-50 text-violet-700"
+          <QuickTile href="/lowongan" icon={Briefcase}
             label={t(lang, "home.jobs")} value={t(lang, "home.tileJobsValue", { n: jobs.length })} />
-          <QuickTile href="/info-harian/darurat" icon={Siren} tone="border-rose-200 bg-rose-50 text-rose-700"
+          <QuickTile href="/info-harian/darurat" icon={Siren}
             label={t(lang, "home.tileEmergency")} value="110 · 113 · 118" />
-          <QuickTile href="/info-harian" icon={LayoutGrid} tone="border-line bg-navy-soft text-surface-dark"
+          <QuickTile href="/info-harian" icon={LayoutGrid}
             label={t(lang, "home.tileMore")} value={t(lang, "home.tileAllInfo")} />
         </ul>
       </section>
@@ -224,9 +224,9 @@ export default async function HomePage() {
       {/* Sorotan berfoto + kabar terbaru */}
       <div className="grid gap-6 lg:grid-cols-[1.65fr_1fr]">
         {hero && <HeroStory article={hero} />}
-        <section aria-labelledby="terbaru-title" className="rounded-[28px] border border-line bg-canvas p-4 shadow-card md:p-5">
+        <section aria-labelledby="terbaru-title" className="card p-4 md:p-5">
           <div className="flex items-center justify-between gap-3 px-2">
-            <h2 id="terbaru-title" className="text-[13px] font-bold uppercase tracking-widest text-surface-dark">{t(lang, "home.latestNews")}</h2>
+            <h2 id="terbaru-title" className="text-sm font-bold uppercase tracking-[0.12em] text-surface-dark">{t(lang, "home.latestNews")}</h2>
             <Link href="/kanal/berita" className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
               {t(lang, "home.allNews")} <ArrowRight className="size-4" aria-hidden="true" />
             </Link>
@@ -239,9 +239,9 @@ export default async function HomePage() {
 
       {/* Terpopuler bernomor + info harian */}
       <div className="grid gap-6 lg:grid-cols-3">
-        <section aria-labelledby="populer-title" className="rounded-[28px] border border-line bg-gradient-to-b from-navy-soft to-canvas p-5 shadow-card">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-muted">{t(lang, "home.popularKicker")}</p>
-          <h2 id="populer-title" className="mt-1 text-xl font-bold text-ink">{t(lang, "home.mostSought")}</h2>
+        <section aria-labelledby="populer-title" className="card bg-gradient-to-b from-navy-soft/60 to-canvas p-5 md:p-6">
+          <p className="kicker">{t(lang, "home.popularKicker")}</p>
+          <h2 id="populer-title" className="mt-1.5 text-[22px] font-bold leading-7 text-surface-dark">{t(lang, "home.mostSought")}</h2>
           <ol className="mt-3 flex flex-col divide-y divide-line">
             {popularUnique.map((a, i) => (
               <li key={a.id} className="flex items-start gap-3 py-3">
@@ -345,10 +345,10 @@ export default async function HomePage() {
       ))}
 
       {/* CTA kontributor + produk — kartu navy dengan tombol emas */}
-      <section aria-labelledby="cta-title" className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-surface-dark via-surface-dark to-accent-dark px-6 py-10 text-ink-on-dark md:px-12">
+      <section aria-labelledby="cta-title" className="relative overflow-hidden rounded-[24px] bg-gradient-to-br from-surface-dark via-surface-dark to-accent-dark px-6 py-10 text-ink-on-dark md:px-12">
         <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-gold/20 blur-2xl" />
-        <p className="text-[11px] font-bold uppercase tracking-widest text-gold">{t(lang, "home.ctaKicker")}</p>
-        <h2 id="cta-title" className="mt-2 text-2xl font-bold">{t(lang, "home.ctaTitle")}</h2>
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold">{t(lang, "home.ctaKicker")}</p>
+        <h2 id="cta-title" className="mt-2 text-2xl font-bold md:text-[28px] md:leading-9">{t(lang, "home.ctaTitle")}</h2>
         <p className="mt-2 max-w-xl text-base text-white/85">{t(lang, "home.ctaSub")}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/kontributor/tulis" className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-surface-dark hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">

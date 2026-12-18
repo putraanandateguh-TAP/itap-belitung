@@ -93,7 +93,7 @@ function SettingsForm() {
 
   return (
     <form onSubmit={save} className="flex flex-col gap-6 py-8">
-      <h1 className="text-xl font-bold text-ink">{t("settings.title")}</h1>
+      <h1 className="page-title">{t("settings.title")}</h1>
       {notice && <Banner tone="success">{notice}</Banner>}
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
 

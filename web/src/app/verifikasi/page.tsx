@@ -189,7 +189,7 @@ function VerifikasiForm() {
 
   return (
     <div className="mx-auto max-w-md py-10">
-      <h1 className="text-xl font-bold text-ink">{t("verifikasi.title")}</h1>
+      <h1 className="page-title">{t("verifikasi.title")}</h1>
       <p className="mt-1 text-sm text-muted">
         {t("verifikasi.subtitle")}
       </p>

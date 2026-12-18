@@ -23,7 +23,7 @@ export function HeroStory({ article }: { article: Article }) {
   const { lang } = useLanguage();
   const excerpt = article.body_id[0] ?? "";
   return (
-    <article className="relative overflow-hidden rounded-[28px] bg-surface-dark shadow-pop">
+    <article className="relative overflow-hidden rounded-[24px] bg-surface-dark shadow-pop">
       <Link href={`/artikel/${article.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
         <div className="relative aspect-[6/5] sm:aspect-[16/10] lg:aspect-auto lg:h-[460px]">
           <Photo article={article} sizes="(max-width: 1024px) 100vw, 760px" dark priority />
@@ -49,7 +49,7 @@ export function RowCard({ article, rank }: { article: Article; rank?: number }) 
   const { lang, t } = useLanguage();
   const st = CHANNEL_STYLE[article.channel];
   return (
-    <article className="h-full w-[248px] overflow-hidden rounded-3xl border border-line bg-canvas shadow-card sm:w-[272px]">
+    <article className="card card-hover h-full w-[248px] overflow-hidden sm:w-[272px]">
       <Link href={`/artikel/${article.slug}`} className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-accent">
         <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
           <Photo article={article} sizes="272px" />
@@ -80,8 +80,8 @@ export function ListItem({ article }: { article: Article }) {
   const st = CHANNEL_STYLE[article.channel];
   return (
     <li>
-      <Link href={`/artikel/${article.slug}`} className="group flex items-start gap-3 rounded-2xl p-2 hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
-        <span className="relative block size-[72px] shrink-0 overflow-hidden rounded-xl bg-surface-alt">
+      <Link href={`/artikel/${article.slug}`} className="group flex items-start gap-3 rounded-2xl p-2.5 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
+        <span className="relative block size-[76px] shrink-0 overflow-hidden rounded-2xl bg-surface-alt">
           <Photo article={article} sizes="72px" size="sm" />
         </span>
         <span className="min-w-0">

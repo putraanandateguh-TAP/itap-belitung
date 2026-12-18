@@ -25,7 +25,7 @@ export default async function BudayaPage({ searchParams }: { searchParams: Promi
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "budaya.title")}</h1>
+        <h1 className="page-title">{t(lang, "budaya.title")}</h1>
         <p className="mt-1 text-sm text-muted">
           {t(lang, "budaya.subtitle")}
         </p>

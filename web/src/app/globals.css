@@ -37,7 +37,7 @@
   /* 23 Nov 2026 — tampilan portal: latar halaman kebiruan lembut + aksen emas
      dari logo iTAP (navy-emas). Emas HANYA sebagai latar/ikon, bukan warna
      teks di atas putih (kontras); teks di atas emas pakai navy. */
-  --color-page: #f3f6fb;
+  --color-page: #f6f8fb;
   --color-gold: #f2b632;
   --color-gold-soft: #fff6dd;
   --color-gold-ink: #7a4f00;
@@ -77,8 +77,8 @@
   --radius-pill: 999px;
 
   --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.1);
-  --shadow-pop: 0 12px 32px rgba(16, 24, 40, 0.16);
+  --shadow-card: 0 1px 2px rgba(10, 25, 49, 0.04), 0 8px 24px -12px rgba(10, 25, 49, 0.12);
+  --shadow-pop: 0 16px 40px -12px rgba(10, 25, 49, 0.25);
 
   --motion-fast: 120ms;
   --motion-base: 200ms;
@@ -172,7 +172,10 @@
   }
   body {
     @apply bg-page font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
   }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+  ::selection { background: var(--color-surface-alt); }
   /* Focus ring selalu 2px aksen — jangan dihilangkan (tailwind-mapping.md). */
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -192,6 +195,36 @@
 }
 
 @layer components {
+  /* Redesign clean 18 Des 2026 — pola bersama halaman dalam & kartu.
+     Satu radius kartu (20px), satu bayangan halus, hierarki judul sama
+     di semua halaman supaya portal terasa satu produk. */
+  .card {
+    @apply rounded-[20px] border border-line bg-canvas shadow-card;
+  }
+  .card-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-pop;
+  }
+  .kicker {
+    @apply text-xs font-bold uppercase tracking-[0.14em] text-accent;
+  }
+  .page-title {
+    @apply text-[30px] font-bold leading-[36px] text-surface-dark md:text-[36px] md:leading-[42px];
+  }
+  .page-lead {
+    @apply mt-2 max-w-2xl text-base text-muted;
+  }
+  .stat-value {
+    @apply text-2xl font-bold tabular-nums tracking-tight text-surface-dark;
+  }
+  .data-table th {
+    @apply bg-surface px-4 py-3 text-xs font-bold uppercase tracking-wider text-muted;
+  }
+  .data-table td {
+    @apply px-4 py-3.5 tabular-nums;
+  }
+  .data-table tbody tr {
+    @apply border-t border-line transition-colors hover:bg-surface/70;
+  }
   /* Skeleton shimmer (components.md #37) — berhenti bila reduced-motion. */
   .skeleton {
     @apply animate-pulse rounded-md bg-surface;

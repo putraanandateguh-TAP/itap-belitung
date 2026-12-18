@@ -20,7 +20,7 @@ export function ArticleCard({ article, variant = "standard" }: { article: Articl
   const excerpt = article.body_id[0] ?? "";
   if (variant === "compact") {
     return (
-      <article className="rounded-lg border border-line bg-canvas p-4">
+      <article className="card card-hover p-5">
         <Link href={`/artikel/${article.slug}`} className="group focus-visible:outline-2 focus-visible:outline-accent">
           <h2 className="text-sm font-semibold text-ink group-hover:text-accent group-hover:underline">{article.title_id}</h2>
         </Link>
@@ -29,19 +29,19 @@ export function ArticleCard({ article, variant = "standard" }: { article: Articl
     );
   }
   return (
-    <article className="overflow-hidden rounded-3xl border border-line bg-canvas shadow-card">
+    <article className="card card-hover overflow-hidden">
       <Link href={`/artikel/${article.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-accent">
         <div className="relative aspect-video overflow-hidden bg-surface-alt">
           <ArticlePhoto article={article} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
         </div>
       </Link>
-      <div className="p-4">
+      <div className="p-5">
         <div className="flex items-center gap-2">
           <Badge tone="info">{channelLabel(article.channel, lang)}</Badge>
           {article.external && <Badge tone="draft">{t("article.aggregatedMedia")}</Badge>}
         </div>
         <Link href={`/artikel/${article.slug}`} className="group focus-visible:outline-2 focus-visible:outline-accent">
-          <h2 className={`mt-2 font-semibold text-ink group-hover:text-accent group-hover:underline ${variant === "headline" ? "text-lg" : "text-base"}`}>
+          <h2 className={`mt-2.5 font-bold leading-snug text-ink group-hover:text-accent group-hover:underline ${variant === "headline" ? "text-lg" : "text-base"}`}>
             {article.title_id}
           </h2>
         </Link>
@@ -67,7 +67,7 @@ export function ArticleGallery({ article }: { article: Article }) {
     // Belum ada foto asli -> ilustrasi kanal + keterangan jujur.
     const ill = articleIllustration(article);
     return (
-      <figure className="overflow-hidden rounded-lg border border-line bg-surface">
+      <figure className="card overflow-hidden">
         <Image src={ill.src} alt={ill.alt} width={1200} height={675} className="aspect-video w-full object-cover" data-illustration="true" priority />
         <figcaption className="px-4 py-2 text-xs text-muted">{t("article.illustrationCaption")}</figcaption>
       </figure>
@@ -75,7 +75,7 @@ export function ArticleGallery({ article }: { article: Article }) {
   }
   const caption = photoCreditText(first);
   return (
-    <figure className="overflow-hidden rounded-lg border border-line bg-surface">
+    <figure className="card overflow-hidden">
       <div className="relative aspect-video w-full bg-surface-alt">
         <ArticlePhoto article={article} sizes="(max-width: 768px) 100vw, 768px" priority className="object-cover" />
       </div>

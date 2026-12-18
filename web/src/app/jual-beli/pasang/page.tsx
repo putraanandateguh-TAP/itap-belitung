@@ -163,7 +163,7 @@ export default function PasangPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <div>
-        <h1 className="text-xl font-bold text-ink">{t("pasang.title")}</h1>
+        <h1 className="page-title">{t("pasang.title")}</h1>
         <p className="mt-1 text-sm text-muted">{t("pasang.subtitle")}</p>
       </div>
 

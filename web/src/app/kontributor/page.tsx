@@ -61,7 +61,7 @@ function DashboardContent() {
     <div className="flex flex-col gap-8 py-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-ink">{t("kontributor.dashboard")}</h1>
+          <h1 className="page-title">{t("kontributor.dashboard")}</h1>
           <p className="mt-1 text-sm text-muted">{t("kontributor.dashboardDesc")}</p>
         </div>
         <ButtonLink href="/kontributor/tulis"><PenLine className="size-4" aria-hidden="true" /> {t("kontributor.writeNew")}</ButtonLink>

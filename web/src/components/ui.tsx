@@ -23,8 +23,8 @@ const buttonVariants: Record<ButtonVariant, string> = {
   link: "text-accent underline-offset-2 hover:underline",
 };
 const buttonSizes: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
+  sm: "h-9 px-3.5 text-sm",
+  md: "h-11 px-5 text-sm",
   lg: "h-12 px-6 text-base",
 };
 
@@ -40,7 +40,7 @@ export function Button({ variant = "primary", size = "md", loading = false, clas
       type="button"
       aria-busy={loading || undefined}
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-transform focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${buttonVariants[variant]} ${buttonSizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold shadow-sm transition hover:shadow-card active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 ${buttonVariants[variant]} ${buttonSizes[size]} ${className}`}
       {...rest}
     >
       {loading && <Loader2 className="size-4 animate-spin" aria-hidden="true" />}
@@ -59,7 +59,7 @@ interface ButtonLinkProps {
 
 export function ButtonLink({ href, variant = "primary", size = "md", className = "", children }: ButtonLinkProps) {
   return (
-    <Link href={href} className={`inline-flex items-center justify-center gap-2 rounded-md font-semibold focus-visible:outline-2 focus-visible:outline-accent ${buttonVariants[variant]} ${buttonSizes[size]} ${className}`}>
+    <Link href={href} className={`inline-flex items-center justify-center gap-2 rounded-full font-semibold shadow-sm transition hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent ${buttonVariants[variant]} ${buttonSizes[size]} ${className}`}>
       {children}
     </Link>
   );
@@ -84,14 +84,14 @@ export function Field({ label, hint, error, children, id }: { label: string; hin
 }
 
 const inputBase =
-  "h-10 w-full rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent disabled:bg-surface disabled:text-muted";
+  "h-11 w-full rounded-xl border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent disabled:bg-surface disabled:text-muted";
 
 export function TextInput({ error, ...rest }: InputHTMLAttributes<HTMLInputElement> & { error?: boolean }) {
   return <input aria-invalid={error || undefined} className={`${inputBase} ${error ? "border-danger" : ""}`} {...rest} />;
 }
 
 export function TextArea({ error, ref, ...rest }: TextareaHTMLAttributes<HTMLTextAreaElement> & { error?: boolean; ref?: React.Ref<HTMLTextAreaElement> }) {
-  return <textarea ref={ref} aria-invalid={error || undefined} rows={6} className={`w-full rounded-md border border-line-input bg-canvas px-3 py-2 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent ${error ? "border-danger" : ""}`} {...rest} />;
+  return <textarea ref={ref} aria-invalid={error || undefined} rows={6} className={`w-full rounded-xl border border-line-input bg-canvas px-3 py-2 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent ${error ? "border-danger" : ""}`} {...rest} />;
 }
 
 export function SelectInput({ error, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement> & { error?: boolean }) {
@@ -137,7 +137,7 @@ const badgeTones: Record<BadgeTone, string> = {
 
 export function Badge({ tone, children }: { tone: BadgeTone; children: ReactNode }) {
   return (
-    <span className={`inline-flex h-6 items-center gap-1 rounded-full px-2 text-xs font-semibold ${badgeTones[tone]}`}>
+    <span className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-xs font-semibold ${badgeTones[tone]}`}>
       {children}
     </span>
   );

@@ -22,7 +22,7 @@ export default async function GempaPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.quakeTitle")}</h1>
+        <h1 className="page-title">{t(lang, "info.quakeTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "info.quakeDesc")}</p>
         {snap && <DailyStamp fetchedAt={snap.fetched_at} asOfDate={snap.as_of} />}
       </header>

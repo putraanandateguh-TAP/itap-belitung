@@ -57,7 +57,7 @@ function DeleteAccountForm() {
 
   return (
     <div className="mx-auto max-w-xl py-10">
-      <h1 className="text-xl font-bold text-ink">{t("hapus.title")}</h1>
+      <h1 className="page-title">{t("hapus.title")}</h1>
       {configured === false && (
         <div className="mt-4">
           <Banner tone="warning">

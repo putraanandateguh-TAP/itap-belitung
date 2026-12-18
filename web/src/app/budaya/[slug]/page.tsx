@@ -35,7 +35,7 @@ export default async function BudayaDetailPage({ params }: { params: Promise<{ s
     <div className="flex flex-col gap-6 py-8">
       <header>
         <Badge tone="info">{cultureLabel(story.category, lang)}</Badge>
-        <h1 className="mt-2 text-xl font-bold text-ink">{story.title}</h1>
+        <h1 className="page-title mt-2">{story.title}</h1>
         <p className="mt-1 text-sm text-muted">
           <Link href="/budaya" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
             {t(lang, "budaya.allStories")}

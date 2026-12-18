@@ -450,21 +450,24 @@ export async function getKedai(): Promise<Kedai> {
 }
 
 // --- Budaya (S34–S35, F15, M5) ---------------------------------------------
-// Seed cerita budaya HANYA dari 5 artikel kanal Budaya yang teksnya memang
-// ada di KB situs lama (seed-data.ts, id kb-35 s.d. kb-39). Tidak ada cerita
-// atau lirik yang dikarang: lyrics selalu null di seed ini (tidak ada lirik
-// di sumber), sources = sumber artikel aslinya. Kategori dipetakan dari
-// kategori artikel ke enum culture_stories (upacara, tari-musik -> tari_musik,
-// bahasa); kategori lagu/kuliner_tradisi/cerita_rakyat/sejarah_timah masih
-// kosong sampai Teguh/redaksi mengisinya.
+// Seed cerita budaya dari artikel NYATA iTAP yang teksnya ada di seed-data.ts
+// (kanal Budaya + artikel kuliner/legenda/sejarah-timah yang memang cerita
+// budaya). Tidak ada cerita atau lirik yang dikarang: lyrics selalu null di
+// seed ini (tidak ada lirik di sumber), sources = sumber artikel aslinya.
+// Kategori dipetakan dari kategori artikel ke enum culture_stories. Kategori
+// lagu tetap kosong jujur — belum ada artikel lagu nyata di iTAP.
 const CULTURE_CATEGORY_MAP: Record<string, CultureCategory> = {
   upacara: "upacara",
   "tari-musik": "tari_musik",
   bahasa: "bahasa",
+  "kuliner-lokal": "kuliner_tradisi",
+  "oleh-oleh": "kuliner_tradisi",
+  "cerita-rakyat": "cerita_rakyat",
+  "sejarah-timah": "sejarah_timah",
 };
 
 export const CULTURE_STORIES_SEED: CultureStory[] = ARTICLES.filter(
-  (a) => a.channel === "budaya" && CULTURE_CATEGORY_MAP[a.category_id],
+  (a) => CULTURE_CATEGORY_MAP[a.category_id] && a.slug !== "bakso-aci-itap",
 ).map((a) => ({
   id: `culture-${a.id}`,
   slug: a.slug,

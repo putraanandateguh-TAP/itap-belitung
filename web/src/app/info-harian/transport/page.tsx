@@ -6,7 +6,8 @@
 import type { Metadata } from "next";
 import { getDailySnapshot } from "@/lib/daily";
 import { DailyStamp } from "@/components/daily-ui";
-import { EmptyState } from "@/components/ui";
+import Link from "next/link";
+import { Banner } from "@/components/ui";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 
@@ -19,6 +20,27 @@ export const metadata: Metadata = {
 export default async function TransportPage() {
   const snap = await getDailySnapshot("transport");
   const lang = await getServerLang();
+  const en = lang === "en";
+  const gates = [
+    {
+      title: en ? "By air \u2014 H.A.S. Hanandjoeddin Airport" : "Lewat udara \u2014 Bandara H.A.S. Hanandjoeddin",
+      desc: en
+        ? "Belitung's airport in Tanjung Pandan. Flight schedules change often and are published by each airline \u2014 check today's departure and arrival times in your airline's app or at the airport information desk before you travel."
+        : "Bandara Belitung di Tanjung Pandan. Jadwal penerbangan sering berubah dan diterbitkan masing-masing maskapai \u2014 periksa jam berangkat dan tiba hari ini di aplikasi maskapai kamu atau loket informasi bandara sebelum berangkat.",
+    },
+    {
+      title: en ? "By sea \u2014 Tanjung Pandan Port" : "Lewat laut \u2014 Pelabuhan Tanjung Pandan",
+      desc: en
+        ? "Passenger ferries and ships dock at Tanjung Pandan Port. Sailing days and times depend on the operator and sea conditions \u2014 confirm the latest schedule directly with the ferry operator or the port office, especially in bad weather."
+        : "Kapal penumpang sandar di Pelabuhan Tanjung Pandan. Hari dan jam layar bergantung operator dan kondisi laut \u2014 pastikan jadwal terbaru langsung ke operator kapal atau kantor pelabuhan, apalagi saat cuaca buruk.",
+    },
+  ];
+  const related = [
+    { href: "/info-harian/cuaca", label: en ? "Belitung weather forecast (BMKG)" : "Prakiraan cuaca Belitung (BMKG)" },
+    { href: "/info-harian/gempa", label: en ? "Latest earthquake info" : "Info gempa terbaru" },
+    { href: "/kanal/wisata", label: en ? "Places to visit in Belitung" : "Tempat wisata di Belitung" },
+    { href: "/info-harian/kirim", label: en ? "Send a schedule update to the editors" : "Kirim info perubahan jadwal ke redaksi" },
+  ];
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
@@ -27,19 +49,34 @@ export default async function TransportPage() {
         {snap && <DailyStamp fetchedAt={snap.fetched_at} asOfDate={snap.as_of} />}
       </header>
 
-      {!snap && (
-        <EmptyState
-          title={t(lang, "info.transportEmpty")}
-          desc={t(lang, "info.transportUnavailableDesc")}
-        />
-      )}
+      <Banner tone="info">{t(lang, "info.transportUnavailableDesc")}</Banner>
 
-      {snap && (
-        <EmptyState
-          title={t(lang, "info.transportUnreadable")}
-          desc={t(lang, "info.transportUnreadableDesc")}
-        />
-      )}
+      <section aria-label={en ? "Gateways to Belitung" : "Gerbang masuk Belitung"} className="grid gap-4 sm:grid-cols-2">
+        {gates.map((g) => (
+          <article key={g.title} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
+            <h2 className="text-base font-bold text-ink">{g.title}</h2>
+            <p className="mt-2 text-sm text-muted">{g.desc}</p>
+          </article>
+        ))}
+      </section>
+
+      <section aria-label={en ? "Before you travel" : "Sebelum berangkat"} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
+        <h2 className="text-base font-bold text-ink">{en ? "Before you travel" : "Sebelum berangkat"}</h2>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
+          <li>{en ? "Re-check your schedule on the day of travel \u2014 Belitung routes are adjusted for weather and demand." : "Periksa ulang jadwalmu di hari keberangkatan \u2014 rute Belitung disesuaikan dengan cuaca dan permintaan."}</li>
+          <li>{en ? "Check the BMKG weather forecast below, especially for sea crossings and island-hopping boats." : "Cek prakiraan cuaca BMKG di bawah, terutama untuk penyeberangan laut dan perahu island hopping."}</li>
+          <li>{en ? "Heard about a schedule change? Send it to the editors so other travellers benefit." : "Tahu ada perubahan jadwal? Kirim ke redaksi supaya bermanfaat buat penumpang lain."}</li>
+        </ul>
+      </section>
+
+      <nav aria-label={en ? "Related info" : "Info terkait"} className="flex flex-col gap-2">
+        <h2 className="text-base font-bold text-ink">{en ? "Related info" : "Info terkait"}</h2>
+        {related.map((r) => (
+          <Link key={r.href} href={r.href} className="rounded-lg border border-line bg-canvas px-4 py-3 text-sm font-semibold text-accent shadow-card hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+            {r.label}
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

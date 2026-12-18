@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { getDailySnapshot } from "@/lib/daily";
 import { parseQuakePayload } from "@/lib/daily-parse";
 import { DailyEmpty, DailyStamp, DailyUnparsed } from "@/components/daily-ui";
+import { OfficialLinks } from "@/components/official-links";
 import { Banner } from "@/components/ui";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
@@ -58,9 +59,17 @@ export default async function GempaPage() {
         );
       })()}
 
+
       <Banner tone="info">
         {t(lang, "info.airQuality")}
       </Banner>
+      <OfficialLinks
+        note={lang === "en" ? "Latest BMKG earthquake above, refreshed from BMKG TEWS. Full realtime list and felt reports:" : "Gempa terbaru BMKG di atas disegarkan dari BMKG TEWS. Daftar realtime lengkap dan laporan dirasakan:"}
+        links={[
+          { href: "https://www.bmkg.go.id/gempabumi/gempabumi-terbaru", label: "BMKG — Gempabumi Terbaru" },
+          { href: "https://www.bmkg.go.id/gempabumi/gempabumi-dirasakan", label: "BMKG — Gempabumi Dirasakan" },
+        ]}
+      />
     </div>
   );
 }

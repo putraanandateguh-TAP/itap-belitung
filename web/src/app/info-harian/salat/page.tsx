@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import { getDailySnapshot } from "@/lib/daily";
 import { parsePrayerPayload } from "@/lib/daily-parse";
 import { DailyEmpty, DailyStamp, DailyUnparsed } from "@/components/daily-ui";
+import { OfficialLinks } from "@/components/official-links";
+import { PrayerCountdown } from "@/components/prayer-countdown";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 
@@ -61,12 +63,20 @@ export default async function SalatPage() {
                 </tbody>
               </table>
             </div>
+            <PrayerCountdown times={parsed.times} />
             <p className="text-xs text-muted">
               {t(lang, "info.prayerNote")}
             </p>
           </div>
         );
       })()}
+            <OfficialLinks
+              note={lang === "en" ? "Today's WIB schedule for Belitung Regency from Kemenag data (via MyQuran), with a live countdown to the next prayer." : "Jadwal hari ini WIB Kab. Belitung dari data Kemenag (via MyQuran), lengkap dengan hitung mundur realtime ke salat berikutnya."}
+              links={[
+                { href: "https://bimasislam.kemenag.go.id/jadwalshalat", label: "Kemenag — Jadwal Salat" },
+                { href: "https://myquran.com/jadwal-sholat", label: "MyQuran — Jadwal Sholat" },
+              ]}
+            />
     </div>
   );
 }

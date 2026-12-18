@@ -1,8 +1,8 @@
 {
- "tanggal_sumber": "17-12-2026",
- "tanggal_sebelumnya": "16/12/2026",
+ "tanggal_sumber": "18-12-2026",
+ "tanggal_sebelumnya": "17/12/2026",
  "lokasi": "Pasar tradisional Tanjung Pandan (pantauan PIHPS Bank Indonesia)",
- "diambil": "2026-12-17 12:36 WIB",
+ "diambil": "2026-12-18 14:18 WIB",
  "sumber": "PIHPS Nasional Bank Indonesia (pasar tradisional Tanjung Pandan)",
  "url": "https://www.bi.go.id/hargapangan",
  "items": [
@@ -11,7 +11,7 @@
    "harga": 12100,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 12.100).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 12.100).",
    "harga_sebelumnya": 12100
   },
   {
@@ -19,7 +19,7 @@
    "harga": 14400,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 14.400).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 14.400).",
    "harga_sebelumnya": 14400
   },
   {
@@ -27,7 +27,7 @@
    "harga": 17100,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 17.100).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 17.100).",
    "harga_sebelumnya": 17100
   },
   {
@@ -35,7 +35,7 @@
    "harga": 16150,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 16.150).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 16.150).",
    "harga_sebelumnya": 16150
   },
   {
@@ -43,7 +43,7 @@
    "harga": 17550,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 17.550).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 17.550).",
    "harga_sebelumnya": 17550
   },
   {
@@ -51,7 +51,7 @@
    "harga": 17450,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 17.450).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 17.450).",
    "harga_sebelumnya": 17450
   },
   {
@@ -59,7 +59,7 @@
    "harga": 45000,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 45.000).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 45.000).",
    "harga_sebelumnya": 45000
   },
   {
@@ -67,7 +67,7 @@
    "harga": 170000,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 170.000).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 170.000).",
    "harga_sebelumnya": 170000
   },
   {
@@ -75,7 +75,7 @@
    "harga": 150000,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 150.000).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 150.000).",
    "harga_sebelumnya": 150000
   },
   {
@@ -83,7 +83,7 @@
    "harga": 30200,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 30.200).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 30.200).",
    "harga_sebelumnya": 30200
   },
   {
@@ -91,7 +91,7 @@
    "harga": 47000,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 47.000).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 47.000).",
    "harga_sebelumnya": 47000
   },
   {
@@ -99,39 +99,39 @@
    "harga": 36250,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 36.250).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 36.250).",
    "harga_sebelumnya": 36250
   },
   {
    "komoditas": "Cabai Merah Keriting",
    "harga": 115000,
    "satuan": "kg",
-   "status": "naik",
-   "perubahan": "Naik Rp 12.500 (12,2%) dari Rp 102.500 (16/12/2026).",
-   "harga_sebelumnya": 102500
+   "status": "tetap",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 115.000).",
+   "harga_sebelumnya": 115000
   },
   {
    "komoditas": "Cabai Rawit Hijau",
    "harga": 72500,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 72.500).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 72.500).",
    "harga_sebelumnya": 72500
   },
   {
    "komoditas": "Cabai Rawit Merah",
    "harga": 122500,
    "satuan": "kg",
-   "status": "naik",
-   "perubahan": "Naik Rp 10.000 (8,9%) dari Rp 112.500 (16/12/2026).",
-   "harga_sebelumnya": 112500
+   "status": "tetap",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 122.500).",
+   "harga_sebelumnya": 122500
   },
   {
    "komoditas": "Minyak Goreng Kemasan Bermerk 1",
    "harga": 21750,
    "satuan": "liter",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 21.750).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 21.750).",
    "harga_sebelumnya": 21750
   },
   {
@@ -139,7 +139,7 @@
    "harga": 16500,
    "satuan": "liter",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 16.500).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 16.500).",
    "harga_sebelumnya": 16500
   },
   {
@@ -147,7 +147,7 @@
    "harga": 19750,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 19.750).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 19.750).",
    "harga_sebelumnya": 19750
   },
   {
@@ -155,7 +155,7 @@
    "harga": 19500,
    "satuan": "kg",
    "status": "tetap",
-   "perubahan": "Sama dengan 16/12/2026 (Rp 19.500).",
+   "perubahan": "Sama dengan 17/12/2026 (Rp 19.500).",
    "harga_sebelumnya": 19500
   }
  ]

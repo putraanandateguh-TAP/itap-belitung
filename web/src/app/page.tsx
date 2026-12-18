@@ -97,7 +97,10 @@ function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: Luci
 
 export default async function HomePage() {
   const lang = await getServerLang();
-  const [featured, latest, popular, prices, rates, jobs, weatherSnap, prayerSnap] = await Promise.all([
+  // allSettled: satu sumber gagal (DB/sumber eksternal) tidak boleh
+  // menjatuhkan seluruh beranda jadi halaman eror — kartu terkait saja
+  // yang kosong jujur, sisanya tetap tampil.
+  const settled = await Promise.allSettled([
     getFeaturedCached(),
     getLatestCached(6),
     getPopularCached(5),
@@ -107,12 +110,22 @@ export default async function HomePage() {
     getDailySnapshotCached("weather"),
     getDailySnapshotCached("prayer"),
   ]);
+  const val = <T,>(i: number, fallback: T): T =>
+    settled[i].status === "fulfilled" ? (settled[i].value as T) : fallback;
+  const featured = val<Awaited<ReturnType<typeof getFeaturedCached>>>(0, null);
+  const latest = val<Awaited<ReturnType<typeof getLatestCached>>>(1, []);
+  const popular = val<Awaited<ReturnType<typeof getPopularCached>>>(2, []);
+  const prices = val<Awaited<ReturnType<typeof getDailyPricesCached>>>(3, { source: "", source_url: "", market: "", source_date: "", fetched_at: "", items: [] });
+  const rates = val<Awaited<ReturnType<typeof getMarketRatesCached>>>(4, { ihsg: { value: 0, change: 0, percent: 0, as_of: "", source: "", fetched_at: "" }, gold: { price_1g: 0, previous: 0, date: "", source: "", fetched_at: "" }, currencies: [], fx_source: "", fx_fetched_at: "" });
+  const jobs = val<Awaited<ReturnType<typeof listJobsCached>>>(5, []);
+  const weatherSnap = val<Awaited<ReturnType<typeof getDailySnapshotCached>>>(6, null);
+  const prayerSnap = val<Awaited<ReturnType<typeof getDailySnapshotCached>>>(7, null);
   const weather = weatherSnap ? parseWeatherPayload(weatherSnap.payload) : null;
   const prayer = prayerSnap ? parsePrayerPayload(prayerSnap.payload) : null;
   const weatherNow = weather?.days[0]?.items[0];
   // perChannel 8 dipertahankan: beranda dedupe antar seksi lalu slice 6,
   // jadi butuh buffer 2 di atas yang tampil (dulu listArticles perPage 8).
-  const channelTeasers = await getChannelTeasersCached(CHANNEL_ORDER, 8);
+  const channelTeasers = await getChannelTeasersCached(CHANNEL_ORDER, 8).catch(() => []);
 
   // Sorotan: artikel berfoto pertama (featured -> populer -> kanal); tanpa
   // foto sama sekali, pakai featured dengan latar kanal (jujur, tanpa foto karangan).

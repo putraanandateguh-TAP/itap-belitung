@@ -965,12 +965,24 @@ export async function getDailyPrices(): Promise<DailyPrices> {
   // harian kini dari JSON GitHub Actions. DB dipakai bila JSON lebih lama.
   const fromJson = dailyPricesFromJson();
   const db = getDb();
-  const latest = await db.select({ priceDate: t.dailyPrices.priceDate })
-    .from(t.dailyPrices).orderBy(desc(t.dailyPrices.priceDate)).limit(1);
+  let latest: { priceDate: string }[] = [];
+  try {
+    latest = await db.select({ priceDate: t.dailyPrices.priceDate })
+      .from(t.dailyPrices).orderBy(desc(t.dailyPrices.priceDate)).limit(1);
+  } catch (e) {
+    console.error("[pangan] baca DB gagal, pakai JSON:", (e as Error).message);
+    return fromJson ?? seed.getDailyPrices();
+  }
   const date = latest[0]?.priceDate;
-  const rows = date
-    ? await db.select().from(t.dailyPrices).where(eq(t.dailyPrices.priceDate, date)).orderBy(asc(t.dailyPrices.commodity))
-    : [];
+  let rows: (typeof t.dailyPrices.$inferSelect)[] = [];
+  try {
+    rows = date
+      ? await db.select().from(t.dailyPrices).where(eq(t.dailyPrices.priceDate, date)).orderBy(asc(t.dailyPrices.commodity))
+      : [];
+  } catch (e) {
+    console.error("[pangan] baca DB gagal, pakai JSON:", (e as Error).message);
+    return fromJson ?? seed.getDailyPrices();
+  }
   // fetched_at = waktu baris terbaru benar-benar masuk DB (bukan "sekarang":
   // sebelumnya memakai new Date() sehingga halaman selalu tampak baru padahal
   // datanya 18 hari — bug 19 Nov 2026). source_url = tautan ADAT yang asli
@@ -1034,7 +1046,13 @@ function marketRatesFromJson(): MarketRates | null {
 export async function getMarketRates(): Promise<MarketRates> {
   if (useSeed()) return seed.getMarketRates();
   const db = getDb();
-  const rows = await db.select().from(t.marketRates).orderBy(desc(t.marketRates.asOf)).limit(120);
+  let rows: (typeof t.marketRates.$inferSelect)[] = [];
+  try {
+    rows = await db.select().from(t.marketRates).orderBy(desc(t.marketRates.asOf)).limit(120);
+  } catch (e) {
+    console.error("[kurs] baca DB gagal, pakai JSON:", (e as Error).message);
+    return marketRatesFromJson() ?? seed.getMarketRates();
+  }
   // 23 Nov 2026: JSON GitHub Actions (BCA e-Rate, Antam, 3x sehari) dipakai
   // bila lebih baru dari baris DB (cron Vercel harian, kurs mid-market Yahoo).
   const fromJson = marketRatesFromJson();

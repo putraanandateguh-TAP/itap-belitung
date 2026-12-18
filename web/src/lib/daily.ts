@@ -41,23 +41,46 @@ import type { CultureStory } from "./types";
 export type DailySource = "weather" | "prayer" | "fuel" | "transport" | "earthquake" | "air";
 
 export async function getDailySnapshot(source: DailySource, scopeKey = "belitung") {
-  if (!isDbConfigured()) return null;
-  const db = getDb();
   const today = todayWIB();
-  const read = () => db.select().from(t.dailyInfoSnapshots)
-    .where(and(eq(t.dailyInfoSnapshots.source, source), eq(t.dailyInfoSnapshots.scopeKey, scopeKey)))
-    .orderBy(desc(t.dailyInfoSnapshots.asOfDate)).limit(1);
-  let row = (await read())[0];
-  const maxAge = REFRESH_AFTER_MS[source];
-  if (maxAge && (!row || row.asOfDate < today || Date.now() - row.fetchedAt.getTime() > maxAge)) {
-    if (await refreshSnapshot(source, scopeKey)) row = (await read())[0] ?? row;
-  }
-  if (!row) return null;
-  return {
-    source: row.source, scope_key: row.scopeKey, as_of: row.asOfDate,
-    payload: row.payload, fetched_at: row.fetchedAt.toISOString(),
-    stale: row.asOfDate < today,
+  // DB tidak terkonfigurasi / gagal dibaca (mis. env preview) TIDAK boleh
+  // membuat halaman info harian kosong atau eror: ambil langsung dari
+  // sumber resmi (BMKG/MyQuran) tanpa menyimpan cache.
+  const direct = async () => {
+    const def = DAILY_SOURCES.find((d) => d.source === source);
+    if (!def || scopeKey !== "belitung") return null;
+    try {
+      const payload = await fetchJson(def.url(), 5000);
+      if (!def.validate(payload)) return null;
+      return {
+        source, scope_key: scopeKey, as_of: today, payload,
+        fetched_at: new Date().toISOString(), stale: false,
+      };
+    } catch (e) {
+      console.error(`[daily] ambil langsung ${source} gagal:`, (e as Error).message);
+      return null;
+    }
   };
+  if (!isDbConfigured()) return direct();
+  try {
+    const db = getDb();
+    const read = () => db.select().from(t.dailyInfoSnapshots)
+      .where(and(eq(t.dailyInfoSnapshots.source, source), eq(t.dailyInfoSnapshots.scopeKey, scopeKey)))
+      .orderBy(desc(t.dailyInfoSnapshots.asOfDate)).limit(1);
+    let row = (await read())[0];
+    const maxAge = REFRESH_AFTER_MS[source];
+    if (maxAge && (!row || row.asOfDate < today || Date.now() - row.fetchedAt.getTime() > maxAge)) {
+      if (await refreshSnapshot(source, scopeKey)) row = (await read())[0] ?? row;
+    }
+    if (!row) return direct();
+    return {
+      source: row.source, scope_key: row.scopeKey, as_of: row.asOfDate,
+      payload: row.payload, fetched_at: row.fetchedAt.toISOString(),
+      stale: row.asOfDate < today,
+    };
+  } catch (e) {
+    console.error(`[daily] baca cache ${source} gagal, ambil langsung:`, (e as Error).message);
+    return direct();
+  }
 }
 
 // Cache snapshot harian buat beranda (5 menit) — alasan sama seperti cache
@@ -69,34 +92,49 @@ export const getDailySnapshotCached = unstable_cache(
   { revalidate: 300 },
 );
 
-/** Daftar cerita budaya. Tanpa DB: seed 5 cerita asli KB situs lama
- * (M5 — lihat data-seed.ts CULTURE_STORIES_SEED). */
+/** Daftar cerita budaya: gabungan DB + seed artikel nyata iTAP.
+ * DB live hanya memuat sebagian cerita (upacara), sehingga tab Tari &
+ * Musik/Bahasa tampil kosong padahal artikelnya ada di seed — seed
+ * melengkapi slug yang belum ada di DB, DB tetap menang bila dobel. */
 export async function listCulture(category?: string): Promise<CultureStory[]> {
-  if (!isDbConfigured()) return seed.listCultureStories(category);
-  const db = getDb();
-  const rows = await db.select().from(t.cultureStories)
-    .where(category ? eq(t.cultureStories.category, category as (typeof t.cultureStories.$inferSelect)["category"]) : undefined)
-    .orderBy(desc(t.cultureStories.createdAt));
-  return rows.map((r) => ({
-    id: r.id, slug: r.slug, category: r.category as CultureStory["category"],
-    title: r.title, body: r.body, lyrics: r.lyrics ?? null,
-    sources: Array.isArray(r.sources) ? (r.sources as string[]) : [],
-    created_at: r.createdAt.toISOString(),
-  }));
+  const seedStories = await seed.listCultureStories(category);
+  if (!isDbConfigured()) return seedStories;
+  try {
+    const db = getDb();
+    const rows = await db.select().from(t.cultureStories)
+      .where(category ? eq(t.cultureStories.category, category as (typeof t.cultureStories.$inferSelect)["category"]) : undefined)
+      .orderBy(desc(t.cultureStories.createdAt));
+    const dbStories = rows.map((r) => ({
+      id: r.id, slug: r.slug, category: r.category as CultureStory["category"],
+      title: r.title, body: r.body, lyrics: r.lyrics ?? null,
+      sources: Array.isArray(r.sources) ? (r.sources as string[]) : [],
+      created_at: r.createdAt.toISOString(),
+    }));
+    const seen = new Set(dbStories.map((s) => s.slug));
+    return [...dbStories, ...seedStories.filter((s) => !seen.has(s.slug))];
+  } catch (e) {
+    console.error("[budaya] baca DB gagal, pakai seed:", (e as Error).message);
+    return seedStories;
+  }
 }
 
 export async function getCultureStory(slug: string): Promise<CultureStory | null> {
   if (!isDbConfigured()) return seed.getCultureStory(slug);
-  const db = getDb();
-  const rows = await db.select().from(t.cultureStories).where(eq(t.cultureStories.slug, slug)).limit(1);
-  const r = rows[0];
-  if (!r) return null;
-  return {
-    id: r.id, slug: r.slug, category: r.category as CultureStory["category"],
-    title: r.title, body: r.body, lyrics: r.lyrics ?? null,
-    sources: Array.isArray(r.sources) ? (r.sources as string[]) : [],
-    created_at: r.createdAt.toISOString(),
-  };
+  try {
+    const db = getDb();
+    const rows = await db.select().from(t.cultureStories).where(eq(t.cultureStories.slug, slug)).limit(1);
+    const r = rows[0];
+    if (!r) return seed.getCultureStory(slug);
+    return {
+      id: r.id, slug: r.slug, category: r.category as CultureStory["category"],
+      title: r.title, body: r.body, lyrics: r.lyrics ?? null,
+      sources: Array.isArray(r.sources) ? (r.sources as string[]) : [],
+      created_at: r.createdAt.toISOString(),
+    };
+  } catch (e) {
+    console.error("[budaya] baca DB gagal, pakai seed:", (e as Error).message);
+    return seed.getCultureStory(slug);
+  }
 }
 
 /** Nomor darurat Belitung — data statis iTAP (bukan dari sumber eksternal). */

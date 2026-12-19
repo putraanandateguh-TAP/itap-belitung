@@ -6,7 +6,7 @@
 import type { Metadata } from "next";
 import { getDailySnapshot } from "@/lib/daily";
 import { DailyStamp } from "@/components/daily-ui";
-import { OfficialLinks } from "@/components/official-links";
+import { OfficialIcon, OfficialLinks } from "@/components/official-links";
 import Link from "next/link";
 import { Banner } from "@/components/ui";
 import { getServerLang } from "@/lib/i18n-server";
@@ -77,9 +77,10 @@ export default async function TransportPage() {
           { name: "Super Air Jet", route: "TJQ ⇄ Jakarta (Soekarno-Hatta)", href: "https://www.superairjet.com/" },
         ].map((op) => (
           <article key={op.name} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
-            <h3 className="text-base font-bold text-ink">{op.name}</h3>
+            <h3 className="flex items-center gap-2.5 text-base font-bold text-ink"><OfficialIcon href={op.href} label={op.name} size={32} /> {op.name}</h3>
             <p className="mt-1 text-sm text-muted">{en ? "Domestic" : "Domestik"} · {op.route}</p>
-            <a href={op.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent">
+            <a href={op.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent hover:shadow-card active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+              <OfficialIcon href={op.href} label={op.name} />
               {en ? `Live prices & schedule — ${op.name}` : `Harga & jadwal live — ${op.name}`}
             </a>
           </article>
@@ -98,9 +99,10 @@ export default async function TransportPage() {
           { name: "PELNI — KM Kelimutu", route: en ? "Tanjung Priok ⇄ Tanjung Pandan ⇄ Pontianak and onward ports (liner route)" : "Tanjung Priok ⇄ Tanjung Pandan ⇄ Pontianak dan pelabuhan lanjutan (rute liner)", href: "https://www.pelni.co.id/" },
         ].map((op) => (
           <article key={op.name} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
-            <h3 className="text-base font-bold text-ink">{op.name}</h3>
+            <h3 className="flex items-center gap-2.5 text-base font-bold text-ink"><OfficialIcon href={op.href} label={op.name} size={32} /> {op.name}</h3>
             <p className="mt-1 text-sm text-muted">{en ? "Domestic" : "Domestik"} · {op.route}</p>
-            <a href={op.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent">
+            <a href={op.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent hover:shadow-card active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+              <OfficialIcon href={op.href} label={op.name} />
               {en ? `Live prices & schedule — ${op.name}` : `Harga & jadwal live — ${op.name}`}
             </a>
           </article>

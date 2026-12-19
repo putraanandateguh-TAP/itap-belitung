@@ -5,11 +5,11 @@ import type { Metadata } from "next";
 import { getDailySnapshot } from "@/lib/daily";
 import { parsePrayerPayload } from "@/lib/daily-parse";
 import { DailyEmpty, DailyStamp, DailyUnparsed } from "@/components/daily-ui";
-import { OfficialLinks } from "@/components/official-links";
+import { OfficialIcon, OfficialLinks } from "@/components/official-links";
 import { PrayerCountdown } from "@/components/prayer-countdown";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
-import { ExternalLink, MessageCircleQuestion } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/info-harian/salat" },
@@ -82,8 +82,8 @@ export default async function SalatPage() {
           resmi Muhammadiyah berbasis Himpunan Putusan Tarjih (diluncurkan
           5 Nov 2026). Bukan mufti digital — disclaimer wajib tampil. */}
       <section aria-label="ChatHPT Muhammadiyah" className="rounded-lg border border-line bg-canvas p-4 shadow-card">
-        <h2 className="flex items-center gap-2 text-base font-bold text-ink">
-          <MessageCircleQuestion className="size-5 text-accent" aria-hidden="true" /> ChatHPT Muhammadiyah
+        <h2 className="flex items-center gap-2.5 text-base font-bold text-ink">
+          <OfficialIcon href="https://hpt.muhammadiyah.or.id" label="ChatHPT Muhammadiyah" size={32} /> ChatHPT Muhammadiyah
         </h2>
         <p className="mt-1 text-sm text-muted">
           {lang === "en"
@@ -91,8 +91,9 @@ export default async function SalatPage() {
             : "Asisten AI resmi Muhammadiyah untuk menelusuri Himpunan Putusan Tarjih — tanya jawab keagamaan serta menelusuri putusan dan fatwa Tarjih. Menjelajahi koleksinya terbuka; untuk bertanya perlu akun Muhammadiyah ID/Google. ChatHPT bukan mufti digital dan tidak menetapkan fatwa; ia membantu menemukan dan memahami rujukan yang sudah ada."}
         </p>
         <a href="https://hpt.muhammadiyah.or.id" target="_blank" rel="noopener noreferrer"
-          className="mt-3 inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent">
-          {lang === "en" ? "Open ChatHPT (official site)" : "Buka ChatHPT (situs resmi)"} <ExternalLink className="size-4" aria-hidden="true" />
+          className="group mt-3 inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent hover:shadow-card active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+          <OfficialIcon href="https://hpt.muhammadiyah.or.id" label="ChatHPT Muhammadiyah" />
+          {lang === "en" ? "Open ChatHPT (official site)" : "Buka ChatHPT (situs resmi)"} <ExternalLink className="size-4 text-muted transition group-hover:text-accent" aria-hidden="true" />
         </a>
       </section>
     </div>

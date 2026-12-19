@@ -6,7 +6,7 @@ import type { Metadata } from "next";
 import { SectionIllustration } from "@/components/section-illustration";
 import { SECTION_ILLUSTRATIONS } from "@/lib/illustrations";
 import Link from "next/link";
-import { ArrowRight, CloudSun, Fuel, Megaphone, MoonStar, PhoneCall, Plane, ShoppingBasket, Siren, TrendingUp, BookOpen } from "lucide-react";
+import { ArrowRight, CloudSun, ExternalLink, Fuel, Megaphone, MessageCircleQuestion, MoonStar, PhoneCall, Plane, ShoppingBasket, Siren, TrendingUp, BookOpen } from "lucide-react";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 
@@ -20,6 +20,19 @@ function items(lang: "id" | "en") {
   return [
     { href: "/info-harian/cuaca", icon: CloudSun, title: t(lang, "info.weather"), desc: t(lang, "info.weatherHubDesc"), screen: "S28" },
     { href: "/info-harian/salat", icon: MoonStar, title: t(lang, "info.prayer"), desc: t(lang, "info.prayerHubDesc"), screen: "S29" },
+    // ChatHPT Muhammadiyah (permintaan Teguh 19 Des 2026): asisten AI resmi
+    // Muhammadiyah berbasis Himpunan Putusan Tarjih, link arahan ke situs
+    // resminya. Bukan mufti digital — disclaimer wajib tampil di kartu.
+    {
+      href: "https://hpt.muhammadiyah.or.id",
+      icon: MessageCircleQuestion,
+      title: "ChatHPT Muhammadiyah",
+      desc: lang === "en"
+        ? "Muhammadiyah's official AI assistant for exploring the Himpunan Putusan Tarjih — religious Q&A and Tarjih references. Asking requires a Muhammadiyah ID/Google account. Not a digital mufti; it does not issue fatwas."
+        : "Asisten AI resmi Muhammadiyah untuk menelusuri Himpunan Putusan Tarjih — tanya jawab keagamaan dan rujukan Tarjih. Bertanya perlu akun Muhammadiyah ID/Google. Bukan mufti digital; tidak menetapkan fatwa.",
+      screen: "eksternal",
+      external: true,
+    },
     { href: "/info-harian/transport", icon: Plane, title: t(lang, "info.transport"), desc: t(lang, "info.transportHubDesc"), screen: "S30" },
     { href: "/info-harian/bbm", icon: Fuel, title: t(lang, "info.fuel"), desc: t(lang, "info.fuelHubDesc"), screen: "S33" },
     { href: "/info-harian/gempa", icon: Siren, title: t(lang, "info.earthquake"), desc: t(lang, "info.quakeHubDesc"), screen: "S38" },
@@ -52,9 +65,15 @@ export default async function InfoHarianPage() {
               <it.icon className="size-5 text-accent" aria-hidden="true" /> {it.title}
             </h2>
             <p className="mt-2 text-sm text-muted">{it.desc}</p>
-            <Link href={it.href} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-              {t(lang, "info.open", { title: it.title.toLowerCase() })} <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
+            {"external" in it && it.external ? (
+              <a href={it.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+                {lang === "en" ? "Open ChatHPT (official site)" : "Buka ChatHPT (situs resmi)"} <ExternalLink className="size-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <Link href={it.href} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+                {t(lang, "info.open", { title: it.title.toLowerCase() })} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            )}
           </article>
         ))}
       </div>

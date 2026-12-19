@@ -327,16 +327,16 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Manggar",
     "desa": "Baru",
     "penduduk": 9504,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Pantai Serdang; Pantai Menara; Galeri Maritim Belitung Timur",
-    "komoditi": null,
-    "budaya": "Batik Kater"
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Pantai Serdang; Galeri Maritim Belitung Timur",
+    "komoditi": "Perikanan tangkap (desa nelayan)",
+    "budaya": null
   },
   {
     "kecamatan": "Manggar",
     "desa": "Bentaian Jaya",
     "penduduk": 1631,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
     "komoditi": null,
     "budaya": null
@@ -345,25 +345,25 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Manggar",
     "desa": "Buku Limau",
     "penduduk": 874,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": null,
-    "komoditi": null,
-    "budaya": null
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Pulau Buku Limau (snorkeling/diving terumbu karang)",
+    "komoditi": "Ikan asin dan ikan segar",
+    "budaya": "Budaya Bugis pesisir, Makan Bedulang"
   },
   {
     "kecamatan": "Manggar",
     "desa": "Kelubi",
     "penduduk": 2770,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": null,
-    "komoditi": null,
-    "budaya": null
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Geosite Batu Begalang, Desa Wisata Kelubi",
+    "komoditi": "Olahan buah kelubi; budidaya arwana perak",
+    "budaya": "Makan Bedulang Bakul Randau"
   },
   {
     "kecamatan": "Manggar",
     "desa": "Kurnia Jaya",
     "penduduk": 5581,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
     "komoditi": null,
     "budaya": null
@@ -372,34 +372,34 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Manggar",
     "desa": "Lalang",
     "penduduk": 5206,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Pantai Nyiur Melambai; Bukit Samak",
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Pantai Nyiur Melambai, Pantai Olivier, Bukit Samak (Desa Wisata/Budaya Lalang)",
     "komoditi": null,
-    "budaya": "Festival Nepak Belulang"
+    "budaya": "Hadrah Maindi, Festival Nepak Belulang, Selamat Laut/Kampong, Berebut Lawang"
   },
   {
     "kecamatan": "Manggar",
     "desa": "Lalang Jaya",
     "penduduk": 3653,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
-    "komoditi": null,
+    "komoditi": "Telur ayam petelur (BUMDes)",
     "budaya": null
   },
   {
     "kecamatan": "Manggar",
     "desa": "Mekar Jaya",
     "penduduk": 3113,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": null,
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Waterboom Wisata Sungai Manggar",
     "komoditi": null,
-    "budaya": null
+    "budaya": "Selamat Kampong 1 Muharram"
   },
   {
     "kecamatan": "Manggar",
     "desa": "Padang",
     "penduduk": 7982,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Manggar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Manggar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
     "komoditi": null,
     "budaya": null
@@ -407,126 +407,126 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
   {
     "kecamatan": "Gantung",
     "desa": "Batu Penyu",
-    "penduduk": 5300,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Gantung Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Cagar Budaya Batu Penyu",
+    "penduduk": 5370,
+    "pendudukSumber": "BPS Beltim, Kecamatan Gantung Dalam Angka 2025, Tabel 3.1 (Kemendagri Semester II 2024)",
+    "wisata": "Pantai Gusong Cine; Cagar Budaya Batu Penyu",
     "komoditi": null,
-    "budaya": "Cagar Budaya Batu Penyu"
+    "budaya": null
   },
   {
     "kecamatan": "Gantung",
     "desa": "Gantung",
-    "penduduk": 6353,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Gantung Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "penduduk": 6455,
+    "pendudukSumber": "BPS Beltim, Kecamatan Gantung Dalam Angka 2025, Tabel 3.1 (Kemendagri Semester II 2024)",
     "wisata": null,
-    "komoditi": null,
+    "komoditi": "Budidaya arwana perak",
     "budaya": null
   },
   {
     "kecamatan": "Gantung",
     "desa": "Jangkar Asam",
-    "penduduk": 1743,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Gantung Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": null,
+    "penduduk": 1735,
+    "pendudukSumber": "BPS Beltim, Kecamatan Gantung Dalam Angka 2025, Tabel 3.1 (Kemendagri Semester II 2024)",
+    "wisata": "Gunong Medang (ziarah)",
+    "komoditi": null,
+    "budaya": "Maras Taun; ziarah Gunong Medang"
+  },
+  {
+    "kecamatan": "Gantung",
+    "desa": "Lenggang",
+    "penduduk": 4794,
+    "pendudukSumber": "BPS Beltim, Kecamatan Gantung Dalam Angka 2025, Tabel 3.1 (Kemendagri Semester II 2024)",
+    "wisata": "Replika SD Laskar Pelangi; Museum Kata Andrea Hirata; Kampung Ahok; Bendungan Pice",
     "komoditi": null,
     "budaya": null
   },
   {
     "kecamatan": "Gantung",
-    "desa": "Lenggang",
-    "penduduk": 4762,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Gantung Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Replika SD Muhammadiyah Laskar Pelangi; Museum Kata Andrea Hirata; Kampoeng Ahok; Bendungan Pice",
-    "komoditi": null,
-    "budaya": "Wisata sastra Laskar Pelangi; Batik De Simpor"
-  },
-  {
-    "kecamatan": "Gantung",
     "desa": "Lilangan",
-    "penduduk": 3801,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Gantung Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": null,
-    "komoditi": null,
+    "penduduk": 3846,
+    "pendudukSumber": "BPS Beltim, Kecamatan Gantung Dalam Angka 2025, Tabel 3.1 (Kemendagri Semester II 2024)",
+    "wisata": "Kawasan Gunung Duren",
+    "komoditi": "Kopi Lilangan",
     "budaya": null
   },
   {
     "kecamatan": "Gantung",
     "desa": "Limbongan",
-    "penduduk": 1622,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Gantung Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": null,
-    "komoditi": null,
-    "budaya": null
+    "penduduk": 1651,
+    "pendudukSumber": "BPS Beltim, Kecamatan Gantung Dalam Angka 2025, Tabel 3.1 (Kemendagri Semester II 2024)",
+    "wisata": "Geosite Gunong Lumut, Desa Wisata Limbongan",
+    "komoditi": "Songket Limbongan",
+    "budaya": "Lesong Ketintong, Gambus, Teater Lanun, Maras Taun"
   },
   {
     "kecamatan": "Gantung",
     "desa": "Selingsing",
-    "penduduk": 6925,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Gantung Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Kawasan Wisata Budaya Desa Selinsing",
+    "penduduk": 7084,
+    "pendudukSumber": "BPS Beltim, Kecamatan Gantung Dalam Angka 2025, Tabel 3.1 (Kemendagri Semester II 2024)",
+    "wisata": "Kampong Reklamasi Selinsing (edu-ecotourism bekas tambang)",
     "komoditi": null,
-    "budaya": "Wisata sastra Desa Selinsing"
+    "budaya": null
   },
   {
     "kecamatan": "Dendang",
     "desa": "Balok",
     "penduduk": 2238,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Dendang Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Makam Raja Balok; Kawasan Sejarah Teluk Balok; Situs Balok Lama dan Balok Baru",
-    "komoditi": null,
-    "budaya": "Situs sejarah Kerajaan Balok"
+    "pendudukSumber": "BPS Beltim, Kecamatan Dendang Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Situs Makam Raja Balok, Desa Wisata Balok",
+    "komoditi": "Tepung mocafa singkong",
+    "budaya": "Marastaun, Silat Sambut, Becampak, Lesong Santok"
   },
   {
     "kecamatan": "Dendang",
     "desa": "Dendang",
     "penduduk": 2010,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Dendang Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Dendang Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
-    "komoditi": null,
+    "komoditi": "Budidaya kerapu",
     "budaya": null
   },
   {
     "kecamatan": "Dendang",
     "desa": "Jangkang",
     "penduduk": 3407,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Dendang Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Dendang Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
-    "komoditi": null,
+    "komoditi": "Kelapa sawit",
     "budaya": null
   },
   {
     "kecamatan": "Dendang",
     "desa": "Nyuruk",
     "penduduk": 3241,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Dendang Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Galeri dan Kampong Seni Desa Nyuruk",
-    "komoditi": null,
-    "budaya": "Galeri dan Kampong Seni Desa Nyuruk"
+    "pendudukSumber": "BPS Beltim, Kecamatan Dendang Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Agrowisata Wangi Hijau; Air Terjun Marsilla; Kampong Seni Nyuruk",
+    "komoditi": "Kelapa wangi pandan",
+    "budaya": "Kampong Seni Nyuruk"
   },
   {
     "kecamatan": "Kelapa Kampit",
     "desa": "Buding",
     "penduduk": 2985,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Kelapa Kampit Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Museum Buding; Sumber Air Panas Buding; Makam Raja Buding",
+    "pendudukSumber": "BPS Beltim, Kecamatan Kelapa Kampit Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Geosite Pulau Keran; Museum Buding; Air Panas Buding; Makam Raja Buding",
     "komoditi": null,
-    "budaya": "Sepen Buding (Warisan Budaya Takbenda, ditetapkan 2018)"
+    "budaya": null
   },
   {
     "kecamatan": "Kelapa Kampit",
     "desa": "Cendil",
     "penduduk": 1699,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Kelapa Kampit Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": null,
-    "komoditi": null,
+    "pendudukSumber": "BPS Beltim, Kecamatan Kelapa Kampit Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Geosite Pantai Batu Pulas; Hutan Kerangas; Kampong Mangguru",
+    "komoditi": "Terasi mengguru, madu hutan, anyaman",
     "budaya": null
   },
   {
     "kecamatan": "Kelapa Kampit",
     "desa": "Mayang",
     "penduduk": 3345,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Kelapa Kampit Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Agrowisata Durian Mayang",
+    "pendudukSumber": "BPS Beltim, Kecamatan Kelapa Kampit Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Pantai Sengaran; Agrowisata Durian Mayang",
     "komoditi": "Durian",
     "budaya": null
   },
@@ -534,16 +534,16 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Kelapa Kampit",
     "desa": "Mentawak",
     "penduduk": 4060,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Kelapa Kampit Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Agrowisata Bukit Pangkuan",
-    "komoditi": "Buah-buahan agrowisata (durian, mangga, rambutan, lengkeng)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Kelapa Kampit Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Bukit Pangkuan",
+    "komoditi": null,
     "budaya": null
   },
   {
     "kecamatan": "Kelapa Kampit",
     "desa": "Pembaharuan",
     "penduduk": 3071,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Kelapa Kampit Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Kelapa Kampit Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
     "komoditi": null,
     "budaya": null
@@ -552,16 +552,16 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Kelapa Kampit",
     "desa": "Senyubuk",
     "penduduk": 4314,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Kelapa Kampit Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Open Pit Nam Salu (bekas tambang timah Bukit Ki Karak); Menara Stoven",
+    "pendudukSumber": "BPS Beltim, Kecamatan Kelapa Kampit Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Geosite Open Pit Nam Salu (UNESCO Global Geopark)",
     "komoditi": null,
-    "budaya": "Sejarah pertambangan timah"
+    "budaya": "Makan Bedulang Desa Wisata Geologi Senyubuk"
   },
   {
     "kecamatan": "Damar",
     "desa": "Air Kelik",
     "penduduk": 2165,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Damar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Damar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
     "komoditi": null,
     "budaya": null
@@ -570,8 +570,8 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Damar",
     "desa": "Burong Mandi",
     "penduduk": 1534,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Damar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Pantai Burong Mandi",
+    "pendudukSumber": "BPS Beltim, Kecamatan Damar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Pantai Burong Mandi; Vihara Dewi Kwan Im; Pantai Bukit Batu",
     "komoditi": null,
     "budaya": null
   },
@@ -579,8 +579,8 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Damar",
     "desa": "Mempaya",
     "penduduk": 2294,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Damar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": null,
+    "pendudukSumber": "BPS Beltim, Kecamatan Damar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Danau Mempaya (bekas tambang timah)",
     "komoditi": null,
     "budaya": null
   },
@@ -588,7 +588,7 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Damar",
     "desa": "Mengkubang",
     "penduduk": 3590,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Damar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Damar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
     "komoditi": null,
     "budaya": null
@@ -597,34 +597,34 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Damar",
     "desa": "Sukamandi",
     "penduduk": 4123,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Damar Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Desa Wisata Sukamandi",
+    "pendudukSumber": "BPS Beltim, Kecamatan Damar Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Pantai Tambak; Geosite Garumedang",
     "komoditi": null,
-    "budaya": "Situs peninggalan pabrik karet Desa Sukamandi"
+    "budaya": null
   },
   {
     "kecamatan": "Simpang Renggiang",
     "desa": "Aik Madu",
     "penduduk": 1064,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Simpang Renggiang Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Simpang Renggiang Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
-    "komoditi": null,
+    "komoditi": "Madu; nanas dan dodol nanas",
     "budaya": null
   },
   {
     "kecamatan": "Simpang Renggiang",
     "desa": "Lintang",
     "penduduk": 3072,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Simpang Renggiang Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Desa Wisata Lintang; Geosite Tebat Rasau; Sungai Lenggang",
-    "komoditi": null,
-    "budaya": null
+    "pendudukSumber": "BPS Beltim, Kecamatan Simpang Renggiang Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Geosite Tebat Rasau",
+    "komoditi": "Budidaya arwana",
+    "budaya": "Makan Bedulang gangan ikan Tebat Rasau"
   },
   {
     "kecamatan": "Simpang Renggiang",
     "desa": "Renggiang",
     "penduduk": 1953,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Simpang Renggiang Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Simpang Renggiang Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
     "wisata": null,
     "komoditi": null,
     "budaya": null
@@ -633,44 +633,44 @@ const BELTIM_DETAIL: { kecamatan: string; desa: string; penduduk: number | null;
     "kecamatan": "Simpang Renggiang",
     "desa": "Simpang Tiga",
     "penduduk": 1621,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Simpang Renggiang Dalam Angka 2024 Tabel 3.1 (Database Kemendagri Semester II 2023)",
-    "wisata": "Galeri dan Kampong Seni Desa Simpang Tiga",
-    "komoditi": null,
-    "budaya": "Maras Taun Dusun Aik Ruak; Galeri dan Kampong Seni Desa Simpang Tiga"
+    "pendudukSumber": "BPS Beltim, Kecamatan Simpang Renggiang Dalam Angka 2024, Tabel 3.1 (Kemendagri Semester II 2023)",
+    "wisata": "Agrowisata Sawah Eks Jepang; Curug Meranti; Desa Wisata Simpang Tiga",
+    "komoditi": "Padi sawah; anyaman daun lais",
+    "budaya": "Makan Bedulang ikan air tawar"
   },
   {
     "kecamatan": "Simpang Pesak",
     "desa": "Dukong",
     "penduduk": 964,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Simpang Pesak Dalam Angka 2023 Tabel 3.1 (Database Kemendagri Semester II 2022)",
+    "pendudukSumber": "BPS Beltim, Kecamatan Simpang Pesak Dalam Angka 2023, Tabel 3.1 (Kemendagri Semester II 2022)",
     "wisata": null,
-    "komoditi": null,
+    "komoditi": "Teripang pasir; budidaya kerapu",
     "budaya": null
   },
   {
     "kecamatan": "Simpang Pesak",
     "desa": "Simpang Pesak",
     "penduduk": 3864,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Simpang Pesak Dalam Angka 2023 Tabel 3.1 (Database Kemendagri Semester II 2022)",
-    "wisata": null,
+    "pendudukSumber": "BPS Beltim, Kecamatan Simpang Pesak Dalam Angka 2023, Tabel 3.1 (Kemendagri Semester II 2022)",
+    "wisata": "Galeri Desa Simpang Pesak",
     "komoditi": null,
-    "budaya": null
+    "budaya": "Maras Taun"
   },
   {
     "kecamatan": "Simpang Pesak",
     "desa": "Tanjung Batu Itam",
     "penduduk": 1844,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Simpang Pesak Dalam Angka 2023 Tabel 3.1 (Database Kemendagri Semester II 2022)",
-    "wisata": null,
-    "komoditi": null,
+    "pendudukSumber": "BPS Beltim, Kecamatan Simpang Pesak Dalam Angka 2023, Tabel 3.1 (Kemendagri Semester II 2022)",
+    "wisata": "Pantai/Geosite Batu Buyong",
+    "komoditi": "Budidaya kerapu",
     "budaya": null
   },
   {
     "kecamatan": "Simpang Pesak",
     "desa": "Tanjung Kelumpang",
     "penduduk": 1923,
-    "pendudukSumber": "BPS Kab. Belitung Timur, Kecamatan Simpang Pesak Dalam Angka 2023 Tabel 3.1 (Database Kemendagri Semester II 2022)",
-    "wisata": "Pantai Punai; Desa Wisata Tanjung Kelumpang",
+    "pendudukSumber": "BPS Beltim, Kecamatan Simpang Pesak Dalam Angka 2023, Tabel 3.1 (Kemendagri Semester II 2022)",
+    "wisata": "Pantai Punai dan Pulau Punai; Pantai Pulau Pandan",
     "komoditi": null,
     "budaya": null
   }

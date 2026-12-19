@@ -21,7 +21,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "", "/cari", "/info-harian", "/info-harian/cuaca", "/info-harian/salat", "/info-harian/gempa",
     "/info-harian/bbm", "/info-harian/transport", "/info-harian/darurat", "/info-harian/cctv", "/berita", "/direktori", "/pelayanan-publik", "/harga-pangan", "/kurs",
     "/lowongan", "/jual-beli", "/budaya", "/produk", "/jasa", "/kedai", "/penerjemah", "/ai",
-    "/privasi", "/ketentuan",
+    "/privasi", "/ketentuan", "/jelajah",
+    "/jelajah/cuaca-info", "/jelajah/wisata-geopark", "/jelajah/kuliner-umkm",
+    "/jelajah/cerita-belitong", "/jelajah/layanan-publik", "/jelajah/data-belitung", "/data-belitung/kecamatan",
   ];
 
   let articles: { slug: string; published_at: string }[];

@@ -4,6 +4,35 @@ Format: commit terstruktur di atas fondasi `9cec2bf` (head PR #64, mockup
 navy–turquoise–pasir 19 Des 2026). Branch ini **belum merge** dan **belum
 deploy production**; menunggu review pemilik.
 
+## Kelompok terpadu Jelajahi iTAP + Data Belitung per kecamatan — 19 Desember 2026
+
+Perintah Teguh: hal berkaitan dikelompokkan satu tab terpadu; Data
+Belitung isinya tentang Belitung sendiri (bukan kurs/IHSG). Belum
+merge/deploy.
+
+- **6 hub terpadu** (`/jelajah` + `/jelajah/[hub]`, peta satu sumber
+  `web/src/lib/hubs.ts`): Cuaca & Info Harian; Wisata & Geopark;
+  Kuliner & UMKM; Cerita Belitong; Layanan Publik; Data Belitung.
+  Tiap hub: tab 6 kelompok, breadcrumb, kartu sub-halaman berikon.
+  Konten tetap di halaman asal (tidak diduplikasi); tautan silang
+  untuk entri berkaitan (nomor penting, direktori, BBM).
+- **Ekonomi & Harga Hari Ini** (kurs/IHSG/emas, harga pangan, BBM,
+  lowongan) pindah jadi sub-bagian di Cuaca & Info Harian.
+- **Data Belitung** = profil daerah, direktori lokasi, geosite/
+  Geopark, tambang timah terverifikasi, kebun, BPS kedua kabupaten,
+  Satu Data Beltim, portal pemkab.
+- **12 kecamatan per desa** (`/data-belitung/kecamatan`): 88 desa/
+  kelurahan, filter kabupaten/kecamatan + pencarian; penduduk,
+  wisata, komoditi, budaya per desa berlabel sumber; kolom belum
+  terverifikasi ditandai, tidak dikarang.
+- Navigasi dirapikan: pil header Beranda + 6 hub + AI + Penerjemah
+  (aktif mengikuti hub pemilik path), menu hamburger berkelompok
+  per hub, footer kolom Jelajahi iTAP, bottom nav Jelajah ke
+  `/jelajah`. Kartu Jelajahi homepage ke 6 hub; label tidak lagi
+  overlap ikon/pecah kata (2 kolom HP kecil).
+- Route lama tetap hidup; sitemap menambah /jelajah, 6 hub, dan
+  /data-belitung/kecamatan.
+
 ## Nomor penting, CCTV, direktori, berita, panduan kanal — 19 Desember 2026
 
 Permintaan Teguh sesudah review screenshot final. Belum merge/deploy.

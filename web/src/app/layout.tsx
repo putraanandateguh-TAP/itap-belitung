@@ -3,6 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "@/lib/site-url";
 import { BottomNav, SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { RelatedLinks } from "@/components/related-links";
 import { PwaRegister } from "@/components/pwa-register";
 import { LanguageProvider } from "@/components/language-provider";
 import { getServerLang } from "@/lib/i18n-server";
@@ -86,6 +87,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <main id="konten" className="mx-auto min-h-[60vh] w-full max-w-[1200px] px-4">
             {children}
           </main>
+          <RelatedLinks />
           <SiteFooter showDemo={showDemoBanner} />
           <BottomNav />
         </LanguageProvider>

@@ -9,9 +9,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, Briefcase, ChevronRight, CloudSun, Coins, Landmark, MoonStar, Palmtree, PenLine,
-  Route, Search, ShoppingBasket, Siren, Store, Sunrise, TrendingUp,
-  UtensilsCrossed, Waves, BarChart3, type LucideIcon,
+  ArrowRight, Briefcase, ChevronRight, CloudSun, Coins, MoonStar, PenLine,
+  Search, ShoppingBasket, Siren, Store, Sunrise, TrendingUp,
+  UtensilsCrossed, Waves, type LucideIcon,
 } from "lucide-react";
 import {
   getFeaturedCached, getLatestCached, getPopularCached, getChannelTeasersCached,
@@ -28,6 +28,8 @@ import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { HeroStory, ListItem, RowCard } from "@/components/home-ui";
 import { CHANNEL_STYLE, hasPhoto } from "@/lib/channel-style";
+import { HUBS } from "@/lib/hubs";
+import { HUB_ICONS } from "@/components/hub-ui";
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site-url";
 import { JsonLd } from "@/components/json-ld";
@@ -334,27 +336,29 @@ export default async function HomePage() {
           </h2>
           <p className="hidden text-sm text-muted md:block">{t(lang, "home.exploreSub")}</p>
         </div>
-        <ul className="mt-4 grid grid-cols-3 gap-3 lg:grid-cols-6">
-          {([
-            { href: "/info-harian/cuaca", label: lang === "en" ? "Weather & Waves" : "Cuaca & Gelombang", icon: CloudSun, img: "/images/konten/pantai-tanjung-pendam.webp", tone: "bg-turquoise-soft text-turquoise-ink" },
-            { href: "/kanal/wisata", label: channelLabel("wisata", lang), icon: Palmtree, img: "/images/konten/pantai-tanjung-kelayang.webp", tone: "bg-turquoise-soft text-turquoise-ink" },
-            { href: "/kanal/kuliner", label: t(lang, "home.kulinerTitle"), icon: UtensilsCrossed, img: "/images/konten/mie-belitung.webp", tone: "bg-coral-soft text-coral-ink" },
-            { href: "/kanal/sejarah", label: lang === "en" ? "Belitong Stories" : "Cerita Belitong", icon: Landmark, img: "/images/konten/pulau-lengkuas.webp", tone: "bg-sand text-surface-dark" },
-            { href: "/info-harian/transport", label: lang === "en" ? "Trip Planning" : "Rencana Trip", icon: Route, img: "/images/konten/pantai-serdang-pantai-burung-mandi.webp", tone: "bg-navy-soft text-surface-dark" },
-            { href: "/kurs", label: lang === "en" ? "Belitung Data" : "Data Belitung", icon: BarChart3, img: "/images/konten/geopark-belitong.webp", tone: "bg-navy-soft text-surface-dark" },
-          ] as const).map((c) => (
-            <li key={c.href + c.label} className="min-w-0">
-              <Link href={c.href} className="group relative block overflow-hidden rounded-card shadow-sm transition hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent">
-                <Image src={c.img} alt="" width={480} height={360} sizes="(max-width: 1024px) 33vw, 200px" className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105 lg:aspect-[3/4]" />
-                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-surface-dark/85 via-transparent to-transparent" />
-                <span className={`absolute left-2.5 top-2.5 flex size-8 items-center justify-center rounded-full ${c.tone}`}><c.icon className="size-4" aria-hidden="true" /></span>
-                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 p-3 text-sm font-bold leading-tight text-ink-on-dark">
-                  <span className="min-w-0 break-words text-[13px] leading-tight sm:text-sm">{c.label}</span>
-                  <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-canvas text-surface-dark"><ArrowRight className="size-3.5" /></span>
-                </span>
-              </Link>
-            </li>
-          ))}
+        {/* 6 kelompok terpadu (19 Des 2026): klik satu kartu, semua hal
+            terkait ada di tab hub-nya. Label tidak boleh overlap ikon /
+            pecah kata: 2 kolom di HP kecil, teks ringkas, ikon di atas,
+            label di bawah dengan ruang untuk panah. */}
+        <ul className="mt-4 grid grid-cols-2 gap-3 min-[560px]:grid-cols-3 lg:grid-cols-6">
+          {HUBS.map((h) => {
+            const Icon = HUB_ICONS[h.icon];
+            return (
+              <li key={h.slug} className="min-w-0">
+                <Link href={`/jelajah/${h.slug}`} className="group relative block overflow-hidden rounded-card shadow-sm transition hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent">
+                  <Image src={h.img} alt="" width={480} height={360} sizes="(max-width: 560px) 50vw, (max-width: 1024px) 33vw, 200px" className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105 lg:aspect-[3/4]" />
+                  <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-surface-dark/90 via-surface-dark/20 to-transparent" />
+                  <span className={`absolute left-2.5 top-2.5 flex size-8 items-center justify-center rounded-full ${h.tone}`}><Icon className="size-4" aria-hidden="true" /></span>
+                  <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-1.5 p-3">
+                    <span className="min-w-0 text-sm font-bold leading-snug text-ink-on-dark [text-shadow:0_1px_8px_rgba(8,44,80,0.85)]">
+                      {lang === "en" ? h.labelEn : h.label}
+                    </span>
+                    <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-canvas text-surface-dark"><ArrowRight className="size-3.5" /></span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

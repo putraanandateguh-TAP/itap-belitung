@@ -9,29 +9,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Bot, CalendarDays, ChevronLeft, ChevronRight, Compass, Drama, House, Landmark, Languages, LogOut, MapPin, Menu, Newspaper,
-  Palmtree, ScrollText, Search, Store, User, UserRound, UtensilsCrossed, X,
+  Bot, CalendarDays, ChevronLeft, ChevronRight, Compass, House, Languages, LogOut, MapPin, Menu,
+  Search, User, UserRound, X,
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { signOut, useSession } from "@/lib/session-client";
 import { MusicPlayer } from "@/components/music-player";
 import { OfficialIcon } from "@/components/official-links";
-import { CHANNELS } from "@/lib/seed-data";
-import { channelLabel } from "@/lib/labels";
+import { HUBS, hubForPath } from "@/lib/hubs";
+import { HUB_ICONS } from "@/components/hub-ui";
 import { useLanguage } from "@/components/language-provider";
-import type { Channel } from "@/lib/types";
 
-const CHANNEL_KEYS = Object.keys(CHANNELS) as (keyof typeof CHANNELS)[];
-
-const CHANNEL_ICONS: Record<Channel, LucideIcon> = {
-  berita: Newspaper,
-  kuliner: UtensilsCrossed,
-  wisata: Palmtree,
-  sejarah: Landmark,
-  budaya: Drama,
-  legenda: ScrollText,
-};
 
 // Kanal media sosial resmi iTAP (terverifikasi dari akun/Linktree Teguh).
 // YouTube belum dipasang: URL kanal pastinya belum terverifikasi.
@@ -43,16 +32,6 @@ const SOCIAL_LINKS = [
   { href: "https://linktr.ee/itapbelitung", label: "Linktree @itapbelitung" },
 ] as const;
 
-const MORE_LINKS = [
-  { href: "/harga-pangan", key: "nav.foodPrices" },
-  { href: "/kurs", key: "nav.rates" },
-  { href: "/lowongan", key: "nav.jobs" },
-  { href: "/produk", key: "nav.digitalProducts" },
-  { href: "/jasa", key: "nav.services" },
-  { href: "/kedai", key: "nav.kedai" },
-  { href: "/kontributor", key: "nav.contributor" },
-  { href: "/redaksi", key: "nav.editorial" },
-] as const;
 
 /** Tanggal hari ini (WIB) untuk strip info. Dirender di klien setelah mount
  *  supaya tidak ada selisih hidrasi lintas tengah malam. */
@@ -97,16 +76,16 @@ export function SiteHeader() {
   }, [pathname]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
-  const PILL_LINKS: { href: string; label: string; icon: LucideIcon }[] = [
+  // Navigasi terpadu 6 kelompok (19 Des 2026): pil = Beranda + 6 hub
+  // Jelajahi + AI + Penerjemah. Sub-halaman tetap di hub-nya; indikator
+  // aktif mengikuti hub pemilik path saat ini (hubForPath).
+  const activeHub = hubForPath(pathname);
+  const PILL_LINKS: { href: string; label: string; icon: LucideIcon; hubSlug?: string }[] = [
     { href: "/", label: t("nav.home"), icon: House },
-    ...CHANNEL_KEYS.map((c) => ({ href: `/kanal/${c}`, label: channelLabel(c, lang), icon: CHANNEL_ICONS[c] })),
-    { href: "/jual-beli", label: t("nav.marketplace"), icon: Store },
-    { href: "/info-harian", label: t("nav.dailyInfo"), icon: CalendarDays },
-    // "Budaya" hanya sekali (kanal /kanal/budaya) — hub /budaya ada di footer (bug 19 Nov 2026).
+    ...HUBS.map((h) => ({ href: `/jelajah/${h.slug}`, label: lang === "en" ? h.labelEn : h.label, icon: HUB_ICONS[h.icon] ?? Compass, hubSlug: h.slug })),
     { href: "/ai", label: t("nav.ai"), icon: Bot },
     { href: "/penerjemah", label: t("nav.translator"), icon: Languages },
   ];
-  const CHANNEL_LINKS = CHANNEL_KEYS.map((c) => ({ href: `/kanal/${c}`, label: channelLabel(c, lang) }));
 
   return (
     <header className="sticky top-0 z-40 bg-surface-dark text-ink-on-dark shadow-pop">
@@ -179,7 +158,7 @@ export function SiteHeader() {
             tidak ada yang terpotong di tepi (temuan 1440px). */}
         <ul ref={pillRow} onScroll={syncPillEdge} className="swipe-row relative mx-auto max-w-[1200px] gap-1.5 px-4 py-2 lg:flex-wrap lg:justify-center lg:overflow-visible lg:gap-1 xl:gap-1.5">
           {PILL_LINKS.map((l) => {
-            const active = isActive(l.href);
+            const active = l.hubSlug ? activeHub?.slug === l.hubSlug : isActive(l.href);
             const Icon = l.icon;
             return (
               <li key={l.href}>
@@ -209,37 +188,50 @@ export function SiteHeader() {
 
       {menuOpen && (
         <nav aria-label={t("nav.mobileMenu")} className="max-h-[70vh] overflow-y-auto border-t border-line bg-canvas px-4 py-3">
-          <ul className="mx-auto grid max-w-[1200px] gap-1 sm:grid-cols-2 lg:grid-cols-3">
-            <li><Link href="/" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">{t("nav.home")}</Link></li>
-            {CHANNEL_LINKS.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-            {[
-              { href: "/jual-beli", key: "nav.marketplace" },
-              { href: "/info-harian", key: "nav.dailyInfo" },
-              { href: "/ai", key: "nav.ai" },
-              { href: "/penerjemah", key: "nav.translator" },
-              { href: "/chat", key: "nav.chat" },
-              ...MORE_LINKS,
-            ].map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">
+          <div className="mx-auto grid max-w-[1200px] gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <Link href="/" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-extrabold text-surface-dark hover:bg-surface">{t("nav.home")}</Link>
+              <Link href="/jelajah" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-extrabold text-surface-dark hover:bg-surface">{lang === "en" ? "Explore iTAP — 6 groups" : "Jelajahi iTAP — 6 kelompok"}</Link>
+              {[
+                { href: "/ai", key: "nav.ai" },
+                { href: "/penerjemah", key: "nav.translator" },
+                { href: "/chat", key: "nav.chat" },
+                { href: "/kontributor", key: "nav.contributor" },
+                { href: "/redaksi", key: "nav.editorial" },
+              ].map((l) => (
+                <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">
                   {t(l.key)}
                 </Link>
-              </li>
-            ))}
+              ))}
+            </div>
+            {HUBS.map((h) => {
+              const Icon = HUB_ICONS[h.icon] ?? Compass;
+              return (
+                <div key={h.slug}>
+                  <Link href={`/jelajah/${h.slug}`} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-sm font-extrabold text-surface-dark hover:bg-surface">
+                    <Icon className="size-4 shrink-0 text-turquoise-ink" aria-hidden="true" />
+                    {lang === "en" ? h.labelEn : h.label}
+                  </Link>
+                  <ul>
+                    {h.items.filter((i) => i.href.startsWith("/")).map((i) => (
+                      <li key={i.href + i.label}>
+                        <Link href={i.href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 pl-9 text-sm font-semibold text-ink hover:bg-surface">
+                          {lang === "en" ? i.labelEn : i.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
             {!session && (
-              <li className="pt-2 sm:col-span-2 lg:col-span-3">
+              <div className="sm:col-span-2 lg:col-span-3">
                 <Link href="/masuk" onClick={() => setMenuOpen(false)} className="flex h-11 items-center justify-center rounded-full bg-surface-dark px-4 text-sm font-semibold text-ink-on-dark">
                   {t("nav.signIn")}
                 </Link>
-              </li>
+              </div>
             )}
-          </ul>
+          </div>
         </nav>
       )}
     </header>
@@ -255,7 +247,7 @@ export function BottomNav() {
   const accountHref = session ? "/pengaturan" : "/masuk";
   const items: { href: string; label: string; icon: LucideIcon }[] = [
     { href: "/", label: t("nav.home"), icon: House },
-    { href: "/kanal/wisata", label: "Jelajah", icon: Compass },
+    { href: "/jelajah", label: "Jelajah", icon: Compass },
     { href: "/info-harian", label: t("nav.dailyInfo"), icon: CalendarDays },
     { href: accountHref, label: session ? t("nav.account") : t("nav.signIn"), icon: UserRound },
   ];
@@ -299,10 +291,6 @@ export function BottomNav() {
 
 export function SiteFooter({ showDemo = false }: { showDemo?: boolean }) {
   const { lang, t } = useLanguage();
-  const CHANNEL_LINKS = CHANNEL_KEYS.map((c) => ({
-    href: `/kanal/${c}`,
-    label: channelLabel(c, lang),
-  }));
   return (
     <footer className="mt-16 rounded-t-[28px] bg-surface-dark pb-[calc(9.5rem+env(safe-area-inset-bottom))] text-ink-on-dark md:pb-0">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 py-12 md:grid-cols-4 [&>*]:min-w-0">
@@ -332,11 +320,11 @@ export function SiteFooter({ showDemo = false }: { showDemo?: boolean }) {
             ))}
           </ul>
         </div>
-        <nav aria-label={t("nav.channels")}>
-          <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{t("nav.channels")}</p>
+        <nav aria-label={lang === "en" ? "Explore iTAP groups" : "Kelompok Jelajahi iTAP"}>
+          <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{lang === "en" ? "Explore iTAP" : "Jelajahi iTAP"}</p>
           <ul className="mt-3 flex flex-col gap-0 text-sm md:gap-2">
-            {CHANNEL_LINKS.map((l) => (
-              <li key={l.href}><Link href={l.href} className="inline-flex min-h-11 items-center text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{l.label}</Link></li>
+            {HUBS.map((h) => (
+              <li key={h.slug}><Link href={`/jelajah/${h.slug}`} className="inline-flex min-h-11 items-center text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{lang === "en" ? h.labelEn : h.label}</Link></li>
             ))}
             {/* Hub cerita budaya (/budaya) — label dibedakan ("Budaya Belitung")
                 supaya tidak dobel dengan "Budaya" (/kanal/budaya) di atas.

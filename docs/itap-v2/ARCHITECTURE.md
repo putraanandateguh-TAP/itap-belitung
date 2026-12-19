@@ -154,3 +154,17 @@ generator berlisensi/BYOK + biaya, kasir/POS penuh, undangan penuh
 (situs lama tidak terlayani di domain utama), rate-limit store bersama
 berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
 (termasuk `DATABASE_URL`).
+
+## Information architecture: 6 hub terpadu (19 Des 2026)
+
+Peta kelompok satu sumber di `web/src/lib/hubs.ts`, dirender oleh
+`web/src/components/hub-ui.tsx` (tab, kartu, breadcrumb) di
+`/jelajah` dan `/jelajah/[hub]`. Homepage, pil header, menu, footer,
+dan bottom nav membaca peta yang sama. Hub hanya mengelompokkan
+tautan + ringkasan; konten/data tetap satu sumber di halaman asal
+(info-harian, kanal, direktori, pelayanan-publik, berita, kurs,
+harga-pangan, lowongan). Kurs/IHSG/pangan/BBM/lowongan berada di
+sub-bagian "Ekonomi & Harga Hari Ini" hub Cuaca & Info Harian;
+Data Belitung berisi data daerah sendiri (direktori, geosite,
+tambang, kebun, BPS/Satu Data/portal pemkab, dan
+`/data-belitung/kecamatan` dari `web/src/lib/kecamatan-data.ts`).

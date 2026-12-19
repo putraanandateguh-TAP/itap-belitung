@@ -99,3 +99,15 @@ berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
 | Direktori Lokasi | ADA-web | `/direktori`, 52 entri `web/src/lib/directory-data.ts` | UMKM/geosite/wisata/tambang terverifikasi/kebun, 12 kecamatan, Maps + sumber |
 | Pelayanan Publik | ADA-web | `/pelayanan-publik`, 35 layanan `web/src/lib/public-services.ts` | Capil/perizinan-NIB/UMKM/wisata/kesehatan/pajak kedua kabupaten |
 | Panduan kanal + link dinas | ADA-web | `web/src/lib/channel-guides.ts` di `/kanal/[channel]` + artikel | Budaya/sejarah/wisata/kuliner/legenda detail bersumber |
+
+## Kelompok terpadu + Data Belitung per kecamatan (19 Des 2026)
+
+- `/jelajah` indeks 6 kelompok; `/jelajah/cuaca-info`,
+  `/jelajah/wisata-geopark`, `/jelajah/kuliner-umkm`,
+  `/jelajah/cerita-belitong`, `/jelajah/layanan-publik`,
+  `/jelajah/data-belitung` hub terpadu ber-tab + breadcrumb.
+- Ekonomi & Harga Hari Ini (kurs/IHSG/emas, pangan, BBM, lowongan)
+  di hub Cuaca & Info Harian, bukan Data Belitung.
+- `/data-belitung/kecamatan`: 12 kecamatan, 88 desa/kelurahan,
+  penduduk/wisata/komoditi/budaya per desa berlabel sumber resmi;
+  belum terverifikasi ditandai per kolom.

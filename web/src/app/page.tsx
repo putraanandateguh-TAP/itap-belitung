@@ -1,19 +1,27 @@
-// S01 Beranda web — tata letak portal (23 Nov 2026): judul ringkas + chip
-// cuaca, ubin info cepat berikon bulat, sorotan berfoto + kolom kabar
-// terbaru, daftar terpopuler bernomor, kartu info harian, baris kanal yang
-// bisa digeser, dan CTA navy-emas. Pola tata letak saja — tanpa logo,
-// gambar, ikon, teks, atau kode Satam. Data tetap dari sumber yang sama.
+// Beranda iTAP Belitung — Fase 2 redesign/itap-v2 (19 Des 2026).
+// 12 bagian sesuai master prompt: (1) header/nav di site-chrome,
+// (2) hero foto Belitung, (3) pencarian, (4) info cepat, (5) Jelajahi
+// iTAP, (6) wisata pilihan, (7) kuliner lokal, (8) cerita & sejarah,
+// (9) berita terbaru (+ banyak dicari ringkas), (10) data & info daerah,
+// (11) produk & layanan digital (+ CTA kontributor), (12) footer di
+// site-chrome. Semua angka/artikel dari sumber nyata yang sama dengan
+// sebelumnya; bagian tanpa data tampil empty state jujur, bukan karangan.
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, BookOpen, Briefcase, ChevronRight, Clock3, CloudSun, Coins, DollarSign, LayoutGrid,
-  BarChart3, Landmark, MoonStar, Palmtree, PenLine, Route, Search, ShoppingBasket, Siren, Sunset, TrendingUp, UtensilsCrossed, Waves, type LucideIcon,
+  ArrowRight, Briefcase, CloudSun, Coins, Landmark, MoonStar, Palmtree, PenLine,
+  Route, Search, ShoppingBasket, Siren, Store, Sunrise, TrendingUp,
+  UtensilsCrossed, Waves, BarChart3, type LucideIcon,
 } from "lucide-react";
-import { getFeaturedCached, getLatestCached, getPopularCached, getChannelTeasersCached, getDailyPricesCached, getMarketRatesCached, listJobsCached } from "@/lib/data";
+import {
+  getFeaturedCached, getLatestCached, getPopularCached, getChannelTeasersCached,
+  getDailyPricesCached, getMarketRatesCached, listJobsCached,
+  listProductsCached, listServicesCached, getKedaiCached,
+} from "@/lib/data";
 import { channelLabel } from "@/lib/labels";
 import { formatDateLoose, formatRupiah } from "@/lib/format";
 import { getDailySnapshotCached } from "@/lib/daily";
-import { getWaveCached, sunsetWIB } from "@/lib/sea-sun";
+import { getWaveCached, sunTimesWIB } from "@/lib/sea-sun";
 import { formatUpdatedWIB, isCacheStale, parsePrayerPayload, parseWeatherPayload } from "@/lib/daily-parse";
 import type { Article, Channel } from "@/lib/types";
 import { getServerLang } from "@/lib/i18n-server";
@@ -26,22 +34,16 @@ import { JsonLd } from "@/components/json-ld";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-const CHANNEL_ORDER: Channel[] = ["berita", "kuliner", "wisata", "sejarah", "budaya", "legenda"];
+// Kanal yang tampil sebagai baris kartu. Berita tampil di bagian 9
+// (daftar terbaru), jadi tidak ikut baris supaya tidak dobel.
+const ROW_CHANNELS: Channel[] = ["wisata", "kuliner", "sejarah", "budaya", "legenda"];
 
 // CATATAN CACHE: halaman ini WAJIB dinamis karena getServerLang() membaca
 // cookie bahasa — `export const revalidate` (ISR) TIDAK berlaku di sini
 // (sudah dibuktikan: build tetap menandai "/" sebagai ƒ Dynamic). Jadi
-// kecepatan dicapai lewat cache DATA 5 menit (unstable_cache di lib/data.ts
-// + lib/daily.ts, varian *Cached di bawah) + 1 query teaser kanal, bukan
-// ISR. Bahasa per pengunjung tetap benar karena render tetap per-request.
-const CHANNEL_KICKER: Record<Channel, string> = {
-  berita: "home.kickerBerita",
-  kuliner: "home.kickerKuliner",
-  wisata: "home.kickerWisata",
-  sejarah: "home.kickerSejarah",
-  budaya: "home.kickerBudaya",
-  legenda: "home.kickerLegenda",
-};
+// kecepatan dicapai lewat cache DATA 15 menit (unstable_cache di
+// lib/data.ts + lib/daily.ts, varian *Cached di bawah), bukan ISR.
+// Bahasa per pengunjung tetap benar karena render tetap per-request.
 
 /** Jam sekarang di WIB, "HH:MM". */
 function nowHHMM(): string {
@@ -51,12 +53,15 @@ function nowHHMM(): string {
 function SectionHead({ id, kicker, title, href, linkLabel }: { id: string; kicker?: string; title: string; href?: string; linkLabel?: string }) {
   return (
     <div className="flex items-end justify-between gap-4">
-      <div>
-        {kicker && <p className="text-[11px] font-bold uppercase tracking-widest text-muted">{kicker}</p>}
-        <h2 id={id} className="mt-1 text-xl font-bold text-ink">{title}</h2>
+      <div className="min-w-0">
+        {kicker && <p className="text-[11px] font-bold uppercase tracking-widest text-coral-ink">{kicker}</p>}
+        <h2 id={id} className="mt-1 flex items-center gap-3 text-2xl font-extrabold text-surface-dark">
+          {title}
+          <span aria-hidden="true" className="hidden h-0.5 w-10 shrink-0 rounded bg-turquoise sm:block" />
+        </h2>
       </div>
       {href && linkLabel && (
-        <Link href={href} className="inline-flex h-9 shrink-0 items-center gap-1 rounded-full border border-line bg-canvas px-3 text-sm font-semibold text-surface-dark shadow-sm hover:bg-navy-soft focus-visible:outline-2 focus-visible:outline-accent">
+        <Link href={href} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-full border border-line bg-canvas px-3.5 text-sm font-semibold text-surface-dark shadow-sm transition hover:bg-navy-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
           {linkLabel} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       )}
@@ -64,16 +69,48 @@ function SectionHead({ id, kicker, title, href, linkLabel }: { id: string; kicke
   );
 }
 
-function QuickTile({ href, icon: Icon, label, value, tone }: { href: string; icon: LucideIcon; label: string; value: string; tone: string }) {
+/** Empty state jujur untuk bagian tanpa data nyata. */
+function EmptyNote({ children }: { children: React.ReactNode }) {
   return (
-    <li>
-      <Link href={href} className={`flex h-full min-w-[150px] items-center gap-3 rounded-2xl border px-3 py-2.5 shadow-sm hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent ${tone}`}>
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-canvas shadow-sm">
-          <Icon className="size-[18px]" aria-hidden="true" />
-        </span>
+    <p className="mt-4 rounded-card border border-dashed border-line bg-canvas px-5 py-8 text-center text-sm text-muted">
+      {children}
+    </p>
+  );
+}
+
+/** Baris kartu artikel yang bisa digeser (wisata/kuliner/cerita). */
+function ChannelRow({ id, kicker, title, href, linkLabel, items, emptyText }: {
+  id: string; kicker: string; title: string; href: string;
+  linkLabel: string; items: Article[]; emptyText: string;
+}) {
+  return (
+    <section aria-labelledby={id}>
+      <SectionHead id={id} kicker={kicker} title={title} href={href} linkLabel={linkLabel} />
+      {items.length > 0 ? (
+        <ul className="swipe-row -mx-4 mt-4 px-4 pb-2" aria-label={title}>
+          {items.map((a) => (
+            <li key={a.id}><RowCard article={a} /></li>
+          ))}
+        </ul>
+      ) : (
+        <EmptyNote>{emptyText}</EmptyNote>
+      )}
+    </section>
+  );
+}
+
+function QuickCard({ href, icon: Icon, label, value, note, tone, iconTone }: {
+  href: string; icon: LucideIcon; label: string; value: string; note: string;
+  tone: string; iconTone: string;
+}) {
+  return (
+    <li className="min-w-0">
+      <Link href={href} className={`flex h-full items-center gap-3 rounded-card p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent ${tone}`}>
+        <Icon className={`size-9 shrink-0 ${iconTone}`} aria-hidden="true" />
         <span className="min-w-0">
-          <span className="block text-[11px] leading-4 text-muted">{label}</span>
-          <span className="block truncate text-sm font-bold text-ink">{value}</span>
+          <span className="block truncate text-xs font-semibold text-muted">{label}</span>
+          <span className="block truncate text-xl font-extrabold tabular-nums text-ink sm:text-2xl">{value}</span>
+          <span className="block truncate text-xs text-muted">{note}</span>
         </span>
       </Link>
     </li>
@@ -82,12 +119,12 @@ function QuickTile({ href, icon: Icon, label, value, tone }: { href: string; ico
 
 function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: LucideIcon; title: string; children: React.ReactNode; href: string; linkLabel: string }) {
   return (
-    <article className="flex flex-col rounded-3xl border border-line bg-canvas p-5 shadow-card">
+    <article className="flex flex-col rounded-card border border-line bg-canvas p-5 shadow-card">
       <h3 className="flex items-center gap-2 text-base font-bold text-ink">
-        <span className="flex size-8 items-center justify-center rounded-full bg-navy-soft text-surface-dark">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-turquoise-soft text-turquoise-ink">
           <Icon className="size-4" aria-hidden="true" />
         </span>
-        {title}
+        <span className="min-w-0">{title}</span>
       </h3>
       <div className="mt-3 flex-1">{children}</div>
       <Link href={href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
@@ -100,7 +137,7 @@ function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: Luci
 export default async function HomePage() {
   const lang = await getServerLang();
   // allSettled: satu sumber gagal (DB/sumber eksternal) tidak boleh
-  // menjatuhkan seluruh beranda jadi halaman eror — kartu terkait saja
+  // menjatuhkan seluruh beranda jadi halaman eror — bagian terkait saja
   // yang kosong jujur, sisanya tetap tampil.
   const settled = await Promise.allSettled([
     getFeaturedCached(),
@@ -112,6 +149,9 @@ export default async function HomePage() {
     getDailySnapshotCached("weather"),
     getDailySnapshotCached("prayer"),
     getWaveCached(),
+    listProductsCached(),
+    listServicesCached(),
+    getKedaiCached(),
   ]);
   const val = <T,>(i: number, fallback: T): T =>
     settled[i].status === "fulfilled" ? (settled[i].value as T) : fallback;
@@ -124,46 +164,51 @@ export default async function HomePage() {
   const weatherSnap = val<Awaited<ReturnType<typeof getDailySnapshotCached>>>(6, null);
   const prayerSnap = val<Awaited<ReturnType<typeof getDailySnapshotCached>>>(7, null);
   const wave = val<Awaited<ReturnType<typeof getWaveCached>>>(8, null);
+  const products = val<Awaited<ReturnType<typeof listProductsCached>>>(9, []);
+  const services = val<Awaited<ReturnType<typeof listServicesCached>>>(10, []);
+  const kedai = val<Awaited<ReturnType<typeof getKedaiCached>> | null>(11, null);
   const weather = weatherSnap ? parseWeatherPayload(weatherSnap.payload) : null;
   const prayer = prayerSnap ? parsePrayerPayload(prayerSnap.payload) : null;
   const weatherNow = weather?.days[0]?.items[0];
-  // perChannel 8 dipertahankan: beranda dedupe antar seksi lalu slice 6,
-  // jadi butuh buffer 2 di atas yang tampil (dulu listArticles perPage 8).
-  const channelTeasers = await getChannelTeasersCached(CHANNEL_ORDER, 8).catch(() => []);
+  // perChannel 8: beranda dedupe antar bagian lalu slice 6, butuh buffer.
+  const channelTeasers = await getChannelTeasersCached(ROW_CHANNELS, 8).catch(() => []);
+  const teaserOf = (c: Channel) => channelTeasers.find((x) => x.channel === c)?.items ?? [];
 
-  // Sorotan: artikel berfoto pertama (featured -> populer -> kanal); tanpa
-  // foto sama sekali, pakai featured dengan latar kanal (jujur, tanpa foto karangan).
+  // Sorotan berita: artikel berfoto pertama (featured -> populer -> kanal);
+  // tanpa foto sama sekali pakai featured/latest apa adanya (tanpa foto karangan).
   const heroPool: Article[] = [...(featured ? [featured] : []), ...popular, ...channelTeasers.flatMap((c) => c.items)];
   const hero = heroPool.find(hasPhoto) ?? featured ?? latest[0] ?? null;
 
-  // Dedupe antar seksi berdasarkan id: satu artikel hanya tampil sekali di
-  // beranda (bug 19 Nov 2026). Prioritas: sorotan -> terbaru -> populer -> kanal.
+  // Dedupe antar bagian berdasarkan id: satu artikel hanya tampil sekali
+  // di beranda (bug 19 Nov 2026). Prioritas: sorotan -> berita terbaru ->
+  // wisata -> kuliner -> cerita -> banyak dicari.
   const seen = new Set<string>();
   const takeUnique = <T extends { id: string }>(list: T[]): T[] =>
     list.filter((a) => (seen.has(a.id) ? false : (seen.add(a.id), true)));
   if (hero) seen.add(hero.id);
-  const latestUnique = takeUnique(latest).slice(0, 5);
-  const popularUnique = takeUnique(popular);
-  const channelTeasersUnique = channelTeasers
-    .map(({ channel, items }) => ({ channel, items: takeUnique(items).slice(0, 6) }))
-    .filter((c) => c.items.length > 0);
+  const latestUnique = takeUnique(latest).slice(0, 4);
+  const wisataItems = takeUnique(teaserOf("wisata")).slice(0, 6);
+  const kulinerItems = takeUnique(teaserOf("kuliner")).slice(0, 6);
+  const ceritaItems = takeUnique([
+    ...teaserOf("sejarah"), ...teaserOf("budaya"), ...teaserOf("legenda"),
+  ]).slice(0, 6);
+  const popularUnique = takeUnique(popular).slice(0, 3);
 
-  // Ubin info cepat
   const now = nowHHMM();
   const fard = prayer?.times.filter((p) => ["Subuh", "Zuhur", "Asar", "Magrib", "Isya"].includes(p.label)) ?? [];
   const nextPrayer = fard.find((p) => p.time > now) ?? fard[0];
   const usd = rates.currencies.find((c) => c.code === "USD")?.sell_erate ?? 0;
+  const sun = sunTimesWIB();
   // PIHPS memang H-1: jangan labeli "hari ini" bila tanggal sumbernya bukan
   // hari ini (WIB) — tampilkan tanggal sumbernya di judul kartu.
   const todayWib = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
   const foodTitle = prices.source_date === todayWib
     ? t(lang, "home.foodPrices")
     : `${lang === "en" ? "Food prices" : "Harga pangan"} · ${lang === "en" ? "source" : "sumber"} ${formatDateLoose(prices.source_date, lang)}`;
-  const firstPrice = prices.items[0];
 
   const base = siteUrl();
   return (
-    <div className="flex flex-col gap-10 pb-6 pt-6 md:gap-12">
+    <div className="flex flex-col gap-10 pb-6 pt-6 md:gap-14">
       <JsonLd
         data={[
           {
@@ -187,94 +232,115 @@ export default async function HomePage() {
           },
         ]}
       />
-      {/* Hero mockup 19 Des 2026: foto wisata Belitung + judul + pencarian */}
-      <section aria-labelledby="hero-title" className="rise-in relative overflow-hidden rounded-[28px] shadow-pop">
-        <Image src="/images/konten/pantai-tanjung-tinggi.webp" alt="Batu granit raksasa di Pantai Tanjung Tinggi, Belitung" width={1600} height={1000} sizes="(max-width: 768px) 100vw, 1200px" priority className="absolute inset-0 h-full w-full object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-surface-dark/90 via-surface-dark/55 to-transparent" />
-        <div className="relative px-5 py-10 text-ink-on-dark sm:px-8 md:py-16">
-          <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.3em] text-turquoise">Pulau Belitung <span aria-hidden="true" className="h-0.5 w-10 rounded bg-turquoise" /></p>
-          <h1 id="hero-title" className="mt-3 max-w-xl text-4xl font-extrabold leading-[1.05] md:text-5xl">
-            Kenali Belitung,<br /><span className="text-turquoise">lebih dekat.</span>
-          </h1>
-          <p className="mt-3 max-w-md text-base text-white/90">Satu pintu untuk cuaca, wisata, kuliner, cerita, dan informasi Pulau Belitung.</p>
-          <form action="/cari" method="get" role="search" className="mt-6 flex max-w-xl items-center gap-2 rounded-full bg-canvas p-1.5 shadow-pop">
-            <Search className="ml-3 size-5 shrink-0 text-muted" aria-hidden="true" />
-            <label htmlFor="hero-cari" className="sr-only">Cari apa saja tentang Belitung</label>
-            <input id="hero-cari" name="q" type="search" placeholder="Cari apa saja tentang Belitung..." className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted" />
+
+      {/* (2) Hero foto Belitung + (3) pencarian */}
+      <div className="rise-in">
+        <section aria-labelledby="hero-title" className="relative overflow-hidden rounded-card shadow-pop">
+          <Image src="/images/konten/pantai-tanjung-tinggi.webp" alt="Batu granit raksasa di Pantai Tanjung Tinggi, Belitung" width={1600} height={1000} sizes="(max-width: 768px) 100vw, 1200px" priority className="absolute inset-0 h-full w-full object-cover" />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-surface-dark/90 via-surface-dark/55 to-transparent" />
+          <div className="relative px-5 pb-16 pt-10 text-ink-on-dark sm:px-8 md:pb-20 md:pt-16">
+            <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.3em] text-turquoise">
+              {t(lang, "home.heroPlace")} <span aria-hidden="true" className="h-0.5 w-10 rounded bg-turquoise" />
+            </p>
+            <h1 id="hero-title" className="mt-3 max-w-xl text-4xl font-extrabold leading-[1.05] md:text-5xl">
+              {t(lang, "home.heroHeadline")}<br /><span className="text-turquoise">{t(lang, "home.heroHeadlineAccent")}</span>
+            </h1>
+            <p className="mt-3 max-w-md text-base font-semibold text-white/95">{t(lang, "home.tagline")}.</p>
+            <p className="mt-1 max-w-md text-sm text-white/85">{t(lang, "home.exploreSub")}</p>
+          </div>
+        </section>
+
+        {/* Pencarian: kartu menimpa bawah hero, tetap di dalam lebar layar */}
+        <section aria-label={t(lang, "common.search")} className="relative z-10 mx-3 -mt-10 rounded-card border border-line bg-canvas p-3 shadow-pop sm:mx-6 sm:p-4">
+          <form action="/cari" method="get" role="search" className="flex items-center gap-2">
+            <Search className="ml-2 size-5 shrink-0 text-muted" aria-hidden="true" />
+            <label htmlFor="hero-cari" className="sr-only">{t(lang, "home.searchPlaceholder")}</label>
+            <input id="hero-cari" name="q" type="search" placeholder={t(lang, "home.searchPlaceholder")} className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted" />
             <button type="submit" className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-turquoise px-5 text-sm font-bold text-surface-dark transition hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
-              Jelajahi <ArrowRight className="size-4" aria-hidden="true" />
+              {t(lang, "home.searchButton")} <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </form>
-        </div>
-      </section>
+          <ul className="mt-3 flex flex-wrap gap-2" aria-label={t(lang, "home.exploreTitle")}>
+            {([
+              { href: "/kanal/wisata", label: channelLabel("wisata", lang) },
+              { href: "/kanal/kuliner", label: channelLabel("kuliner", lang) },
+              { href: "/info-harian/cuaca", label: t(lang, "home.weather") },
+              { href: "/harga-pangan", label: t(lang, "nav.foodPrices") },
+              { href: "/lowongan", label: t(lang, "home.jobs") },
+            ] as const).map((c) => (
+              <li key={c.href}>
+                <Link href={c.href} className="inline-flex h-9 items-center rounded-full bg-sand-soft px-3.5 text-sm font-semibold text-surface-dark transition hover:bg-sand active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+                  {c.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
 
-      {/* Informasi cepat: 4 kartu pastel, data asli */}
-      <section aria-label="Informasi cepat Belitung" className="rise-in">
+      {/* (4) Info cepat: cuaca BMKG, gelombang Open-Meteo Marine,
+          salat berikutnya, matahari terbit–terbenam (astronomi). */}
+      <section aria-labelledby="info-cepat-title" className="rise-in">
+        <h2 id="info-cepat-title" className="sr-only">{t(lang, "home.quickTitle")}</h2>
         <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <li><Link href="/info-harian/cuaca" className="flex h-full items-center gap-3 rounded-3xl bg-turquoise-soft p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent">
-            <CloudSun className="size-9 shrink-0 text-accent" aria-hidden="true" />
-            <span><span className="block text-xs font-semibold text-muted">Cuaca · BMKG</span>
-            <span className="block text-2xl font-extrabold tabular-nums text-ink">{weatherNow?.temp != null ? `${weatherNow.temp}°C` : "—"}</span>
-            <span className="block text-xs text-muted">{weatherNow?.desc ?? "Lihat prakiraan"}</span></span>
-          </Link></li>
-          <li><Link href="/info-harian/cuaca" className="flex h-full items-center gap-3 rounded-3xl bg-navy-soft p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent">
-            <Waves className="size-9 shrink-0 text-accent" aria-hidden="true" />
-            <span><span className="block text-xs font-semibold text-muted">Gelombang laut</span>
-            <span className="block text-2xl font-extrabold tabular-nums text-ink">{wave ? `${wave.heightM.toLocaleString("id-ID")} m` : "—"}</span>
-            <span className="block text-xs text-muted">{wave ? `${wave.label} · Open-Meteo Marine` : "Data belum tersedia"}</span></span>
-          </Link></li>
-          <li><Link href="/info-harian/salat" className="flex h-full items-center gap-3 rounded-3xl bg-emerald-50 p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent">
-            <MoonStar className="size-9 shrink-0 text-emerald-700" aria-hidden="true" />
-            <span><span className="block text-xs font-semibold text-muted">Jadwal Salat berikutnya</span>
-            <span className="block text-2xl font-extrabold tabular-nums text-ink">{nextPrayer ? `${nextPrayer.label} ${nextPrayer.time}` : "—"}</span>
-            <span className="block text-xs text-muted">{prayer?.location ?? "Tanjung Pandan"}</span></span>
-          </Link></li>
-          <li><Link href="/info-harian/salat" className="flex h-full items-center gap-3 rounded-3xl bg-sand-soft p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent">
-            <Sunset className="size-9 shrink-0 text-gold-ink" aria-hidden="true" />
-            <span><span className="block text-xs font-semibold text-muted">Matahari Terbenam</span>
-            <span className="block text-2xl font-extrabold tabular-nums text-ink">{sunsetWIB()} <span className="text-sm font-bold">WIB</span></span>
-            <span className="block text-xs text-muted">Tanjung Pandan · perhitungan astronomi</span></span>
-          </Link></li>
+          <QuickCard
+            href="/info-harian/cuaca" icon={CloudSun} tone="bg-turquoise-soft" iconTone="text-turquoise-ink"
+            label={`${lang === "en" ? "Weather" : "Cuaca"} · BMKG`}
+            value={weatherNow?.temp != null ? `${weatherNow.temp}°C` : "—"}
+            note={weatherNow?.desc ?? t(lang, "home.viewForecast")}
+          />
+          <QuickCard
+            href="/info-harian/cuaca" icon={Waves} tone="bg-navy-soft" iconTone="text-surface-dark"
+            label={t(lang, "home.wave")}
+            value={wave ? `${wave.heightM.toLocaleString("id-ID")} m` : "—"}
+            note={wave ? `${wave.label} · Open-Meteo Marine` : t(lang, "home.waveUnavailable")}
+          />
+          <QuickCard
+            href="/info-harian/salat" icon={MoonStar} tone="bg-sand-soft" iconTone="text-coral-ink"
+            label={t(lang, "home.nextPrayer")}
+            value={nextPrayer ? `${nextPrayer.label} ${nextPrayer.time}` : "—"}
+            note={prayer?.location ?? "Tanjung Pandan"}
+          />
+          <QuickCard
+            href="/info-harian/salat" icon={Sunrise} tone="bg-coral-soft" iconTone="text-coral-ink"
+            label={t(lang, "home.sunTimes")}
+            value={`${sun.sunrise}–${sun.sunset}`}
+            note={`${t(lang, "home.sunNote")} · WIB`}
+          />
         </ul>
-        {/* Ubin pintas lain tetap ada, ringkas di bawah kartu utama */}
-        <ul className="swipe-row -mx-4 mt-3 gap-3 px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0" aria-label={t(lang, "home.quickInfo")}>
-          {firstPrice && (
-            <QuickTile href="/harga-pangan" icon={ShoppingBasket} tone="border-orange-200 bg-orange-50 text-orange-700"
-              label={firstPrice.commodity} value={`${formatRupiah(firstPrice.price)}/${firstPrice.unit}`} />
-          )}
-          <QuickTile href="/kurs" icon={DollarSign} tone="border-blue-200 bg-blue-50 text-blue-700"
-            label={t(lang, "home.tileUsd")} value={usd ? formatRupiah(usd) : "—"} />
-          <QuickTile href="/lowongan" icon={Briefcase} tone="border-violet-200 bg-violet-50 text-violet-700"
-            label={t(lang, "home.jobs")} value={t(lang, "home.tileJobsValue", { n: jobs.length })} />
-          <QuickTile href="/info-harian/darurat" icon={Siren} tone="border-rose-200 bg-rose-50 text-rose-700"
-            label={t(lang, "home.tileEmergency")} value="110 · 113 · 118" />
-          <QuickTile href="/info-harian" icon={LayoutGrid} tone="border-line bg-navy-soft text-surface-dark"
-            label={t(lang, "home.tileMore")} value={t(lang, "home.tileAllInfo")} />
-        </ul>
+        {(weatherSnap || prayerSnap) && (
+          <p className="mt-2 text-xs text-muted">
+            {weatherSnap && `${lang === "en" ? "Weather" : "Cuaca"} ${t(lang, "common.updatedAt")} ${formatUpdatedWIB(weatherSnap.fetched_at)}${isCacheStale(weatherSnap.fetched_at, weatherSnap.as_of) ? ` · ${t(lang, "common.stale")}` : ""}`}
+            {weatherSnap && prayerSnap && " · "}
+            {prayerSnap && `${lang === "en" ? "Prayer" : "Salat"} ${t(lang, "common.updatedAt")} ${formatUpdatedWIB(prayerSnap.fetched_at)}${isCacheStale(prayerSnap.fetched_at, prayerSnap.as_of) ? ` · ${t(lang, "common.stale")}` : ""}`}
+          </p>
+        )}
       </section>
 
-      {/* Jelajahi iTAP: kategori beridentitas visual */}
+      {/* (5) Jelajahi iTAP */}
       <section aria-labelledby="jelajahi-title" className="rise-in">
         <div className="flex items-end justify-between gap-4">
-          <h2 id="jelajahi-title" className="flex items-center gap-3 text-2xl font-extrabold text-surface-dark">Jelajahi iTAP <span aria-hidden="true" className="h-0.5 w-10 rounded bg-turquoise" /></h2>
-          <p className="hidden text-sm text-muted md:block">Beragam layanan dan informasi Pulau Belitung dalam satu tempat.</p>
+          <h2 id="jelajahi-title" className="flex items-center gap-3 text-2xl font-extrabold text-surface-dark">
+            {t(lang, "home.exploreTitle")} <span aria-hidden="true" className="h-0.5 w-10 rounded bg-turquoise" />
+          </h2>
+          <p className="hidden text-sm text-muted md:block">{t(lang, "home.exploreSub")}</p>
         </div>
         <ul className="mt-4 grid grid-cols-3 gap-3 lg:grid-cols-6">
           {([
-            { href: "/info-harian/cuaca", label: "Cuaca & Gelombang", icon: CloudSun, img: "/images/konten/pantai-tanjung-pendam.webp", tone: "bg-turquoise-soft text-accent" },
-            { href: "/kanal/wisata", label: "Wisata", icon: Palmtree, img: "/images/konten/pantai-tanjung-kelayang.webp", tone: "bg-emerald-50 text-emerald-700" },
-            { href: "/kanal/kuliner", label: "Kuliner Lokal", icon: UtensilsCrossed, img: "/images/konten/mie-belitung.webp", tone: "bg-orange-50 text-orange-700" },
-            { href: "/kanal/sejarah", label: "Cerita Belitong", icon: Landmark, img: "/images/konten/pulau-lengkuas.webp", tone: "bg-rose-50 text-rose-700" },
-            { href: "/info-harian/transport", label: "Rencana Trip", icon: Route, img: "/images/konten/pantai-serdang-pantai-burung-mandi.webp", tone: "bg-violet-50 text-violet-700" },
-            { href: "/kurs", label: "Data Belitung", icon: BarChart3, img: "/images/konten/geopark-belitong.webp", tone: "bg-blue-50 text-blue-700" },
+            { href: "/info-harian/cuaca", label: lang === "en" ? "Weather & Waves" : "Cuaca & Gelombang", icon: CloudSun, img: "/images/konten/pantai-tanjung-pendam.webp", tone: "bg-turquoise-soft text-turquoise-ink" },
+            { href: "/kanal/wisata", label: channelLabel("wisata", lang), icon: Palmtree, img: "/images/konten/pantai-tanjung-kelayang.webp", tone: "bg-turquoise-soft text-turquoise-ink" },
+            { href: "/kanal/kuliner", label: t(lang, "home.kulinerTitle"), icon: UtensilsCrossed, img: "/images/konten/mie-belitung.webp", tone: "bg-coral-soft text-coral-ink" },
+            { href: "/kanal/sejarah", label: lang === "en" ? "Belitong Stories" : "Cerita Belitong", icon: Landmark, img: "/images/konten/pulau-lengkuas.webp", tone: "bg-sand text-surface-dark" },
+            { href: "/info-harian/transport", label: lang === "en" ? "Trip Planning" : "Rencana Trip", icon: Route, img: "/images/konten/pantai-serdang-pantai-burung-mandi.webp", tone: "bg-navy-soft text-surface-dark" },
+            { href: "/kurs", label: lang === "en" ? "Belitung Data" : "Data Belitung", icon: BarChart3, img: "/images/konten/geopark-belitong.webp", tone: "bg-navy-soft text-surface-dark" },
           ] as const).map((c) => (
-            <li key={c.href + c.label}>
-              <Link href={c.href} className="group relative block overflow-hidden rounded-3xl shadow-sm transition hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent">
+            <li key={c.href + c.label} className="min-w-0">
+              <Link href={c.href} className="group relative block overflow-hidden rounded-card shadow-sm transition hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent">
                 <Image src={c.img} alt="" width={480} height={360} sizes="(max-width: 1024px) 33vw, 200px" className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105 lg:aspect-[3/4]" />
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-surface-dark/85 via-transparent to-transparent" />
                 <span className={`absolute left-2.5 top-2.5 flex size-8 items-center justify-center rounded-full ${c.tone}`}><c.icon className="size-4" aria-hidden="true" /></span>
                 <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 p-3 text-sm font-bold leading-tight text-ink-on-dark">
-                  {c.label}
+                  <span className="min-w-0">{c.label}</span>
                   <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-canvas text-surface-dark"><ArrowRight className="size-3.5" /></span>
                 </span>
               </Link>
@@ -283,142 +349,224 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      {/* Sorotan berfoto + kabar terbaru */}
-      <div className="grid gap-6 lg:grid-cols-[1.65fr_1fr]">
-        {hero && <HeroStory article={hero} />}
-        <section aria-labelledby="terbaru-title" className="rounded-[28px] border border-line bg-canvas p-4 shadow-card md:p-5">
-          <div className="flex items-center justify-between gap-3 px-2">
-            <h2 id="terbaru-title" className="text-[13px] font-bold uppercase tracking-widest text-surface-dark">{t(lang, "home.latestNews")}</h2>
-            <Link href="/kanal/berita" className="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-              {t(lang, "home.allNews")} <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-          </div>
-          <ul className="mt-2 flex flex-col divide-y divide-line">
-            {latestUnique.map((a) => <ListItem key={a.id} article={a} />)}
-          </ul>
-        </section>
-      </div>
+      {/* (6) Wisata pilihan */}
+      <ChannelRow
+        id="wisata-title" kicker={t(lang, "home.kickerWisata")}
+        title={t(lang, "home.wisataTitle")} href="/kanal/wisata"
+        linkLabel={t(lang, "home.allChannel", { channel: channelLabel("wisata", lang).toLowerCase() })}
+        items={wisataItems} emptyText={t(lang, "home.emptyChannel")}
+      />
 
-      {/* Terpopuler bernomor + info harian */}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <section aria-labelledby="populer-title" className="rounded-[28px] border border-line bg-gradient-to-b from-navy-soft to-canvas p-5 shadow-card">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-muted">{t(lang, "home.popularKicker")}</p>
-          <h2 id="populer-title" className="mt-1 text-xl font-bold text-ink">{t(lang, "home.mostSought")}</h2>
-          <ol className="mt-3 flex flex-col divide-y divide-line">
-            {popularUnique.map((a, i) => (
-              <li key={a.id} className="flex items-start gap-3 py-3">
-                <span aria-hidden="true" className="w-8 shrink-0 text-xl font-bold tabular-nums text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <div className="min-w-0">
-                  <p className={`text-[11px] font-bold uppercase tracking-widest ${CHANNEL_STYLE[a.channel].text}`}>{channelLabel(a.channel, lang)}</p>
-                  <Link href={`/artikel/${a.slug}`} className="font-semibold leading-snug text-ink hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-                    {a.title_id}
-                  </Link>
-                  <p className="text-xs text-muted">{a.views.toLocaleString("id-ID")} {t(lang, "common.reads")}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+      {/* (7) Kuliner lokal */}
+      <ChannelRow
+        id="kuliner-title" kicker={t(lang, "home.kickerKuliner")}
+        title={t(lang, "home.kulinerTitle")} href="/kanal/kuliner"
+        linkLabel={t(lang, "home.allChannel", { channel: channelLabel("kuliner", lang).toLowerCase() })}
+        items={kulinerItems} emptyText={t(lang, "home.emptyChannel")}
+      />
 
-        <section aria-labelledby="info-title" className="lg:col-span-2">
-          <SectionHead id="info-title" kicker={t(lang, "home.infoKicker")} title={t(lang, "home.dailyInfo")} href="/info-harian" linkLabel={t(lang, "common.showMore")} />
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {/* Kartu cuaca + salat (M5, A5): dari cache yang sama dengan
-                /api/daily/*; tanpa cache tampilkan pesan jujur, bukan angka karangan. */}
-            <InfoCard icon={CloudSun} title={t(lang, "home.weather")} href="/info-harian/cuaca" linkLabel={t(lang, "home.viewForecast")}>
-              {weather && weatherNow ? (
-                <>
-                  <p className="text-sm text-muted">
-                    {weatherNow.desc} · {weatherNow.temp !== null ? `${weatherNow.temp}°C` : "—"} · {t(lang, "home.rain")} {weatherNow.rainMm !== null ? `${weatherNow.rainMm} mm` : "—"}
-                  </p>
-                  <p className="mt-1 text-xs text-muted">
-                    {t(lang, "common.updatedAt")} {formatUpdatedWIB(weatherSnap!.fetched_at)}
-                    {isCacheStale(weatherSnap!.fetched_at, weatherSnap!.as_of) ? ` · ${t(lang, "common.stale")}` : ""}
-                  </p>
-                </>
+      {/* (8) Cerita & sejarah (sejarah + budaya + legenda) */}
+      <ChannelRow
+        id="cerita-title" kicker={t(lang, "home.ceritaKicker")}
+        title={t(lang, "home.ceritaTitle")} href="/kanal/sejarah"
+        linkLabel={t(lang, "home.allChannel", { channel: channelLabel("sejarah", lang).toLowerCase() })}
+        items={ceritaItems} emptyText={t(lang, "home.emptyChannel")}
+      />
+
+      {/* (9) Berita terbaru + banyak dicari ringkas */}
+      <section aria-labelledby="berita-title">
+        <SectionHead
+          id="berita-title" kicker={t(lang, "home.kickerBerita")}
+          title={t(lang, "home.beritaTitle")} href="/kanal/berita"
+          linkLabel={t(lang, "home.allNews")}
+        />
+        {hero || latestUnique.length > 0 ? (
+          <div className="mt-4 grid gap-6 lg:grid-cols-[1.65fr_1fr]">
+            {hero && <HeroStory article={hero} />}
+            <div className="rounded-card border border-line bg-canvas p-4 shadow-card md:p-5">
+              <h3 className="px-2 text-[13px] font-bold uppercase tracking-widest text-surface-dark">{t(lang, "home.latestNews")}</h3>
+              {latestUnique.length > 0 ? (
+                <ul className="mt-2 flex flex-col divide-y divide-line">
+                  {latestUnique.map((a) => <ListItem key={a.id} article={a} />)}
+                </ul>
               ) : (
-                <p className="text-sm text-muted">{t(lang, "home.weatherUnavailable")}</p>
+                <p className="px-2 py-4 text-sm text-muted">{t(lang, "home.emptyChannel")}</p>
               )}
-            </InfoCard>
-            <InfoCard icon={MoonStar} title={t(lang, "home.prayer")} href="/info-harian/salat" linkLabel={t(lang, "home.viewPrayer")}>
-              {prayer ? (
+              {popularUnique.length > 0 && (
                 <>
-                  <ul className="grid grid-cols-5 gap-1 text-center">
-                    {fard.map((p) => (
-                      <li key={p.label} className={`rounded-xl px-1 py-1.5 ${nextPrayer?.label === p.label ? "bg-surface-dark text-ink-on-dark" : "bg-surface"}`}>
-                        <span className="block text-[11px]">{p.label}</span>
-                        <span className="block text-sm font-bold tabular-nums">{p.time}</span>
+                  <h3 className="mt-4 px-2 text-[13px] font-bold uppercase tracking-widest text-surface-dark">{t(lang, "home.mostSought")}</h3>
+                  <ol className="mt-1 flex flex-col divide-y divide-line">
+                    {popularUnique.map((a, i) => (
+                      <li key={a.id} className="flex items-start gap-3 px-2 py-2.5">
+                        <span aria-hidden="true" className="w-7 shrink-0 text-lg font-extrabold tabular-nums text-turquoise-ink">{String(i + 1).padStart(2, "0")}</span>
+                        <div className="min-w-0">
+                          <p className={`text-[11px] font-bold uppercase tracking-widest ${CHANNEL_STYLE[a.channel].text}`}>{channelLabel(a.channel, lang)}</p>
+                          <Link href={`/artikel/${a.slug}`} className="line-clamp-2 font-semibold leading-snug text-ink hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+                            {a.title_id}
+                          </Link>
+                        </div>
                       </li>
                     ))}
-                  </ul>
-                  <p className="mt-2 text-xs text-muted">
-                    {prayer.location} · {prayer.dateLabel} · {t(lang, "common.updatedAt")} {formatUpdatedWIB(prayerSnap!.fetched_at)}
-                    {isCacheStale(prayerSnap!.fetched_at, prayerSnap!.as_of) ? ` · ${t(lang, "common.stale")}` : ""}
-                  </p>
+                  </ol>
                 </>
-              ) : (
-                <p className="text-sm text-muted">{t(lang, "home.prayerUnavailable")}</p>
               )}
-            </InfoCard>
-            <InfoCard icon={ShoppingBasket} title={foodTitle} href="/harga-pangan" linkLabel={t(lang, "home.viewAllPrices")}>
-              <ul className="flex flex-col gap-1.5 text-sm">
-                {prices.items.slice(0, 4).map((it) => (
-                  <li key={it.id} className="flex justify-between gap-2">
-                    <span className="text-muted">{it.commodity}</span>
-                    <span className="font-bold tabular-nums text-ink">{formatRupiah(it.price)}/{it.unit}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-xs text-muted">{prices.market} · sumber {formatDateLoose(prices.source_date, lang)}</p>
-            </InfoCard>
-            <InfoCard icon={TrendingUp} title={t(lang, "home.rates")} href="/kurs" linkLabel={t(lang, "home.viewRates")}>
-              <dl className="grid grid-cols-3 gap-2 text-center">
-                <div className="rounded-xl bg-surface px-1 py-2"><dt className="text-[11px] text-muted">USD</dt><dd className="text-sm font-bold tabular-nums text-ink">{formatRupiah(usd)}</dd></div>
-                <div className="rounded-xl bg-surface px-1 py-2"><dt className="text-[11px] text-muted">IHSG</dt><dd className="text-sm font-bold tabular-nums text-ink">{rates.ihsg.value.toLocaleString("id-ID")}</dd></div>
-                <div className="rounded-xl bg-surface px-1 py-2"><dt className="text-[11px] text-muted">{t(lang, "home.goldPerGram")}</dt><dd className="text-sm font-bold tabular-nums text-ink">{formatRupiah(rates.gold.price_1g)}</dd></div>
-              </dl>
-              <p className="mt-2 text-xs text-muted">IHSG {rates.ihsg.percent}%</p>
-            </InfoCard>
-            <div className="sm:col-span-2">
-              <InfoCard icon={BookOpen} title={t(lang, "home.jobs")} href="/lowongan" linkLabel={t(lang, "home.viewJobs")}>
-                <p className="text-sm text-muted">{jobs.length} {t(lang, "home.jobsSummary", { sources: new Set(jobs.map((j) => j.source)).size })}</p>
-              </InfoCard>
             </div>
           </div>
-        </section>
-      </div>
+        ) : (
+          <EmptyNote>{t(lang, "home.emptyChannel")}</EmptyNote>
+        )}
+      </section>
 
-      {/* Baris kanal yang bisa digeser */}
-      {channelTeasersUnique.map(({ channel, items }) => (
-        <section key={channel} aria-labelledby={`kanal-${channel}`}>
-          <SectionHead
-            id={`kanal-${channel}`}
-            kicker={t(lang, CHANNEL_KICKER[channel])}
-            title={channelLabel(channel, lang)}
-            href={`/kanal/${channel}`}
-            linkLabel={t(lang, "home.allChannel", { channel: channelLabel(channel, lang).toLowerCase() })}
-          />
-          <ul className="swipe-row -mx-4 mt-4 px-4 pb-2" aria-label={channelLabel(channel, lang)}>
-            {items.map((a) => (
-              <li key={a.id}><RowCard article={a} /></li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {/* (10) Data & info daerah */}
+      <section aria-labelledby="data-title">
+        <SectionHead
+          id="data-title" kicker={t(lang, "home.dataKicker")}
+          title={t(lang, "home.dataTitle")} href="/info-harian"
+          linkLabel={t(lang, "common.showMore")}
+        />
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <InfoCard icon={ShoppingBasket} title={foodTitle} href="/harga-pangan" linkLabel={t(lang, "home.viewAllPrices")}>
+            {prices.items.length > 0 ? (
+              <>
+                <ul className="flex flex-col gap-1.5 text-sm">
+                  {prices.items.slice(0, 4).map((it) => (
+                    <li key={it.id} className="flex justify-between gap-2">
+                      <span className="min-w-0 truncate text-muted">{it.commodity}</span>
+                      <span className="shrink-0 font-bold tabular-nums text-ink">{formatRupiah(it.price)}/{it.unit}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-2 text-xs text-muted">{prices.market} · {lang === "en" ? "source" : "sumber"} {formatDateLoose(prices.source_date, lang)}</p>
+              </>
+            ) : (
+              <p className="text-sm text-muted">{t(lang, "home.emptyData")}</p>
+            )}
+          </InfoCard>
+          <InfoCard icon={TrendingUp} title={t(lang, "home.rates")} href="/kurs" linkLabel={t(lang, "home.viewRates")}>
+            {usd > 0 || rates.ihsg.value > 0 || rates.gold.price_1g > 0 ? (
+              <>
+                <dl className="grid grid-cols-3 gap-2 text-center">
+                  <div className="min-w-0 rounded-xl bg-surface px-1 py-2"><dt className="text-[11px] text-muted">USD</dt><dd className="truncate text-sm font-bold tabular-nums text-ink">{usd ? formatRupiah(usd) : "—"}</dd></div>
+                  <div className="min-w-0 rounded-xl bg-surface px-1 py-2"><dt className="text-[11px] text-muted">IHSG</dt><dd className="truncate text-sm font-bold tabular-nums text-ink">{rates.ihsg.value ? rates.ihsg.value.toLocaleString("id-ID") : "—"}</dd></div>
+                  <div className="min-w-0 rounded-xl bg-surface px-1 py-2"><dt className="text-[11px] text-muted">{t(lang, "home.goldPerGram")}</dt><dd className="truncate text-sm font-bold tabular-nums text-ink">{rates.gold.price_1g ? formatRupiah(rates.gold.price_1g) : "—"}</dd></div>
+                </dl>
+                {rates.ihsg.value > 0 && <p className="mt-2 text-xs text-muted">IHSG {rates.ihsg.percent}%</p>}
+              </>
+            ) : (
+              <p className="text-sm text-muted">{t(lang, "home.emptyData")}</p>
+            )}
+          </InfoCard>
+          <InfoCard icon={Briefcase} title={t(lang, "home.jobs")} href="/lowongan" linkLabel={t(lang, "home.viewJobs")}>
+            {jobs.length > 0 ? (
+              <>
+                <p className="text-sm text-muted">
+                  <span className="text-xl font-extrabold tabular-nums text-ink">{jobs.length}</span>{" "}
+                  {t(lang, "home.jobsSummary", { sources: new Set(jobs.map((j) => j.source)).size })}
+                </p>
+                <ul className="mt-2 flex flex-col gap-1 text-sm">
+                  {jobs.slice(0, 3).map((j) => (
+                    <li key={j.id} className="truncate font-medium text-ink">{j.title}</li>
+                  ))}
+                </ul>
+              </>
+            ) : (
+              <p className="text-sm text-muted">{t(lang, "home.emptyData")}</p>
+            )}
+          </InfoCard>
+          <InfoCard icon={Siren} title={t(lang, "home.tileEmergency")} href="/info-harian/darurat" linkLabel={t(lang, "home.tileAllInfo")}>
+            <p className="text-xl font-extrabold tabular-nums text-ink">110 · 113 · 118</p>
+            <p className="mt-1 text-sm text-muted">
+              {lang === "en"
+                ? "Police, fire, and ambulance — plus daily info links."
+                : "Polisi, pemadam, dan ambulans — plus tautan info harian lainnya."}
+            </p>
+          </InfoCard>
+        </div>
+      </section>
 
-      {/* CTA kontributor + produk — kartu navy dengan tombol emas */}
-      <section aria-labelledby="cta-title" className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-surface-dark via-surface-dark to-accent-dark px-6 py-10 text-ink-on-dark md:px-12">
-        <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-gold/20 blur-2xl" />
-        <p className="text-[11px] font-bold uppercase tracking-widest text-gold">{t(lang, "home.ctaKicker")}</p>
-        <h2 id="cta-title" className="mt-2 text-2xl font-bold">{t(lang, "home.ctaTitle")}</h2>
-        <p className="mt-2 max-w-xl text-base text-white/85">{t(lang, "home.ctaSub")}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/kontributor/tulis" className="inline-flex h-11 items-center gap-2 rounded-full bg-gold px-5 text-sm font-bold text-surface-dark hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-            <PenLine className="size-4" aria-hidden="true" /> {t(lang, "home.startWriting")}
-          </Link>
-          <Link href="/produk" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/40 px-5 text-sm font-bold text-ink-on-dark hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-            <Coins className="size-4" aria-hidden="true" /> {t(lang, "home.digitalProducts")}
-          </Link>
+      {/* (11) Produk & layanan digital + CTA kontributor */}
+      <section aria-labelledby="produk-title" className="relative overflow-hidden rounded-card bg-surface-dark px-5 py-8 text-ink-on-dark shadow-pop md:px-8">
+        <div aria-hidden="true" className="absolute -right-16 -top-16 size-56 rounded-full bg-turquoise/20 blur-2xl" />
+        <div aria-hidden="true" className="absolute -bottom-20 -left-10 size-48 rounded-full bg-coral/20 blur-2xl" />
+        <div className="relative">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-turquoise">{t(lang, "home.produkKicker")}</p>
+          <h2 id="produk-title" className="mt-1 text-2xl font-extrabold">{t(lang, "home.produkTitle")}</h2>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            <div className="rounded-card border border-white/10 bg-white/5 p-5">
+              <h3 className="flex items-center gap-2 font-bold">
+                <Coins className="size-5 text-turquoise" aria-hidden="true" /> {t(lang, "home.digitalProducts")}
+              </h3>
+              {products.length > 0 ? (
+                <ul className="mt-3 flex flex-col gap-2.5 text-sm">
+                  {products.slice(0, 3).map((p) => (
+                    <li key={p.id} className="flex items-baseline justify-between gap-3">
+                      <span className="min-w-0 truncate text-white/90">{p.name}</span>
+                      <span className="shrink-0 font-bold tabular-nums text-turquoise">{formatRupiah(p.price)}</span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm text-muted-on-dark">{t(lang, "home.emptyProduk")}</p>
+              )}
+              <Link href="/produk" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-turquoise hover:underline focus-visible:outline-2 focus-visible:outline-turquoise">
+                {t(lang, "home.viewProducts")} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="rounded-card border border-white/10 bg-white/5 p-5">
+              <h3 className="flex items-center gap-2 font-bold">
+                <Store className="size-5 text-turquoise" aria-hidden="true" /> {t(lang, "home.services")}
+              </h3>
+              {services.length > 0 ? (
+                <ul className="mt-3 flex flex-col gap-2.5 text-sm">
+                  {services.slice(0, 3).map((s) => (
+                    <li key={s.id} className="flex items-baseline justify-between gap-3">
+                      <span className="min-w-0 truncate text-white/90">{s.name}</span>
+                      {s.price_from > 0 && (
+                        <span className="shrink-0 font-bold tabular-nums text-turquoise">
+                          {lang === "en" ? "from" : "mulai"} {formatRupiah(s.price_from)}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-3 text-sm text-muted-on-dark">{t(lang, "home.emptyProduk")}</p>
+              )}
+              <Link href="/jasa" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-turquoise hover:underline focus-visible:outline-2 focus-visible:outline-turquoise">
+                {t(lang, "home.viewServices")} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="rounded-card border border-white/10 bg-white/5 p-5">
+              <h3 className="flex items-center gap-2 font-bold">
+                <UtensilsCrossed className="size-5 text-coral" aria-hidden="true" /> {kedai?.name ?? (lang === "en" ? "iTAP Kedai" : "Kedai iTAP")}
+              </h3>
+              {kedai ? (
+                <div className="mt-3 text-sm text-white/90">
+                  <p>{kedai.hours}</p>
+                  <p className="mt-1 text-muted-on-dark">{kedai.address}</p>
+                </div>
+              ) : (
+                <p className="mt-3 text-sm text-muted-on-dark">{t(lang, "home.emptyProduk")}</p>
+              )}
+              <Link href="/kedai" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-turquoise hover:underline focus-visible:outline-2 focus-visible:outline-turquoise">
+                {t(lang, "home.viewKedai")} <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
+            <div className="min-w-0 flex-1">
+              <p className="text-[11px] font-bold uppercase tracking-widest text-coral">{t(lang, "home.ctaKicker")}</p>
+              <p className="mt-1 font-bold">{t(lang, "home.ctaTitle")}</p>
+              <p className="mt-0.5 max-w-xl text-sm text-white/85">{t(lang, "home.ctaSub")}</p>
+            </div>
+            <Link href="/kontributor/tulis" className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-coral px-5 text-sm font-bold text-surface-dark transition hover:brightness-105 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral">
+              <PenLine className="size-4" aria-hidden="true" /> {t(lang, "home.startWriting")}
+            </Link>
+          </div>
         </div>
       </section>
     </div>

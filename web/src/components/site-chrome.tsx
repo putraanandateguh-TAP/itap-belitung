@@ -345,11 +345,14 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="border-t border-surface-dark-deep">
-        <p className="mx-auto max-w-[1200px] px-4 py-4 text-xs text-muted-on-dark">
-          {t("footer.copyright")}
-          {/* P1 (M8): penanda demo di footer ikut saklar yang sama dengan banner atas. */}
-          {process.env.NEXT_PUBLIC_DEMO_BANNER !== "false" && ` ${t("footer.demo")}`}
-        </p>
+        <div className="mx-auto max-w-[1200px] px-4 py-4 text-xs text-muted-on-dark">
+          <p>{t("footer.dataSources")}</p>
+          <p className="mt-2">
+            {t("footer.copyright")}
+            {/* P1 (M8): penanda demo di footer ikut saklar yang sama dengan banner atas. */}
+            {process.env.NEXT_PUBLIC_DEMO_BANNER !== "false" && ` ${t("footer.demo")}`}
+          </p>
+        </div>
       </div>
     </footer>
   );

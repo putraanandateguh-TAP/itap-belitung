@@ -54,8 +54,13 @@ export const getWaveCached = unstable_cache(fetchWave, ["wave-belitung"], {
   revalidate: 3600,
 });
 
-/** Jam matahari terbenam hari ini (WIB, "HH.MM") di Tanjung Pandan. */
-export function sunsetWIB(date = new Date()): string {
+function fmtWIBMinutes(total: number): string {
+  const m = ((Math.round(total) % 1440) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}.${String(m % 60).padStart(2, "0")}`;
+}
+
+/** Jam matahari terbit + terbenam hari ini (WIB, "HH.MM") di Tanjung Pandan. */
+export function sunTimesWIB(date = new Date()): { sunrise: string; sunset: string } {
   const wib = new Date(date.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
   const start = new Date(wib.getFullYear(), 0, 0);
   const doy = Math.floor((wib.getTime() - start.getTime()) / 86400000);
@@ -69,10 +74,17 @@ export function sunsetWIB(date = new Date()): string {
   // Koreksi persamaan waktu ringkas (menit).
   const b = rad * (360 / 365) * (doy - 81);
   const eot = 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
-  // Terbenam UTC = 12:00 - EOT - 4*bujur + 4*sudut jam (menit), lalu +7 jam WIB.
-  const utcMinutes = 720 - eot - 4 * LNG + 4 * hourAngle;
-  const wibMinutes = ((utcMinutes + 420) % 1440 + 1440) % 1440;
-  const hh = Math.floor(wibMinutes / 60);
-  const mm = Math.round(wibMinutes % 60);
-  return `${String(hh).padStart(2, "0")}.${String(mm).padStart(2, "0")}`;
+  // Tengah hari matahari UTC = 12:00 - EOT - 4*bujur (menit).
+  // Terbit = tengah hari - 4*sudut jam; terbenam = tengah hari + 4*sudut
+  // jam; lalu +7 jam WIB.
+  const solarNoonUtc = 720 - eot - 4 * LNG;
+  return {
+    sunrise: fmtWIBMinutes(solarNoonUtc - 4 * hourAngle + 420),
+    sunset: fmtWIBMinutes(solarNoonUtc + 4 * hourAngle + 420),
+  };
+}
+
+/** Jam matahari terbenam hari ini (WIB, "HH.MM") di Tanjung Pandan. */
+export function sunsetWIB(date = new Date()): string {
+  return sunTimesWIB(date).sunset;
 }

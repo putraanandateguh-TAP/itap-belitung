@@ -1171,3 +1171,20 @@ export async function getKedai(): Promise<Kedai> {
     })),
   };
 }
+
+// --- Cache beranda Fase 2: produk/jasa/kedai (pola sama, 15 menit) ---
+export const listProductsCached = unstable_cache(
+  () => listProducts(),
+  ["home-products"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const listServicesCached = unstable_cache(
+  () => listServices(),
+  ["home-services"],
+  { revalidate: HOME_CACHE_SECONDS },
+);
+export const getKedaiCached = unstable_cache(
+  () => getKedai(),
+  ["home-kedai"],
+  { revalidate: HOME_CACHE_SECONDS },
+);

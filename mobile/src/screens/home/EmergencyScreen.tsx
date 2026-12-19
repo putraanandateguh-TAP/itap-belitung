@@ -10,7 +10,7 @@ import { Card, EmptyState, LoadingState, Muted, Screen, SectionTitle } from "../
 const FALLBACK_NUMBERS = [
   { name: "Polres Belitung", number: "110" },
   { name: "Damkar Belitung", number: "113" },
-  { name: "Ambulans / RSUD dr. H. Marsidi Judono", number: "118" },
+  { name: "Ambulans / RSUD dr. H. Marsidi Judono", number: "119" },
   { name: "SAR / Basarnas Belitung", number: "115" },
   { name: "PLN Belitung", number: "123" },
 ] as const;

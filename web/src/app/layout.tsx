@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "@/lib/site-url";
 import { BottomNav, SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { LanguageProvider } from "@/components/language-provider";
@@ -57,6 +58,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <SiteFooter />
           <BottomNav />
         </LanguageProvider>
+        <Analytics />
       </body>
     </html>
   );

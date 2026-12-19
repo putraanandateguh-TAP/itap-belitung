@@ -81,6 +81,8 @@ export default async function DirektoriPage({
           Simpang Renggiang), termasuk pulau-pulaunya. {DIRECTORY_ENTRIES.length} entri terverifikasi
           dari sumber resmi per 19 Desember 2026 — tiap entri beralamat, berlink Google Maps, dan
           bersumber jelas. Daerah/kategori yang datanya masih tipis dinyatakan apa adanya.
+          Perizinan usaha/NIB dan layanan dinas terkait ada di{" "}
+          <Link href="/pelayanan-publik" className="font-semibold text-accent hover:underline">Pelayanan Publik</Link>.
         </p>
       </header>
 

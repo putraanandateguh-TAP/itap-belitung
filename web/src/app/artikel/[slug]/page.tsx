@@ -16,6 +16,7 @@ import { t } from "@/lib/i18n";
 import { CommentSection } from "./comments";
 import { ArticleContent } from "./article-content";
 import { JsonLd } from "@/components/json-ld";
+import { OfficialIcon } from "@/components/official-links";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -128,9 +129,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   href={`https://maps.google.com/?q=${article.location_lat},${article.location_lng}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent"
+                  className="inline-flex items-center gap-1.5 align-middle font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent"
                 >
-                  {t(lang, "article.openInMaps")}
+                  <OfficialIcon href="https://maps.google.com" label="Google Maps" size={22} /> {t(lang, "article.openInMaps")}
                 </a>
               </>
             ) : (

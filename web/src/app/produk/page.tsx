@@ -11,6 +11,7 @@ import { listProducts, listServices } from "@/lib/data";
 import { WA_NUMBER } from "@/lib/seed-data";
 import { formatRupiah } from "@/lib/format";
 import { Badge, Banner } from "@/components/ui";
+import { OfficialIcon } from "@/components/official-links";
 import { LicenseSection } from "@/components/license-section";
 import { PRODUCT_IMAGES } from "@/lib/photo-map";
 import { getServerLang } from "@/lib/i18n-server";
@@ -73,9 +74,9 @@ export default async function ProdukPage() {
                 href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo iTAP, saya mau beli ${p.name} (${formatRupiah(p.price)})`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center justify-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-accent px-3 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
               >
-                {t(lang, "produk.buyViaWa", { name: p.name })}
+                <OfficialIcon href="https://www.whatsapp.com" label="WhatsApp" size={24} /> {t(lang, "produk.buyViaWa", { name: p.name })}
               </a>
             </div>
           </article>
@@ -109,9 +110,9 @@ export default async function ProdukPage() {
                   href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo iTAP, saya mau daftar ${kelasK1.name} (${formatRupiah(kelasK1.price_from)})`)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-10 items-center justify-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-accent px-3 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
                 >
-                  {t(lang, "produk.registerViaWa", { name: kelasK1.name })}
+                  <OfficialIcon href="https://www.whatsapp.com" label="WhatsApp" size={24} /> {t(lang, "produk.registerViaWa", { name: kelasK1.name })}
                 </a>
                 <a
                   href="/jasa"

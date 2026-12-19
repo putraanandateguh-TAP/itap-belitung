@@ -9,6 +9,7 @@ import { WA_NUMBER } from "@/lib/seed-data";
 import { formatRupiah } from "@/lib/format";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
+import { OfficialIcon } from "@/components/official-links";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/jasa" },
@@ -59,9 +60,9 @@ export default async function JasaPage() {
               href={`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Halo iTAP, saya mau tanya tentang ${s.name}`)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-accent px-3 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
             >
-              {t(lang, "jasa.askViaWa")}
+              <OfficialIcon href="https://www.whatsapp.com" label="WhatsApp" size={24} /> {t(lang, "jasa.askViaWa")}
             </a>
             </div>
           </article>

@@ -12,15 +12,20 @@ import { AlertTriangle, Info, Loader2, SearchX } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 
 // --- #01 Tombol ---------------------------------------------------------------
-type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link";
+type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "link" | "navy" | "turquoise" | "coral";
 type ButtonSize = "sm" | "md" | "lg";
 
+// Kontras (globals.css): teks di atas turquoise/coral murni pakai navy,
+// bukan putih. Primary = turquoise-ink (aman teks putih).
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent-dark",
   secondary: "border border-line bg-canvas text-ink hover:bg-surface-alt",
   ghost: "text-accent hover:bg-surface-alt",
   danger: "bg-danger text-on-accent hover:opacity-90",
   link: "text-accent underline-offset-2 hover:underline",
+  navy: "bg-surface-dark text-ink-on-dark hover:bg-surface-dark-deep",
+  turquoise: "bg-turquoise font-bold text-surface-dark hover:brightness-110",
+  coral: "bg-coral font-bold text-surface-dark hover:brightness-105",
 };
 const buttonSizes: Record<ButtonSize, string> = {
   sm: "h-8 px-3 text-sm",
@@ -59,7 +64,7 @@ interface ButtonLinkProps {
 
 export function ButtonLink({ href, variant = "primary", size = "md", className = "", children }: ButtonLinkProps) {
   return (
-    <Link href={href} className={`inline-flex items-center justify-center gap-2 rounded-md font-semibold focus-visible:outline-2 focus-visible:outline-accent ${buttonVariants[variant]} ${buttonSizes[size]} ${className}`}>
+    <Link href={href} className={`inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-transform focus-visible:outline-2 focus-visible:outline-accent active:scale-[0.98] ${buttonVariants[variant]} ${buttonSizes[size]} ${className}`}>
       {children}
     </Link>
   );

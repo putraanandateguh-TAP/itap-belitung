@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { siteUrl } from "@/lib/site-url";
 import { BottomNav, SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -6,6 +7,16 @@ import { LanguageProvider } from "@/components/language-provider";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import "./globals.css";
+
+// Fase 2: Plus Jakarta Sans via next/font — di-self-host otomatis oleh
+// Next.js saat build (tanpa request ke Google Fonts dari browser
+// pengunjung), subset latin, display swap. Variabel dipakai token
+// --font-sans di globals.css.
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jakarta",
+});
 
 
 export const metadata: Metadata = {
@@ -41,7 +52,7 @@ const showDemoBanner = process.env.NEXT_PUBLIC_DEMO_BANNER !== "false";
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getServerLang();
   return (
-    <html lang={lang}>
+    <html lang={lang} className={jakarta.variable}>
       <body>
         <LanguageProvider initialLang={lang}>
           {showDemoBanner && (

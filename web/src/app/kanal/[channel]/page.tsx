@@ -14,6 +14,8 @@ import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { channelLabel } from "@/lib/labels";
 import { JsonLd } from "@/components/json-ld";
+import { CHANNEL_GUIDES } from "@/lib/channel-guides";
+import { OfficialLinks } from "@/components/official-links";
 
 const CHANNEL_DESCRIPTIONS: Record<Channel, string> = {
   berita: "Kabar terbaru Belitung dan Bangka Belitung dari media lokal — dengan sumber asli yang tercantum.",
@@ -89,6 +91,55 @@ export default async function ChannelPage({
         <h1 id="kanal-title" className="mt-2 text-xl font-bold md:text-display">{channelLabel(ch, lang)}</h1>
         <p className="mt-2 max-w-xl text-base text-muted-on-dark">{lang === "en" ? CHANNEL_DESCRIPTIONS_EN[ch] : CHANNEL_DESCRIPTIONS[ch]}</p>
       </section>
+
+      {ch === "berita" && (
+        <p className="rounded-lg border border-line bg-surface p-4 text-sm text-muted">
+          Seluruh berita dalam satu laman lengkap dengan kredit sumbernya ada di{" "}
+          <Link href="/berita" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">laman Berita iTAP</Link>
+          {" "}— bisa dijelajahi per sumber dan kategori.
+        </p>
+      )}
+
+      {CHANNEL_GUIDES[ch] && (
+        <section aria-labelledby="panduan-kanal" className="flex flex-col gap-5 rounded-xl border border-line bg-canvas p-6 shadow-card">
+          <h2 id="panduan-kanal" className="text-lg font-bold text-ink">
+            Panduan {channelLabel(ch, lang)} Belitung &amp; Belitung Timur
+          </h2>
+          {CHANNEL_GUIDES[ch]!.intro.map((para, i) => (
+            <p key={i} className="text-sm leading-relaxed text-ink">{para}</p>
+          ))}
+          {CHANNEL_GUIDES[ch]!.sections.map((sec) => (
+            <div key={sec.title}>
+              <h3 className="text-base font-bold text-ink">{sec.title}</h3>
+              {sec.body.map((para, i) => (
+                <p key={i} className="mt-2 text-sm leading-relaxed text-muted">{para}</p>
+              ))}
+            </div>
+          ))}
+          <div>
+            <h3 className="text-base font-bold text-ink">Tips dari iTAP</h3>
+            <ul className="mt-2 list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-muted">
+              {CHANNEL_GUIDES[ch]!.tips.map((tip) => (
+                <li key={tip} className="mt-1">{tip}</li>
+              ))}
+            </ul>
+          </div>
+          <OfficialLinks
+            links={CHANNEL_GUIDES[ch]!.dinas}
+            note="Dinas dan instansi resmi terkait kanal ini — untuk info, layanan, dan konfirmasi terbaru. Link diverifikasi hidup 19 Desember 2026."
+          />
+          <p className="text-xs text-muted">
+            Kredit sumber panduan: ditulis iTAP dari{" "}
+            {CHANNEL_GUIDES[ch]!.sources.map((src, i) => (
+              <span key={src.href + src.label}>
+                {i > 0 ? ", " : ""}
+                <a href={src.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">{src.label}</a>
+              </span>
+            ))}
+            . Harga/jadwal yang tidak ada di sumber resmi tidak dicantumkan agar tidak menyesatkan.
+          </p>
+        </section>
+      )}
 
       <ChannelFilterForm categories={categories} current={{ category: sp.category ?? "", sort }} total={result.total} />
 

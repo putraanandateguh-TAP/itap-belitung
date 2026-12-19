@@ -16,7 +16,7 @@ didokumentasikan, tidak dihapus diam-diam.
 | Kurs/IHSG/emas | ADA-web | `/kurs`, Yahoo Finance via cron | Kurs mid-market (bukan e-rate BCA), emas proksi COMEX — dilabeli |
 | Geografis/data daerah | SEBAGIAN | Web: harga pangan, BBM, transport, darurat, lowongan. Wilayah/desa/penduduk hanya statis (`data-belitung.js`) | Data wilayah belum migrasi ke web |
 | Wisata | ADA-web | `/kanal/wisata`, artikel, seksi wisata pilihan beranda | Konten artikel, bukan direktori tempat terstruktur |
-| Berita | ADA-web | `/kanal/berita`, cron Google News RSS + enrich foto, seksi berita beranda | Agregasi + artikel redaksi/kontributor |
+| Berita | ADA-web | `/berita` laman lengkap filter sumber/kategori + kredit sumber, `/kanal/berita`, cron Google News RSS + enrich foto | Agregasi berlabel sumber + artikel redaksi/kontributor |
 | Cerita/sejarah/budaya | ADA-web | `/kanal/sejarah\|budaya\|legenda`, `/budaya`, seksi cerita beranda | Dua jalur konten paralel (artikel kanal vs budaya) |
 | Kuliner | ADA-web | `/kanal/kuliner`, `/kedai` (menu, GrabFood/GoFood, JSON-LD), seksi kuliner beranda | — |
 | Trip/itinerary | ADA-web (v2.1) | AI itinerary `/ai`; API simpan itinerary terimplementasi (auth, ownership, validasi, rate limit; 503 jujur tanpa DB). Statis: rencana 1–3 hari hardcoded | Uji DB production live NOT TESTED |
@@ -40,7 +40,7 @@ didokumentasikan, tidak dihapus diam-diam.
 | WhatsApp | ADA-web | CTA wa.me produk/jasa/kedai/undangan; chatbot sebagai jasa | Nomor hardcoded di beberapa file statis (duplikasi) |
 | Jasa digital | ADA-web | `/jasa` (website UMKM, chatbot WA, video AI, kelas, iklan); seksi layanan beranda | **v2.1**: `/iklan`, `/jasa-web`, `/jasa-chatbot`, `/kelas-ai` redirect → `/jasa`; `/paket-kreator`, `/prompt-pack` → `/produk`; `/privasi.html` → `/privasi` |
 | PPOB/pulsa | ADA-statis | `ppob.js` order manual WA, `admin/ppob/`; harga JSON kosong | Belum ada di web |
-| CCTV | ADA-statis | `cctv.js` + data + workflow | Belum ada di web |
+| CCTV | ADA-web | `/info-harian/cctv`, 29 kamera portal resmi cctv.belitung.go.id ditautkan ke live resminya (19 Des 2026) | Tanpa embed stream (belum ada izin embed); Beltim belum ada portal publik resmi |
 | Lowongan | ADA-web | `/lowongan`, data JSON + cron/scripts; kartu data beranda | Tautan sumber asli |
 | Harga pangan | ADA-web | `/harga-pangan` (ADAT Belitung); kartu data beranda | Tanggal sumber dipertahankan apa adanya |
 | BBM/transport/darurat | ADA-web | `/info-harian/bbm\|transport\|darurat` + link resmi operator | Jadwal pesawat/kapal = panduan + link, bukan data live |
@@ -90,3 +90,11 @@ generator berlisensi/BYOK + biaya, kasir/POS penuh, undangan penuh
 (situs lama tidak terlayani di domain utama), rate-limit store bersama
 berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
 (termasuk `DATABASE_URL`).
+
+## Tambahan 19 Des 2026 (nomor penting, CCTV, direktori, panduan kanal)
+
+| Fitur | Status | Bukti | Catatan |
+|---|---|---|---|
+| Nomor Penting Belitung + Beltim | ADA-web | `/info-harian/darurat` + alias `/nomor-penting`, data `web/src/lib/important-numbers.ts` | Hanya nomor terverifikasi sumber resmi; celah dicatat di halaman |
+| Direktori Lokasi | ADA-web | `/direktori`, 52 entri `web/src/lib/directory-data.ts` | UMKM/geosite/wisata/tambang terverifikasi/kebun, 12 kecamatan, Maps + sumber |
+| Panduan kanal + link dinas | ADA-web | `web/src/lib/channel-guides.ts` di `/kanal/[channel]` + artikel | Budaya/sejarah/wisata/kuliner/legenda detail bersumber |

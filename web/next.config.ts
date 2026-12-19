@@ -73,7 +73,8 @@ const nextConfig: NextConfig = {
   // punya halaman sendiri — pendaftaran ada di /masuk (mode "daftar").
   async redirects() {
     return [
-      { source: "/berita", destination: "/kanal/berita", permanent: true },
+      // /berita kini laman berita lengkap sendiri (19 Des 2026) —
+      // redirect lama ke /kanal/berita dihapus.
       { source: "/wisata", destination: "/kanal/wisata", permanent: true },
       { source: "/kuliner", destination: "/kanal/kuliner", permanent: true },
       { source: "/daftar", destination: "/masuk", permanent: true },

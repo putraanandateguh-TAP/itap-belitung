@@ -4,6 +4,38 @@ Format: commit terstruktur di atas fondasi `9cec2bf` (head PR #64, mockup
 navy–turquoise–pasir 19 Des 2026). Branch ini **belum merge** dan **belum
 deploy production**; menunggu review pemilik.
 
+## Nomor penting, CCTV, direktori, berita, panduan kanal — 19 Desember 2026
+
+Permintaan Teguh sesudah review screenshot final. Belum merge/deploy.
+
+- **Nomor Penting** (`/info-harian/darurat`, alias `/nomor-penting`):
+  nasional (110/119/113/115/117/123/151/172/112 berlabel belum terbukti
+  aktif lokal) + lokal Belitung (WA pengaduan RSUD Marsidi Judono, UDD
+  PMI, Setda) + lokal Belitung Timur (BPBD karhutla 24 jam, Puskesmas
+  Manggar), tiap nomor bersumber resmi + tanggal cek, tombol tel:/WA.
+  Nomor tak terverifikasi (BPBD/Damkar Belitung, Damkar Beltim, IGD
+  kedua RSUD, PDAM, Dishub, KSOP/UPP, PSC lokal yang digitnya
+  inkonsisten di halaman resmi) tidak ditampilkan, dicatat sebagai
+  celah. API emergency 118 -> 119 terverifikasi.
+- **Tab CCTV** (`/info-harian/cctv`): 29 kamera Portal CCTV resmi
+  Pemkab Belitung (cctv.belitung.go.id, terverifikasi hidup 19 Des
+  2026) ditautkan ke halaman live resminya, tanpa embed stream (belum
+  ada izin/dokumentasi embed). Belitung Timur: belum ada portal CCTV
+  publik resmi terverifikasi; CCTV internal SPBU tidak ditampilkan.
+- **Direktori Lokasi** (`/direktori`): 52 entri terverifikasi —
+  24 geosite Geopark, 10 wisata, 9 UMKM, 5 tambang timah resmi/
+  heritage, 4 kebun/agrowisata — seluruh 12 kecamatan kedua kabupaten
+  terwakili, alamat + Google Maps (query nama/alamat resmi) + sumber
+  tiap entri, filter kategori/kabupaten, dikelompokkan per kecamatan.
+- **Laman Berita** (`/berita`, redirect lama ke kanal dihapus):
+  seluruh berita satu laman, filter sumber/kategori, kredit sumber +
+  link sumber asli tiap berita, label agregasi media.
+- **Panduan kanal detail** budaya/sejarah/wisata/kuliner/legenda di
+  halaman kanal + kotak link dinas resmi (Dispar Belitung, Geopark,
+  Pemkab Beltim, Disparbudkepora, data UMKM, PPID, museum) di kanal
+  dan artikel; kredit sumber panduan dicantumkan. Artikel DB tidak
+  diubah; harga/jadwal tak terverifikasi tidak dicantumkan.
+
 ## v2.1 — 19 Desember 2026 (belum commit terstruktur/merge; menunggu PR #65)
 
 Perubahan v2.1 di worktree branch `redesign/itap-v2` sesudah Fase 1–2.

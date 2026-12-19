@@ -26,9 +26,9 @@
   --color-text-muted: #475569;
   --color-text-on-dark: #ffffff;
   --color-text-muted-on-dark: #94a3b8;
-  --color-accent: #2563eb;
-  --color-accent-dark: #1d4ed8;
-  --color-accent-light: #60a5fa;
+  --color-accent: #0b7285;
+  --color-accent-dark: #095a6a;
+  --color-accent-light: #2dd4bf;
   --color-on-accent: #ffffff;
   --color-danger: #b91c1c;
   --color-success: #15803d;
@@ -37,11 +37,16 @@
   /* 23 Nov 2026 — tampilan portal: latar halaman kebiruan lembut + aksen emas
      dari logo iTAP (navy-emas). Emas HANYA sebagai latar/ikon, bukan warna
      teks di atas putih (kontras); teks di atas emas pakai navy. */
-  --color-page: #f3f6fb;
+  --color-page: #f7f3ea;
   --color-gold: #f2b632;
   --color-gold-soft: #fff6dd;
   --color-gold-ink: #7a4f00;
-  --color-navy-soft: #e8eef9;
+  --color-navy-soft: #e3f2f4;
+  /* Identitas mockup 19 Des 2026: navy + turquoise + sentuhan pasir. */
+  --color-turquoise: #14b8c4;
+  --color-turquoise-soft: #d9f4f6;
+  --color-sand: #e8d5ae;
+  --color-sand-soft: #faf3e3;
 
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -120,6 +125,10 @@
   --color-gold-soft: var(--color-gold-soft);
   --color-gold-ink: var(--color-gold-ink);
   --color-navy-soft: var(--color-navy-soft);
+  --color-turquoise: var(--color-turquoise);
+  --color-turquoise-soft: var(--color-turquoise-soft);
+  --color-sand: var(--color-sand);
+  --color-sand-soft: var(--color-sand-soft);
 
   --color-canvas: var(--color-bg);
   --color-ink: var(--color-text);
@@ -192,6 +201,8 @@
 }
 
 @layer components {
+  .rise-in { animation: rise-in 480ms var(--motion-ease) both; }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   /* Skeleton shimmer (components.md #37) — berhenti bila reduced-motion. */
   .skeleton {
     @apply animate-pulse rounded-md bg-surface;

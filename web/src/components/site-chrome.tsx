@@ -9,7 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Bot, CalendarDays, Drama, House, Landmark, Languages, LogOut, MapPin, Menu, Newspaper,
+  Bot, CalendarDays, Compass, Drama, House, Landmark, Languages, LogOut, MapPin, Menu, Newspaper,
   Palmtree, ScrollText, Search, Store, User, UserRound, UtensilsCrossed, X,
   type LucideIcon,
 } from "lucide-react";
@@ -97,15 +97,15 @@ export function SiteHeader() {
   const CHANNEL_LINKS = CHANNEL_KEYS.map((c) => ({ href: `/kanal/${c}`, label: channelLabel(c, lang) }));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/95 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-canvas/85">
+    <header className="sticky top-0 z-40 bg-surface-dark text-ink-on-dark shadow-pop">
       <a href="#konten" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent">
         {t("common.skipToContent")}
       </a>
       {/* Strip info navy */}
-      <div className="bg-surface-dark text-ink-on-dark">
+      <div className="bg-surface-dark-deep text-ink-on-dark">
         <div className="mx-auto flex h-7 max-w-[1200px] items-center justify-between gap-3 px-4 text-xs">
           <span className="inline-flex min-w-0 items-center gap-1 truncate">
-            <MapPin className="size-3 shrink-0 text-gold" aria-hidden="true" /> {t("header.stripPlace")}
+            <MapPin className="size-3 shrink-0 text-turquoise" aria-hidden="true" /> {t("header.stripPlace")}
           </span>
           <TodayWIB lang={lang} />
         </div>
@@ -113,19 +113,23 @@ export function SiteHeader() {
 
       {/* Baris logo + aksi */}
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4">
-        <Link href="/" className="flex shrink-0 items-center rounded-xl focus-visible:outline-2 focus-visible:outline-accent" aria-label="iTAP Belitung — Beranda">
-          <Image src="/images/logo-itap-belitung.png" alt="iTAP Belitung" width={1536} height={1024} sizes="132px" className="h-11 w-auto" priority />
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-turquoise" aria-label="iTAP Belitung — Beranda">
+          <span className="inline-flex rounded-xl bg-canvas p-1"><Image src="/images/logo-itap-belitung.png" alt="" width={1536} height={1024} sizes="96px" className="h-9 w-auto" priority /></span>
+          <span className="leading-tight">
+            <span className="flex items-center gap-1.5 text-lg font-extrabold tracking-tight">iTAP <span className="rounded-md bg-turquoise px-1.5 py-0.5 text-[11px] font-extrabold tracking-widest text-surface-dark">BELITUNG</span></span>
+            <span className="hidden text-[11px] text-white/75 sm:block">Cuaca • Wisata • Rasa • Cerita Pulau</span>
+          </span>
         </Link>
 
         <div className="ml-auto flex items-center gap-2">
           <MusicPlayer />
-          <Link href="/cari" aria-label={t("nav.searchContent")} className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-canvas px-3 text-sm font-semibold text-ink shadow-sm hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
+          <Link href="/cari" aria-label={t("nav.searchContent")} className="inline-flex h-10 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 text-sm font-semibold text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise">
             <Search className="size-5" aria-hidden="true" />
             <span className="hidden md:inline">{t("common.search")}</span>
           </Link>
           {session ? (
             <span className="hidden items-center gap-2 sm:inline-flex">
-              <Link href="/pengaturan" className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
+              <Link href="/pengaturan" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 text-sm font-semibold text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise">
                 <User className="size-4" aria-hidden="true" />
                 {session.displayName ?? session.email}
               </Link>
@@ -133,20 +137,20 @@ export function SiteHeader() {
                 type="button"
                 onClick={async () => { await signOut(); router.push("/"); router.refresh(); }}
                 aria-label={t("nav.signOut")}
-                className="flex size-10 items-center justify-center rounded-full text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
+                className="flex size-10 items-center justify-center rounded-full text-ink-on-dark hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-turquoise"
               >
                 <LogOut className="size-5" aria-hidden="true" />
               </button>
             </span>
           ) : (
-            <Link href="/masuk" className="hidden h-10 items-center gap-2 rounded-full bg-surface-dark px-4 text-sm font-semibold text-ink-on-dark shadow-sm hover:bg-surface-dark-deep focus-visible:outline-2 focus-visible:outline-accent sm:inline-flex">
-              <UserRound className="size-4 text-gold" aria-hidden="true" />
+            <Link href="/masuk" className="hidden h-10 items-center gap-2 rounded-full bg-turquoise px-4 text-sm font-bold text-surface-dark shadow-sm hover:brightness-110 focus-visible:outline-2 focus-visible:outline-turquoise sm:inline-flex">
+              <UserRound className="size-4" aria-hidden="true" />
               {t("nav.signIn")}
             </Link>
           )}
           <button
             type="button"
-            className="flex size-10 items-center justify-center rounded-full border border-line bg-canvas text-ink shadow-sm hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
+            className="flex size-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             onClick={() => setMenuOpen((v) => !v)}
@@ -157,7 +161,7 @@ export function SiteHeader() {
       </div>
 
       {/* Baris kanal berbentuk pil — bisa digeser di HP */}
-      <nav aria-label={t("nav.mainChannels")} className="border-t border-line/70">
+      <nav aria-label={t("nav.mainChannels")} className="border-t border-white/10">
         <ul ref={pillRow} className="swipe-row relative mx-auto max-w-[1200px] gap-2 px-4 py-2">
           {PILL_LINKS.map((l) => {
             const active = isActive(l.href);
@@ -167,9 +171,9 @@ export function SiteHeader() {
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-accent ${active ? "bg-surface-dark text-ink-on-dark shadow-sm" : "text-ink hover:bg-navy-soft"}`}
+                  className={`inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-turquoise ${active ? "bg-turquoise text-surface-dark shadow-sm" : "text-white/85 hover:bg-white/10"}`}
                 >
-                  <Icon className={`size-4 ${active ? "text-gold" : "text-muted"}`} aria-hidden="true" />
+                  <Icon className={`size-4 ${active ? "text-surface-dark" : "text-turquoise"}`} aria-hidden="true" />
                   {l.label}
                 </Link>
               </li>
@@ -226,8 +230,8 @@ export function BottomNav() {
   const accountHref = session ? "/pengaturan" : "/masuk";
   const items: { href: string; label: string; icon: LucideIcon }[] = [
     { href: "/", label: t("nav.home"), icon: House },
-    { href: "/jual-beli", label: t("nav.marketplace"), icon: Store },
-    { href: "/cari", label: t("common.search"), icon: Search },
+    { href: "/kanal/wisata", label: "Jelajah", icon: Compass },
+    { href: "/info-harian", label: t("nav.dailyInfo"), icon: CalendarDays },
     { href: accountHref, label: session ? t("nav.account") : t("nav.signIn"), icon: UserRound },
   ];
   const Item = ({ href, label, icon: Icon }: { href: string; label: string; icon: LucideIcon }) => {
@@ -237,9 +241,9 @@ export function BottomNav() {
         <Link
           href={href}
           aria-current={active ? "page" : undefined}
-          className={`relative flex flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-accent ${active ? "text-surface-dark" : "text-muted"}`}
+          className={`relative flex flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-accent ${active ? "text-accent" : "text-muted"}`}
         >
-          {active && <span aria-hidden="true" className="absolute -top-1.5 h-1 w-6 rounded-full bg-gold" />}
+          {active && <span aria-hidden="true" className="absolute -top-1.5 h-1 w-6 rounded-full bg-turquoise" />}
           <Icon className="size-5" aria-hidden="true" />
           {label}
         </Link>
@@ -253,12 +257,12 @@ export function BottomNav() {
         <Item {...items[1]} />
         <li className="flex-1">
           <Link
-            href="/ai"
-            aria-current={isActive("/ai") ? "page" : undefined}
-            aria-label={t("nav.ai")}
-            className="mx-auto -mt-7 flex size-14 items-center justify-center rounded-full border-4 border-canvas bg-gold text-surface-dark shadow-pop focus-visible:outline-2 focus-visible:outline-accent"
+            href="/cari"
+            aria-current={isActive("/cari") ? "page" : undefined}
+            aria-label={t("common.search")}
+            className="mx-auto -mt-7 flex size-14 items-center justify-center rounded-full border-4 border-canvas bg-turquoise text-surface-dark shadow-pop focus-visible:outline-2 focus-visible:outline-accent"
           >
-            <Bot className="size-7" aria-hidden="true" />
+            <Search className="size-7" aria-hidden="true" />
           </Link>
         </li>
         <Item {...items[2]} />
@@ -286,7 +290,7 @@ export function SiteFooter() {
             {t("footer.tagline")}
           </p>
           <p className="mt-3 text-sm text-muted-on-dark">{t("footer.location")}</p>
-          <p className="mt-5 text-xs font-bold uppercase tracking-widest text-gold">{t("footer.follow")}</p>
+          <p className="mt-5 text-xs font-bold uppercase tracking-widest text-turquoise">{t("footer.follow")}</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {SOCIAL_LINKS.map((l) => (
               <li key={l.href}>
@@ -304,7 +308,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <nav aria-label={t("nav.channels")}>
-          <p className="text-xs font-bold uppercase tracking-widest text-gold">{t("nav.channels")}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{t("nav.channels")}</p>
           <ul className="mt-3 flex flex-col gap-2 text-sm">
             {CHANNEL_LINKS.map((l) => (
               <li key={l.href}><Link href={l.href} className="text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent">{l.label}</Link></li>
@@ -316,10 +320,10 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label={t("nav.dailyInfo")}>
-          <p className="text-xs font-bold uppercase tracking-widest text-gold">{t("nav.dailyInfoItap")}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{t("nav.dailyInfoItap")}</p>
           <ul className="mt-3 flex flex-col gap-2 text-sm">
             <li><Link href="/info-harian" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.dailyInfo")}</Link></li>
-            <li><Link href="/ai" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.ai")}</Link></li>
+            <li><Link href="/cari" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.ai")}</Link></li>
             <li><Link href="/penerjemah" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.translator")}</Link></li>
             <li><Link href="/harga-pangan" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.foodPrices")}</Link></li>
             <li><Link href="/kurs" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.rates")}</Link></li>
@@ -330,7 +334,7 @@ export function SiteFooter() {
           </ul>
         </nav>
         <nav aria-label={t("nav.about")}>
-          <p className="text-xs font-bold uppercase tracking-widest text-gold">{t("nav.about")}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{t("nav.about")}</p>
           <ul className="mt-3 flex flex-col gap-2 text-sm">
             <li><Link href="/kontributor" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.becomeContributor")}</Link></li>
             <li><Link href="/redaksi" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.editorial")}</Link></li>

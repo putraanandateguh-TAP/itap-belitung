@@ -174,7 +174,7 @@ export function MusicPlayer() {
       }
       title={failed ? "Musik gagal dimuat — ketuk untuk mencoba lagi" : undefined}
       className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${
-        on ? "bg-accent text-on-accent hover:bg-accent-dark" : "text-ink hover:bg-surface"
+        on ? "bg-turquoise text-surface-dark hover:brightness-110" : "text-ink-on-dark hover:bg-white/10"
       } ${!mounted ? "opacity-60" : ""}`}
     >
       {on ? (

@@ -3,15 +3,17 @@
 // terbaru, daftar terpopuler bernomor, kartu info harian, baris kanal yang
 // bisa digeser, dan CTA navy-emas. Pola tata letak saja — tanpa logo,
 // gambar, ikon, teks, atau kode Satam. Data tetap dari sumber yang sama.
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight, BookOpen, Briefcase, ChevronRight, Clock3, CloudSun, Coins, DollarSign, LayoutGrid,
-  MoonStar, PenLine, ShoppingBasket, Siren, TrendingUp, type LucideIcon,
+  BarChart3, Landmark, MoonStar, Palmtree, PenLine, Route, Search, ShoppingBasket, Siren, Sunset, TrendingUp, UtensilsCrossed, Waves, type LucideIcon,
 } from "lucide-react";
 import { getFeaturedCached, getLatestCached, getPopularCached, getChannelTeasersCached, getDailyPricesCached, getMarketRatesCached, listJobsCached } from "@/lib/data";
 import { channelLabel } from "@/lib/labels";
 import { formatDateLoose, formatRupiah } from "@/lib/format";
 import { getDailySnapshotCached } from "@/lib/daily";
+import { getWaveCached, sunsetWIB } from "@/lib/sea-sun";
 import { formatUpdatedWIB, isCacheStale, parsePrayerPayload, parseWeatherPayload } from "@/lib/daily-parse";
 import type { Article, Channel } from "@/lib/types";
 import { getServerLang } from "@/lib/i18n-server";
@@ -109,6 +111,7 @@ export default async function HomePage() {
     listJobsCached(),
     getDailySnapshotCached("weather"),
     getDailySnapshotCached("prayer"),
+    getWaveCached(),
   ]);
   const val = <T,>(i: number, fallback: T): T =>
     settled[i].status === "fulfilled" ? (settled[i].value as T) : fallback;
@@ -120,6 +123,7 @@ export default async function HomePage() {
   const jobs = val<Awaited<ReturnType<typeof listJobsCached>>>(5, []);
   const weatherSnap = val<Awaited<ReturnType<typeof getDailySnapshotCached>>>(6, null);
   const prayerSnap = val<Awaited<ReturnType<typeof getDailySnapshotCached>>>(7, null);
+  const wave = val<Awaited<ReturnType<typeof getWaveCached>>>(8, null);
   const weather = weatherSnap ? parseWeatherPayload(weatherSnap.payload) : null;
   const prayer = prayerSnap ? parsePrayerPayload(prayerSnap.payload) : null;
   const weatherNow = weather?.days[0]?.items[0];
@@ -183,42 +187,57 @@ export default async function HomePage() {
           },
         ]}
       />
-      {/* Judul ringkas + chip cuaca */}
-      <section aria-labelledby="hero-title" className="flex flex-col gap-4">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-ink">{t(lang, "home.heroKicker")}</p>
-            <h1 id="hero-title" className="mt-1 text-[26px] font-bold leading-tight text-surface-dark md:text-[32px]">
-              {t(lang, "home.heroTitle")} <span className="text-accent">{t(lang, "home.heroTitleAccent")}</span>
-            </h1>
-            <p className="sr-only">{t(lang, "home.heroSub")}</p>
-          </div>
-          <Link
-            href="/info-harian/cuaca"
-            className="inline-flex items-center gap-3 self-start rounded-2xl border border-amber-200 bg-gold-soft px-4 py-2 shadow-sm hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent md:self-auto"
-          >
-            <CloudSun className="size-7 text-gold-ink" aria-hidden="true" />
-            <span className="text-sm text-gold-ink">
-              {weather && weatherNow ? (
-                <>
-                  <b className="text-lg text-ink">{weatherNow.temp !== null ? `${weatherNow.temp}°` : "—"}</b> {weatherNow.desc}
-                  <span className="block text-xs">BMKG · Tanjung Pandan</span>
-                </>
-              ) : (
-                <>
-                  <b className="text-ink">{t(lang, "home.weatherChip")}</b>
-                  <span className="block text-xs">BMKG · Tanjung Pandan</span>
-                </>
-              )}
-            </span>
-            <ChevronRight className="size-4 text-gold-ink" aria-hidden="true" />
-          </Link>
+      {/* Hero mockup 19 Des 2026: foto wisata Belitung + judul + pencarian */}
+      <section aria-labelledby="hero-title" className="rise-in relative overflow-hidden rounded-[28px] shadow-pop">
+        <Image src="/images/konten/pantai-tanjung-tinggi.webp" alt="Batu granit raksasa di Pantai Tanjung Tinggi, Belitung" width={1600} height={1000} sizes="(max-width: 768px) 100vw, 1200px" priority className="absolute inset-0 h-full w-full object-cover" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-surface-dark/90 via-surface-dark/55 to-transparent" />
+        <div className="relative px-5 py-10 text-ink-on-dark sm:px-8 md:py-16">
+          <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.3em] text-turquoise">Pulau Belitung <span aria-hidden="true" className="h-0.5 w-10 rounded bg-turquoise" /></p>
+          <h1 id="hero-title" className="mt-3 max-w-xl text-4xl font-extrabold leading-[1.05] md:text-5xl">
+            Kenali Belitung,<br /><span className="text-turquoise">lebih dekat.</span>
+          </h1>
+          <p className="mt-3 max-w-md text-base text-white/90">Satu pintu untuk cuaca, wisata, kuliner, cerita, dan informasi Pulau Belitung.</p>
+          <form action="/cari" method="get" role="search" className="mt-6 flex max-w-xl items-center gap-2 rounded-full bg-canvas p-1.5 shadow-pop">
+            <Search className="ml-3 size-5 shrink-0 text-muted" aria-hidden="true" />
+            <label htmlFor="hero-cari" className="sr-only">Cari apa saja tentang Belitung</label>
+            <input id="hero-cari" name="q" type="search" placeholder="Cari apa saja tentang Belitung..." className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted" />
+            <button type="submit" className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-turquoise px-5 text-sm font-bold text-surface-dark transition hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+              Jelajahi <ArrowRight className="size-4" aria-hidden="true" />
+            </button>
+          </form>
         </div>
+      </section>
 
-        {/* Ubin info cepat — bisa digeser di HP */}
-        <ul className="swipe-row -mx-4 gap-3 px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0" aria-label={t(lang, "home.quickInfo")}>
-          <QuickTile href="/info-harian/salat" icon={Clock3} tone="border-emerald-200 bg-emerald-50 text-emerald-700"
-            label={t(lang, "home.tileNextPrayer")} value={nextPrayer ? `${nextPrayer.label} ${nextPrayer.time}` : t(lang, "home.tileSeeSchedule")} />
+      {/* Informasi cepat: 4 kartu pastel, data asli */}
+      <section aria-label="Informasi cepat Belitung" className="rise-in">
+        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <li><Link href="/info-harian/cuaca" className="flex h-full items-center gap-3 rounded-3xl bg-turquoise-soft p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent">
+            <CloudSun className="size-9 shrink-0 text-accent" aria-hidden="true" />
+            <span><span className="block text-xs font-semibold text-muted">Cuaca · BMKG</span>
+            <span className="block text-2xl font-extrabold tabular-nums text-ink">{weatherNow?.temp != null ? `${weatherNow.temp}°C` : "—"}</span>
+            <span className="block text-xs text-muted">{weatherNow?.desc ?? "Lihat prakiraan"}</span></span>
+          </Link></li>
+          <li><Link href="/info-harian/cuaca" className="flex h-full items-center gap-3 rounded-3xl bg-navy-soft p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent">
+            <Waves className="size-9 shrink-0 text-accent" aria-hidden="true" />
+            <span><span className="block text-xs font-semibold text-muted">Gelombang laut</span>
+            <span className="block text-2xl font-extrabold tabular-nums text-ink">{wave ? `${wave.heightM.toLocaleString("id-ID")} m` : "—"}</span>
+            <span className="block text-xs text-muted">{wave ? `${wave.label} · Open-Meteo Marine` : "Data belum tersedia"}</span></span>
+          </Link></li>
+          <li><Link href="/info-harian/salat" className="flex h-full items-center gap-3 rounded-3xl bg-emerald-50 p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent">
+            <MoonStar className="size-9 shrink-0 text-emerald-700" aria-hidden="true" />
+            <span><span className="block text-xs font-semibold text-muted">Jadwal Salat berikutnya</span>
+            <span className="block text-2xl font-extrabold tabular-nums text-ink">{nextPrayer ? `${nextPrayer.label} ${nextPrayer.time}` : "—"}</span>
+            <span className="block text-xs text-muted">{prayer?.location ?? "Tanjung Pandan"}</span></span>
+          </Link></li>
+          <li><Link href="/info-harian/salat" className="flex h-full items-center gap-3 rounded-3xl bg-sand-soft p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent">
+            <Sunset className="size-9 shrink-0 text-gold-ink" aria-hidden="true" />
+            <span><span className="block text-xs font-semibold text-muted">Matahari Terbenam</span>
+            <span className="block text-2xl font-extrabold tabular-nums text-ink">{sunsetWIB()} <span className="text-sm font-bold">WIB</span></span>
+            <span className="block text-xs text-muted">Tanjung Pandan · perhitungan astronomi</span></span>
+          </Link></li>
+        </ul>
+        {/* Ubin pintas lain tetap ada, ringkas di bawah kartu utama */}
+        <ul className="swipe-row -mx-4 mt-3 gap-3 px-4 pb-1 md:mx-0 md:flex-wrap md:overflow-visible md:px-0" aria-label={t(lang, "home.quickInfo")}>
           {firstPrice && (
             <QuickTile href="/harga-pangan" icon={ShoppingBasket} tone="border-orange-200 bg-orange-50 text-orange-700"
               label={firstPrice.commodity} value={`${formatRupiah(firstPrice.price)}/${firstPrice.unit}`} />
@@ -231,6 +250,36 @@ export default async function HomePage() {
             label={t(lang, "home.tileEmergency")} value="110 · 113 · 118" />
           <QuickTile href="/info-harian" icon={LayoutGrid} tone="border-line bg-navy-soft text-surface-dark"
             label={t(lang, "home.tileMore")} value={t(lang, "home.tileAllInfo")} />
+        </ul>
+      </section>
+
+      {/* Jelajahi iTAP: kategori beridentitas visual */}
+      <section aria-labelledby="jelajahi-title" className="rise-in">
+        <div className="flex items-end justify-between gap-4">
+          <h2 id="jelajahi-title" className="flex items-center gap-3 text-2xl font-extrabold text-surface-dark">Jelajahi iTAP <span aria-hidden="true" className="h-0.5 w-10 rounded bg-turquoise" /></h2>
+          <p className="hidden text-sm text-muted md:block">Beragam layanan dan informasi Pulau Belitung dalam satu tempat.</p>
+        </div>
+        <ul className="mt-4 grid grid-cols-3 gap-3 lg:grid-cols-6">
+          {([
+            { href: "/info-harian/cuaca", label: "Cuaca & Gelombang", icon: CloudSun, img: "/images/konten/pantai-tanjung-pendam.webp", tone: "bg-turquoise-soft text-accent" },
+            { href: "/kanal/wisata", label: "Wisata", icon: Palmtree, img: "/images/konten/pantai-tanjung-kelayang.webp", tone: "bg-emerald-50 text-emerald-700" },
+            { href: "/kanal/kuliner", label: "Kuliner Lokal", icon: UtensilsCrossed, img: "/images/konten/mie-belitung.webp", tone: "bg-orange-50 text-orange-700" },
+            { href: "/kanal/sejarah", label: "Cerita Belitong", icon: Landmark, img: "/images/konten/pulau-lengkuas.webp", tone: "bg-rose-50 text-rose-700" },
+            { href: "/info-harian/transport", label: "Rencana Trip", icon: Route, img: "/images/konten/pantai-serdang-pantai-burung-mandi.webp", tone: "bg-violet-50 text-violet-700" },
+            { href: "/kurs", label: "Data Belitung", icon: BarChart3, img: "/images/konten/geopark-belitong.webp", tone: "bg-blue-50 text-blue-700" },
+          ] as const).map((c) => (
+            <li key={c.href + c.label}>
+              <Link href={c.href} className="group relative block overflow-hidden rounded-3xl shadow-sm transition hover:shadow-card focus-visible:outline-2 focus-visible:outline-accent">
+                <Image src={c.img} alt="" width={480} height={360} sizes="(max-width: 1024px) 33vw, 200px" className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105 lg:aspect-[3/4]" />
+                <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-surface-dark/85 via-transparent to-transparent" />
+                <span className={`absolute left-2.5 top-2.5 flex size-8 items-center justify-center rounded-full ${c.tone}`}><c.icon className="size-4" aria-hidden="true" /></span>
+                <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 p-3 text-sm font-bold leading-tight text-ink-on-dark">
+                  {c.label}
+                  <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-canvas text-surface-dark"><ArrowRight className="size-3.5" /></span>
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 

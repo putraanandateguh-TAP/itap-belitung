@@ -14,6 +14,7 @@ import { SellerTrustBox } from "@/components/seller-trust";
 import { ListingActions } from "./actions";
 import { getServerLang } from "@/lib/i18n-server";
 import { t, LISTING_CATEGORY_NAMES_EN } from "@/lib/i18n";
+import { OfficialIcon } from "@/components/official-links";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -99,9 +100,9 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
                 href={`https://maps.google.com/?q=${listing.location_lat},${listing.location_lng}`}
                 target="_blank"
                 rel="noreferrer"
-                className="font-semibold text-accent underline focus-visible:outline-2 focus-visible:outline-accent"
+                className="inline-flex items-center gap-1.5 align-middle font-semibold text-accent underline focus-visible:outline-2 focus-visible:outline-accent"
               >
-                {t(lang, "market.viewSellerMap")}
+                <OfficialIcon href="https://maps.google.com" label="Google Maps" size={22} /> {t(lang, "market.viewSellerMap")}
               </a>
             </p>
           )}

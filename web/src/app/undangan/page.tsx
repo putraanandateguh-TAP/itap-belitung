@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import { ButtonLink, EmptyState } from "@/components/ui";
 import { WA_NUMBER } from "@/lib/seed-data";
+import { OfficialIcon } from "@/components/official-links";
 
 export const metadata: Metadata = {
   title: "Undangan Digital",
@@ -22,7 +23,7 @@ export default function UndanganPage() {
         desc="Halaman dan tautan undangan versi lama sudah tidak aktif. Kalau kamu tamu yang membuka tautan undangan, silakan minta tautan terbaru ke pengirimnya. Mau pesan undangan digital? Hubungi iTAP lewat WhatsApp."
         action={
           <div className="flex flex-wrap justify-center gap-3">
-            <ButtonLink href={wa}>Tanya lewat WhatsApp</ButtonLink>
+            <ButtonLink href={wa}><OfficialIcon href="https://www.whatsapp.com" label="WhatsApp" size={24} /> Tanya lewat WhatsApp</ButtonLink>
             <ButtonLink href="/" variant="secondary">Ke beranda</ButtonLink>
           </div>
         }

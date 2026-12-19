@@ -10,7 +10,7 @@ import { getJobsUpdatedAt, listJobs } from "@/lib/data";
 import { formatDateLoose, formatDateWIB } from "@/lib/format";
 import { JOB_REGIONS } from "@/lib/jobs-json";
 import { Button, EmptyState } from "@/components/ui";
-import { OfficialLinks } from "@/components/official-links";
+import { OfficialIcon, OfficialLinks } from "@/components/official-links";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 
@@ -84,9 +84,9 @@ export default async function LowonganPage({
                 href={j.source_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-1 inline-flex h-10 items-center justify-center gap-2 rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
+                className="mt-1 inline-flex h-11 items-center justify-center gap-2 rounded-md bg-accent px-3 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent"
               >
-                {t(lang, "jobs.applyIn", { source: j.source })} <ExternalLink className="size-4" aria-hidden="true" />
+                <OfficialIcon href={j.source_url} label={j.source} size={24} /> {t(lang, "jobs.applyIn", { source: j.source })} <ExternalLink className="size-4" aria-hidden="true" />
               </a>
             </li>
           ))}

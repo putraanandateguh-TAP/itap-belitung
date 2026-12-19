@@ -7,6 +7,7 @@ import { Clock, MapPin } from "lucide-react";
 import { getKedai } from "@/lib/data";
 import { formatRupiah } from "@/lib/format";
 import { Badge } from "@/components/ui";
+import { OfficialIcon } from "@/components/official-links";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { siteUrl } from "@/lib/site-url";
@@ -91,14 +92,14 @@ export default async function KedaiPage() {
             <Clock className="size-4" aria-hidden="true" /> {kedai.hours}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={kedai.maps_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-md bg-surface-dark px-4 text-sm font-semibold text-ink-on-dark hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent">
-              {t(lang, "kedai.route")}
+            <a href={kedai.maps_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-md bg-surface-dark px-3 text-sm font-semibold text-ink-on-dark hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent">
+              <OfficialIcon href="https://maps.google.com" label="Google Maps" size={24} /> {t(lang, "kedai.route")}
             </a>
-            <a href={kedai.grabfood_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-md bg-success px-4 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent">
-              {t(lang, "kedai.orderGrab")}
+            <a href={kedai.grabfood_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-md bg-success px-3 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent">
+              <OfficialIcon href="https://www.grab.com" label="GrabFood" size={24} /> {t(lang, "kedai.orderGrab")}
             </a>
-            <a href={kedai.gofood_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-10 items-center rounded-md bg-danger px-4 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent">
-              {t(lang, "kedai.orderGo")}
+            <a href={kedai.gofood_url} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-md bg-danger px-3 text-sm font-semibold text-on-accent hover:opacity-90 focus-visible:outline-2 focus-visible:outline-accent">
+              <OfficialIcon href="https://gofood.co.id" label="GoFood" size={24} /> {t(lang, "kedai.orderGo")}
             </a>
           </div>
         </div>

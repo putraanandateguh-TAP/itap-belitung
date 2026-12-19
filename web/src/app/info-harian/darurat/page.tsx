@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 function numberIcon(name: string): LucideIcon {
   const n = name.toLowerCase();
   if (n.includes("polri")) return ShieldAlert;
-  if (n.includes("ambulans") || n.includes("puskesmas")) return Ambulance;
+  if (n.includes("ambulans") || n.includes("puskesmas") || n.includes("psc")) return Ambulance;
+  if (n.includes("pdam")) return Waves;
   if (n.includes("pemadam")) return Flame;
   if (n.includes("basarnas") || n.includes("sar")) return Waves;
   if (n.includes("bnpb") || n.includes("bpbd")) return Siren;
@@ -98,10 +99,12 @@ export default function NomorPentingPage() {
 
       <footer className="rounded-lg border border-line bg-surface p-4 text-sm text-muted">
         <p>
-          <strong className="text-ink">Yang belum terverifikasi:</strong> per {NUMBERS_VERIFIED_AT} belum ditemukan nomor resmi
-          BPBD &amp; Damkar Kab. Belitung, Damkar Belitung Timur, IGD RSUD dr. H. Marsidi Judono dan RSUD Muhammad Zein,
-          PDAM kedua kabupaten, Dishub, KSOP Tanjung Pandan, dan UPP Manggar di situs resmi instansinya, dan belum ada
-          bukti resmi nomor 112 sudah aktif di kedua kabupaten. iTAP tidak menampilkan nomor dari blog/aggregator.
+          <strong className="text-ink">Yang tetap belum terverifikasi:</strong> per {NUMBERS_VERIFIED_AT} belum ditemukan nomor resmi
+          Damkar &amp; BPBD Kab. Belitung, Damkar Belitung Timur, IGD RSUD dr. H. Marsidi Judono dan RSUD Muhammad Zein,
+          nomor Dishub, serta nomor KSOP Tanjung Pandan dan UPP Manggar (tautan kanal resmi MaritimHUB Kemenhub dan situs
+          kedua RSUD ada di Pelayanan Publik), dan belum ada bukti resmi nomor 112 sudah aktif di kedua kabupaten.
+          PSC 119 lokal Belitung, telepon kantor PDAM kedua kabupaten (Direktori BPS 2025, bukan hotline), dan
+          DPMPTSP Beltim sudah terisi di atas. iTAP tidak menampilkan nomor dari blog/aggregator.
           Bila instansi terkait menerbitkan nomor resminya, halaman ini akan diperbarui. Lihat juga{" "}
           <Link href="/pelayanan-publik" className="font-semibold text-accent hover:underline">Pelayanan Publik kedua kabupaten</Link>{" "}
           (termasuk pengaduan resmi{" "}

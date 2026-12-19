@@ -146,7 +146,7 @@ export default async function KecamatanPage({
                       <div className="min-w-0">
                         <dt className="sr-only">Budaya</dt>
                         <dd className={d.budaya ? "text-ink" : "text-muted"}>{d.budaya ?? BELUM}</dd>
-                        <dd><Link href="/jelajah/cerita-belitong" className="text-xs font-semibold text-accent hover:underline">Cerita Belitong</Link></dd>
+                        <dd><Link href="/direktori?kategori=budaya" className="text-xs font-semibold text-accent hover:underline">Direktori situs &amp; budaya</Link></dd>
                       </div>
                     </div>
                   </dl>
@@ -169,7 +169,7 @@ export default async function KecamatanPage({
         <ul className="mt-3 flex flex-wrap gap-2">
           {KECAMATAN_SOURCES.map((s) => (
             <li key={s.href}>
-              <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent focus-visible:outline-2 focus-visible:outline-accent">
                 <OfficialIcon href={s.href} label={s.label} />
                 {s.label}
               </a>

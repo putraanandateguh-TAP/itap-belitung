@@ -30,6 +30,11 @@ const SDI_BELTIM: OfficialLink = { href: "https://sdi.beltim.go.id/", label: "Sa
 const DINDIK_BELTIM: OfficialLink = { href: "https://dindik.beltim.go.id/", label: "Dinas Pendidikan Kab. Belitung Timur" };
 const PPID_BELITUNG: OfficialLink = { href: "https://ppid.belitung.go.id/page?slug=daftar-informasi-publik", label: "PPID Kab. Belitung" };
 const PPID_BELTIM: OfficialLink = { href: "https://beltim.go.id/ppid/dip-utama", label: "PPID Kab. Belitung Timur" };
+// Tautan panduan Dispar Kab. Belitung (terverifikasi 19 Des 2026):
+const DISPAR_MAKAN_BEDULANG: OfficialLink = { href: "https://dispar.belitung.go.id/", label: "Makan Bedulang (Dispar Belitung)" };
+const DISPAR_TANJUNG_PENDAM: OfficialLink = { href: "https://dispar.belitung.go.id/pantai-tanjung-pendam/", label: "Pantai Tanjung Pendam 08.00–23.00, tiket Rp3.000 (Dispar Belitung)" };
+const DISPAR_BATU_MENTAS: OfficialLink = { href: "https://dispar.belitung.go.id/", label: "Batu Mentas (Dispar Belitung)" };
+const DISPAR_KULINER_KHAS: OfficialLink = { href: "https://dispar.belitung.go.id/", label: "Kuliner khas Belitung (Dispar Belitung)" };
 
 export const CHANNEL_GUIDES: Partial<Record<Channel, ChannelGuide>> = {
   wisata: {
@@ -64,9 +69,10 @@ export const CHANNEL_GUIDES: Partial<Record<Channel, ChannelGuide>> = {
       "Bawa uang tunai untuk perahu, parkir, dan warung kecil; sinyal dan pembayaran nontunai tidak selalu tersedia di pulau kecil.",
       "Jaga kebersihan pantai dan jangan memanjat granit yang licin; beberapa geosite adalah kawasan lindung Geopark.",
       "Untuk rombongan dan kunjungan resmi, hubungi Dinas Pariwisata Kab. Belitung atau Pemkab Belitung Timur lewat link resmi di bawah.",
+      "Jam/tiket resmi Dispar Belitung (dicek 19 Des 2026): Pantai Tanjung Pendam 08.00–23.00 WIB tiket Rp3.000; Museum Tanjung Pandan 08.00–16.00 WIB. Batu Mentas di Badau juga dipandu halaman Dispar — cek link resmi di bawah sebelum berangkat.",
     ],
-    dinas: [DISPAR_BELITUNG, GEOPARK, PEMKAB_BELTIM, DISPARBUDKEPORA],
-    sources: [DISPAR_BELITUNG, GEOPARK, PEMKAB_BELITUNG, PEMKAB_BELTIM],
+    dinas: [DISPAR_BELITUNG, DISPAR_TANJUNG_PENDAM, MUSEUM, DISPAR_BATU_MENTAS, GEOPARK, PEMKAB_BELTIM, DISPARBUDKEPORA],
+    sources: [DISPAR_BELITUNG, DISPAR_TANJUNG_PENDAM, MUSEUM, DISPAR_BATU_MENTAS, GEOPARK, PEMKAB_BELITUNG, PEMKAB_BELTIM],
   },
   kuliner: {
     intro: [
@@ -93,8 +99,8 @@ export const CHANNEL_GUIDES: Partial<Record<Channel, ChannelGuide>> = {
       "Beli oleh-oleh dari produsen lokal berlabel jelas; periksa tanggal kedaluwarsa dan izin edar PIRT/BPOM pada kemasan.",
       "Warung kopi Manggar paling hidup pagi dan malam; datanglah untuk ngobrol, bukan sekadar minum kopi.",
     ],
-    dinas: [DATA_UMKM_BELITUNG, DATA_UMKM_BELTIM, PEMKAB_BELITUNG, PEMKAB_BELTIM],
-    sources: [DATA_UMKM_BELITUNG, DATA_UMKM_BELTIM, DISPAR_BELITUNG],
+    dinas: [DISPAR_KULINER_KHAS, DISPAR_MAKAN_BEDULANG, DATA_UMKM_BELITUNG, DATA_UMKM_BELTIM, PEMKAB_BELITUNG, PEMKAB_BELTIM],
+    sources: [DISPAR_KULINER_KHAS, DISPAR_MAKAN_BEDULANG, DATA_UMKM_BELITUNG, DATA_UMKM_BELTIM, DISPAR_BELITUNG],
   },
   sejarah: {
     intro: [
@@ -150,7 +156,7 @@ export const CHANNEL_GUIDES: Partial<Record<Channel, ChannelGuide>> = {
       "Dukung seniman dan sanggar lokal dengan mengundang pertunjukan resmi, bukan sekadar menonton gratis.",
       "Konfirmasi jadwal festival ke dinas/portal pemkab; tanggal di media sosial sering berubah.",
     ],
-    dinas: [DISPAR_BELITUNG, PEMKAB_BELTIM, DISPARBUDKEPORA, DINDIK_BELTIM],
+    dinas: [DISPAR_MAKAN_BEDULANG, DISPAR_BELITUNG, PEMKAB_BELTIM, DISPARBUDKEPORA, DINDIK_BELTIM],
     sources: [GEOPARK, PEMKAB_BELITUNG, PEMKAB_BELTIM, DISPARBUDKEPORA],
   },
   legenda: {

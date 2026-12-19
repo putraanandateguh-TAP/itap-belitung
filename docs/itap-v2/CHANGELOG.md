@@ -4,6 +4,36 @@ Format: commit terstruktur di atas fondasi `9cec2bf` (head PR #64, mockup
 navy–turquoise–pasir 19 Des 2026). Branch ini **belum merge** dan **belum
 deploy production**; menunggu review pemilik.
 
+## Pengisian kekosongan data terverifikasi — 19 Desember 2026
+
+Riset terverifikasi 19 Des 2026 dimasukkan persis berlabel sumber+tahun,
+tanpa karangan. Belum merge/deploy. Desktop tidak diubah, musik utuh.
+
+- **Data per desa** (`web/src/lib/kecamatan-data.ts`): 26 sel Tier A
+  terisi — wisata 62→67/88 (Kota/Gedung Nasional, Padang/Kolong Kero,
+  Gantung/Danau Nujau, Dendang rencana sawah apung berlabel RENCANA,
+  Aik Madu potensi madu HKm berlabel POTENSI), komoditi 50→61/88,
+  budaya 45→55/88.
+- **Direktori** (`web/src/lib/directory-data.ts`): 52→90 entri; kategori
+  baru Situs & Budaya (ikon Drama) 10 entri, wisata +14→24, tambang
+  heritage +5→10, kebun +5→9, UMKM +4→13, geosite tetap 24. Tiap entri
+  alamat+kecamatan+Google Maps query nama resmi+sumber.
+- **Nomor penting/pelayanan**: PSC 119 lokal Belitung 0817-4119-119
+  siaga 24 jam (versi 12 digit typo tidak dipakai); PDAM Belitung
+  (0719) 21073 + PDAM Beltim (0719) 82079 berlabel telepon kantor
+  Direktori BPS 2025 bukan hotline; DPMPTSP Beltim 0878-9990-0666
+  (kop SK beltim.go.id); jam PPID Beltim Sen–Jum 08.00–16.00; jam
+  BKPSDM Beltim per-unit (tidak digeneralisasi); tautan kanal resmi
+  KSOP Tanjung Pandan + UPP Manggar via MaritimHUB Kemenhub dan situs
+  RSUD Marsidi Judono + RSUD Muhammad Zein tanpa nomor karangan;
+  panduan kanal + tautan Dispar (Makan Bedulang, Tanjung Pendam
+  08.00–23.00 tiket Rp3.000, Museum Tanjung Pandan 08.00–16.00, Batu
+  Mentas, kuliner khas). Layanan publik 35→41.
+- **Tetap kosong berlabel**: Damkar/BPBD Belitung, Damkar Beltim, IGD
+  RSUD, nomor Dishub, CCTV Beltim (hanya SPBU internal), jam/alamat
+  Samsat Manggar, jam dinas umum — belum terverifikasi sumber resmi.
+  BPBD Beltim 0878-6977-5023 tetap berlabel kebakaran lahan 24 jam.
+
 ## Kelompok terpadu Jelajahi iTAP + Data Belitung per kecamatan — 19 Desember 2026
 
 Perintah Teguh: hal berkaitan dikelompokkan satu tab terpadu; Data

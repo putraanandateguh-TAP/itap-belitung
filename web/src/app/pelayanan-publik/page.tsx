@@ -140,10 +140,13 @@ export default function PelayananPublikPage() {
 
       <footer className="rounded-lg border border-line bg-surface p-4 text-sm text-muted">
         <p>
-          <strong className="text-ink">Yang belum terverifikasi:</strong> jam layanan sebagian besar dinas tidak
-          dipublikasikan di situs resminya; Samsat Manggar, subdomain Disdukcapil/Disbudpar/Dishub/BPBD/BPKPD
-          Belitung Timur, serta alamat/jam/nomor beberapa dinas belum ditemukan di sumber resmi per {SERVICES_VERIFIED_AT},
-          jadi tidak dikarang di sini. SIPPN Belitung Timur saat dicek mencatat 0 layanan terbit.
+          <strong className="text-ink">Yang tetap belum terverifikasi:</strong> jam layanan umum sebagian besar dinas tidak
+          dipublikasikan di situs resminya (jam PPID Beltim Senin–Jumat 08.00–16.00 WIB dan jam BKPSDM Beltim
+          per-unit sudah dicantumkan apa adanya, tidak digeneralisasi); jam/alamat Samsat Manggar, nomor
+          Damkar/BPBD Belitung, Damkar Beltim, IGD RSUD, dan nomor Dishub belum ditemukan di sumber resmi
+          per {SERVICES_VERIFIED_AT}, jadi tidak dikarang di sini. KSOP Tanjung Pandan dan UPP Manggar
+          diarahkan ke kanal resmi MaritimHUB Kemenhub tanpa nomor karangan. SIPPN Belitung Timur saat
+          dicek mencatat 0 layanan terbit.
           Untuk kepastian, hubungi dinas terkait lewat portal pemkab masing-masing.
         </p>
       </footer>

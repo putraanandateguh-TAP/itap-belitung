@@ -2,14 +2,15 @@
 // tertulis di sumber resmi (dicek 19 Des 2026). Nomor yang hanya muncul di
 // blog/aggregator/dokumen lama TIDAK ditampilkan di sini.
 //
-// Celah yang belum terverifikasi dari sumber resmi per 19 Des 2026 (jangan
-// diisi karangan): BPBD & Damkar Kab. Belitung, Damkar Beltim, IGD/telepon
-// RSUD Marsidi Judono & RSUD Muhammad Zein, PDAM kedua kabupaten, Dishub
-// kedua kabupaten, KSOP Tanjung Pandan, UPP Manggar, Polres lokal, dan
-// status aktivasi 112 di kedua kabupaten. Nomor lokal PSC 119 Belitung
-// tidak ditampilkan karena halaman resmi Pemkab menulis dua versi digit
-// yang berbeda (0817-4119-119 vs 081741191119) — menunggu konfirmasi
-// Dinkes/Pemkab; jalur amannya nomor nasional 119.
+// Terisi 19 Des 2026: PSC 119 lokal Belitung 0817-4119-119 siaga 24 jam
+// (portal.belitung.go.id + setda.belitung.go.id; versi 12 digit adalah
+// typo, tidak dipakai), PDAM kedua kabupaten (telepon kantor Direktori
+// BPS 2025, bukan hotline), DPMPTSP Beltim (kop SK beltim.go.id).
+// Tetap kosong berlabel (belum terverifikasi, jangan dikarang): Damkar &
+// BPBD Kab. Belitung, Damkar Beltim, IGD RSUD kedua kabupaten, nomor
+// Dishub, nomor KSOP Tanjung Pandan/UPP Manggar (tautan kanal resmi
+// MaritimHUB Kemenhub ada di Pelayanan Publik), Polres lokal, status
+// aktivasi 112. Nomor petunjuk non-resmi tidak ditampilkan.
 
 export type ImportantNumber = {
   name: string;
@@ -130,8 +131,24 @@ export const IMPORTANT_NUMBER_GROUPS: NumberGroup[] = [
   {
     id: "belitung",
     title: "Kabupaten Belitung (Tanjungpandan)",
-    desc: "Nomor lokal Kabupaten Belitung yang terverifikasi dari sumber resmi. Nomor BPBD, Damkar, IGD RSUD, PDAM, Dishub, dan KSOP setempat belum ditemukan di sumber resmi — gunakan nomor nasional di atas untuk keadaan darurat.",
+    desc: "Nomor lokal Kabupaten Belitung yang terverifikasi dari sumber resmi, termasuk PSC 119 lokal siaga 24 jam dan telepon kantor PDAM. Nomor BPBD, Damkar, IGD RSUD, Dishub, dan KSOP setempat belum ditemukan di sumber resmi — gunakan nomor nasional/PSC 119 untuk keadaan darurat.",
     numbers: [
+      {
+        name: "PSC 119 Kabupaten Belitung — ambulans/gawat darurat lokal",
+        number: "0817-4119-119",
+        tel: "+628174119119",
+        note: "Public Safety Center (PSC) 119 lokal Kabupaten Belitung, siaga 24 jam. Versi 12 digit yang beredar adalah typo — pakai nomor 11 digit ini atau nomor nasional 119.",
+        sourceLabel: "Portal Pemkab Belitung + Setda Belitung",
+        sourceUrl: "https://portal.belitung.go.id",
+      },
+      {
+        name: "PDAM Kabupaten Belitung — telepon kantor",
+        number: "(0719) 21073",
+        tel: "+6271921073",
+        note: "Telepon kantor PDAM Kab. Belitung, Jl. Depati Rahat No. 12, Tanjungpandan. Label: Direktori BPS 2025 — ini telepon kantor jam kerja, BUKAN hotline 24 jam.",
+        sourceLabel: "Direktori BPS 2025",
+        sourceUrl: "https://belitungkab.bps.go.id",
+      },
       {
         name: "RSUD dr. H. Marsidi Judono — Unit Layanan Pengaduan (WhatsApp)",
         number: "0877-3524-5888",
@@ -162,7 +179,7 @@ export const IMPORTANT_NUMBER_GROUPS: NumberGroup[] = [
   {
     id: "belitung-timur",
     title: "Kabupaten Belitung Timur (Manggar)",
-    desc: "Nomor lokal Kabupaten Belitung Timur yang terverifikasi dari sumber resmi. Nomor Damkar, IGD RSUD Muhammad Zein, PDAM, dan PSC 119 Beltim belum ditemukan di sumber resmi — gunakan nomor nasional di atas untuk keadaan darurat.",
+    desc: "Nomor lokal Kabupaten Belitung Timur yang terverifikasi dari sumber resmi, termasuk BPBD kebakaran lahan 24 jam, telepon kantor PDAM, dan DPMPTSP. Nomor Damkar, IGD RSUD Muhammad Zein, dan PSC 119 Beltim belum ditemukan di sumber resmi — gunakan nomor nasional di atas untuk keadaan darurat.",
     numbers: [
       {
         name: "BPBD Kabupaten Belitung Timur — darurat kebakaran lahan 24 jam",
@@ -171,6 +188,22 @@ export const IMPORTANT_NUMBER_GROUPS: NumberGroup[] = [
         note: "Laporan darurat kebakaran hutan dan lahan (karhutla), disediakan 24 jam menurut Pemkab Beltim.",
         sourceLabel: "Pemkab Belitung Timur (Lawang Beltim)",
         sourceUrl: "https://beltim.go.id/news/2026-kasus-karhutla-beltim-tertinggi-i3I02",
+      },
+      {
+        name: "PDAM Kabupaten Belitung Timur — telepon kantor",
+        number: "(0719) 82079",
+        tel: "+6271982079",
+        note: "Telepon kantor PDAM Kab. Belitung Timur, Jl. Jend. Sudirman, Manggar. Label: Direktori BPS 2025 — ini telepon kantor jam kerja, BUKAN hotline 24 jam.",
+        sourceLabel: "Direktori BPS 2025",
+        sourceUrl: "https://belitungtimurkab.bps.go.id",
+      },
+      {
+        name: "DPMPTSP Kabupaten Belitung Timur — perizinan",
+        number: "0878-9990-0666",
+        tel: "+6287899900666",
+        note: "Nomor layanan DPMPTSP Beltim (perizinan satu pintu/OSS) dari kop surat keputusan resmi di beltim.go.id.",
+        sourceLabel: "Kop SK resmi di beltim.go.id",
+        sourceUrl: "https://beltim.go.id/",
       },
       {
         name: "UPT Puskesmas Manggar",

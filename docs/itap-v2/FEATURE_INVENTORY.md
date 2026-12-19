@@ -96,8 +96,8 @@ berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
 | Fitur | Status | Bukti | Catatan |
 |---|---|---|---|
 | Nomor Penting Belitung + Beltim | ADA-web | `/info-harian/darurat` + alias `/nomor-penting`, data `web/src/lib/important-numbers.ts` | Hanya nomor terverifikasi sumber resmi; celah dicatat di halaman |
-| Direktori Lokasi | ADA-web | `/direktori`, 52 entri `web/src/lib/directory-data.ts` | UMKM/geosite/wisata/tambang terverifikasi/kebun, 12 kecamatan, Maps + sumber |
-| Pelayanan Publik | ADA-web | `/pelayanan-publik`, 35 layanan `web/src/lib/public-services.ts` | Capil/perizinan-NIB/UMKM/wisata/kesehatan/pajak kedua kabupaten |
+| Direktori Lokasi | ADA-web | `/direktori`, 52→90 entri `web/src/lib/directory-data.ts` (19 Des 2026) | UMKM 9→13/geosite 24/wisata 10→24/situs & budaya 0→10/tambang terverifikasi 5→10/kebun 4→9, 12 kecamatan, Maps + sumber |
+| Pelayanan Publik | ADA-web | `/pelayanan-publik`, 35→41 layanan `web/src/lib/public-services.ts` (19 Des 2026) | Capil/perizinan-NIB/UMKM/wisata/kesehatan/pajak kedua kabupaten + PSC 119 Belitung, PDAM kedua kabupaten, KSOP/UPP MaritimHUB, BKPSDM Beltim |
 | Panduan kanal + link dinas | ADA-web | `web/src/lib/channel-guides.ts` di `/kanal/[channel]` + artikel | Budaya/sejarah/wisata/kuliner/legenda detail bersumber |
 
 ## Kelompok terpadu + Data Belitung per kecamatan (19 Des 2026)
@@ -110,4 +110,6 @@ berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
   di hub Cuaca & Info Harian, bukan Data Belitung.
 - `/data-belitung/kecamatan`: 12 kecamatan, 88 desa/kelurahan,
   penduduk/wisata/komoditi/budaya per desa berlabel sumber resmi;
-  belum terverifikasi ditandai per kolom.
+  belum terverifikasi ditandai per kolom. Pengisian Tier A 19 Des 2026
+  (26 sel): wisata 62→67/88 (termasuk 1 rencana + 1 potensi berlabel),
+  komoditi 50→61/88, budaya 45→55/88.

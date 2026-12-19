@@ -4,7 +4,7 @@
 // data terverifikasi, alamat + link Google Maps + sumber tiap entri.
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink, Gem, Landmark, MapPin, Mountain, Pickaxe, Sprout, Store, type LucideIcon } from "lucide-react";
+import { Drama, ExternalLink, Gem, Landmark, MapPin, Mountain, Pickaxe, Sprout, Store, type LucideIcon } from "lucide-react";
 import {
   DIRECTORY_CATEGORIES,
   DIRECTORY_ENTRIES,
@@ -18,7 +18,7 @@ import { EmptyState } from "@/components/ui";
 export const metadata: Metadata = {
   alternates: { canonical: "/direktori" },
   title: "Direktori Lokasi Belitung & Belitung Timur",
-  description: "Direktori lokasi Kepulauan Belitung: UMKM, geosite Geopark, wisata, tambang timah terverifikasi, dan kebun/agrowisata — alamat, link Google Maps, dan sumber resmi tiap entri, per kabupaten dan kecamatan.",
+  description: "Direktori lokasi Kepulauan Belitung: UMKM, geosite Geopark, wisata, situs & budaya, tambang timah terverifikasi, dan kebun/agrowisata — alamat, link Google Maps, dan sumber resmi tiap entri, per kabupaten dan kecamatan.",
   openGraph: { title: "Direktori Lokasi Belitung · iTAP Belitung", description: "UMKM, geosite, wisata, tambang timah terverifikasi, kebun — alamat + Google Maps + sumber resmi.", url: "/direktori" },
 };
 
@@ -28,6 +28,7 @@ const CATEGORY_ICONS: Record<DirectoryCategory, LucideIcon> = {
   umkm: Store,
   tambang: Pickaxe,
   kebun: Sprout,
+  budaya: Drama,
 };
 
 export default async function DirektoriPage({
@@ -59,9 +60,11 @@ export default async function DirektoriPage({
   const groups = KECAMATAN_COVERAGE.flatMap(({ kabupaten: kab, kecamatan: kecs }) =>
     kecs
       .map((kec) => ({
-        kab,
+        kab: kab.replace(/^Kabupaten /, ""),
         kec,
-        items: entries.filter((e) => e.kabupaten === kab && e.kecamatan === kec),
+        items: entries.filter(
+          (e) => e.kabupaten === kab.replace(/^Kabupaten /, "") && e.kecamatan === kec,
+        ),
       }))
       .filter((g) => g.items.length > 0),
   );
@@ -75,7 +78,7 @@ export default async function DirektoriPage({
           <MapPin className="size-7 text-accent" aria-hidden="true" /> Direktori Lokasi Kepulauan Belitung
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-muted">
-          UMKM, geosite &amp; geopark, wisata, tambang timah terverifikasi, dan kebun/agrowisata di
+          UMKM, geosite &amp; geopark, wisata, situs &amp; budaya, tambang timah terverifikasi, dan kebun/agrowisata di
           Kabupaten Belitung (Tanjungpandan, Sijuk, Badau, Membalong, Selat Nasik) dan Kabupaten
           Belitung Timur (Manggar, Gantung, Dendang, Kelapa Kampit, Damar, Simpang Pesak,
           Simpang Renggiang), termasuk pulau-pulaunya. {DIRECTORY_ENTRIES.length} entri terverifikasi
@@ -124,14 +127,14 @@ export default async function DirektoriPage({
         [...groups, ...(unlocated.length ? [{ kab: "Lokasi belum terverifikasi", kec: "Konfirmasi ke pengelola", items: unlocated }] : [])].map((g) => (
           <section key={g.kab + g.kec} aria-labelledby={`dir-${g.kab}-${g.kec}`.replace(/\s+/g, "-")}>
             <h2 id={`dir-${g.kab}-${g.kec}`.replace(/\s+/g, "-")} className="text-lg font-bold text-ink">
-              {g.kec} <span className="text-sm font-medium text-muted">· Kab. {g.kab} ({g.items.length})</span>
+              {g.kec} <span className="text-sm font-medium text-muted">· {g.kab === "Lokasi belum terverifikasi" ? g.kab : `Kab. ${g.kab}`} ({g.items.length})</span>
             </h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {g.items.map((e) => (
                 <li key={e.category + e.name} className="flex flex-col gap-2 rounded-lg border border-line bg-canvas p-4 shadow-card">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="text-base font-semibold text-ink">{e.name}</span>
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-surface px-2 py-0.5 text-2xs font-bold uppercase tracking-wide text-accent">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <span className="min-w-0 text-base font-semibold text-ink">{e.name}</span>
+                    <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-surface px-2 py-0.5 text-2xs font-bold uppercase tracking-wide text-accent">
                       {(() => { const Icon = e.category === "geosite" ? Gem : CATEGORY_ICONS[e.category]; return <Icon className="size-3.5" aria-hidden="true" />; })()}
                       {DIRECTORY_CATEGORIES.find((c) => c.id === e.category)?.label}
                     </span>
@@ -172,7 +175,8 @@ export default async function DirektoriPage({
         <p>
           <strong className="text-ink">Kelengkapan per daerah:</strong> seluruh 12 kecamatan kedua kabupaten
           terwakili entri terverifikasi, tetapi kedalamannya tidak merata — Sijuk dan Tanjungpandan paling
-          banyak (geosite/wisata), sedangkan Selat Nasik, Simpang Pesak, dan Dendang baru satu entri.
+          banyak (geosite/wisata), sedangkan Dendang masih paling sedikit. Kategori Situs &amp; Budaya
+          berisi masjid/kelenteng tua, museum, makam kuno, dan desa budaya terverifikasi.
           UMKM berbukti resmi masih sedikit karena direktori UMKM wisatawan Pemkab Belitung masih disiapkan
           per Desember 2026. Tambang hanya unit/heritage resmi PT Timah — area operasi bukan tempat wisata
           bebas dan lubang bekas tambang berbahaya, jangan masuk tanpa izin/pemandu pengelola.

@@ -686,9 +686,53 @@ for (const row of BELTIM_DETAIL) {
   if (row.budaya) desa.budaya = row.budaya;
 }
 
+
+// Pengisian kekosongan Tier A (riset terverifikasi 19 Des 2026): 26 sel
+// yang sebelumnya kosong, tiap isian berlabel sumber + tahun di teksnya.
+// Rencana/potensi ditandai eksplisit, bukan diklaim sudah beroperasi.
+// Hanya mengisi sel kosong; tidak menimpa data sebelumnya.
+const TIER_A_FILL: [string, string, "wisata" | "komoditi" | "budaya", string][] = [
+  ["Tanjungpandan", "Kota", "wisata", "Gedung Nasional — cagar budaya (penetapan 2021; Dispar Kab. Belitung, dispar.belitung.go.id/gedung-nasional/)"],
+  ["Tanjungpandan", "Kota", "budaya", "Kute Festival Makan Besame de Dulang Gede (2026; Setda Kab. Belitung, setda.belitung.go.id)"],
+  ["Tanjungpandan", "Pangkal Lalang", "komoditi", "Ecoprint Pratisthaku (2023; DJKN Kemenkeu, djkn.kemenkeu.go.id)"],
+  ["Tanjungpandan", "Aik Rayak", "komoditi", "Batik handmade Belitong Geo Park (2023; DJKN Kemenkeu, djkn.kemenkeu.go.id)"],
+  ["Membalong", "Lassar", "budaya", "Maras Taun Dusun Ulim (2026; Pemprov Babel, babelprov.go.id)"],
+  ["Sijuk", "Sijuk", "komoditi", "Batik/fashion Sepiak (2023; DJKN Kemenkeu, djkn.kemenkeu.go.id)"],
+  ["Badau", "Pegantungan", "budaya", "Festival Mancing Bebulus (2024; Portal Pemkab Belitung, portal.belitung.go.id)"],
+  ["Manggar", "Baru", "budaya", "Warung kopi / Tugu 1001 Warung Kopi (2019; eLibrary Kemenpar, elibrary.kemenpar.go.id)"],
+  ["Manggar", "Lalang", "komoditi", "Cencang Nenas (Jadesta Babel, babel.jadesta.com/desa/budaya_lalang; dicek 19 Des 2026)"],
+  ["Manggar", "Mekar Jaya", "komoditi", "Batik Mangrove (Jadesta Kemenpar, jadesta.kemenpar.go.id/desa/waterboom_sungai_manggar; dicek 19 Des 2026)"],
+  ["Manggar", "Padang", "wisata", "Pemancingan Kolong Kero (Perda RTRW No. 13/2014; JDIH BPK Babel, babel.bpk.go.id)"],
+  ["Gantung", "Lenggang", "budaya", "Laskar Pelangi / Museum Kata Andrea Hirata (Jadesta Kemenpar, jadesta.kemenpar.go.id/desa/lenggang; dicek 19 Des 2026)"],
+  ["Gantung", "Lenggang", "komoditi", "Batik De Simpor (2024; PT Timah, timah.com)"],
+  ["Gantung", "Selingsing", "budaya", "Suku Sawang / Kawasan Wisata Budaya (RTRW Beltim + Serumpun Pemprov Babel, serumpun.babelprov.go.id; dicek 19 Des 2026)"],
+  ["Gantung", "Gantung", "wisata", "Danau Nujau (BPS Beltim / RTRW Beltim; dicek 19 Des 2026)"],
+  ["Dendang", "Dendang", "wisata", "RENCANA: sawah apung learning center pascatambang — belum beroperasi (2026; Pemprov Babel, babelprov.go.id)"],
+  ["Kelapa Kampit", "Buding", "budaya", "Museum Istiqomah (Indonesia.travel Kemenpar; dicek 19 Des 2026)"],
+  ["Kelapa Kampit", "Cendil", "budaya", "Makam kuno Mengguru (Jadesta Babel, babel.jadesta.com/desa/cendil; dicek 19 Des 2026)"],
+  ["Kelapa Kampit", "Mentawak", "komoditi", "Kopi robusta (2020; Pemprov Babel, babelprov.go.id)"],
+  ["Kelapa Kampit", "Senyubuk", "komoditi", "Kelapa sawit / CPO industri PT SWP — label hati-hati, data direktori industri (BPS Direktori Industri 2019)"],
+  ["Kelapa Kampit", "Pembaharuan", "budaya", "Desa Sadar Kerukunan (2018; Kemenag Babel, babel.kemenag.go.id)"],
+  ["Damar", "Burong Mandi", "komoditi", "Kerajinan tas, kerupuk ikan, pisang salai (Jadesta Babel, babel.jadesta.com/desa/burong_mandi; dicek 19 Des 2026)"],
+  ["Damar", "Burong Mandi", "budaya", "Vihara Dewi Kwan Im (Jadesta Babel, babel.jadesta.com/desa/burong_mandi; dicek 19 Des 2026)"],
+  ["Damar", "Sukamandi", "komoditi", "Tambak udang (dataset OSS, data.beltim.go.id, 2020)"],
+  ["Simpang Pesak", "Tanjung Kelumpang", "komoditi", "Tambak udang vaname (dataset OSS Beltim, 2020)"],
+  ["Simpang Renggiang", "Aik Madu", "wisata", "POTENSI: wisata edukasi madu HKm Gunung Legau — potensi, belum tentu beroperasi (2026; DLHK Pemprov Babel, dlhk.babelprov.go.id)"],
+];
+for (const [kecName, desaName, field, value] of TIER_A_FILL) {
+  const desa = KECAMATAN.find((x) => x.name === kecName)?.desa.find((x) => x.name === desaName);
+  if (desa && !desa[field]) desa[field] = value;
+}
+
 export const KECAMATAN_SOURCES = [
   { label: "Disdukcapil Kabupaten Belitung — penduduk per desa/kelurahan", href: "https://dukcapil.belitung.go.id/menurut-pendidikan/" },
   { label: "BPS Kabupaten Belitung — Kecamatan Dalam Angka", href: "https://belitungkab.bps.go.id" },
   { label: "BPS Kabupaten Belitung Timur — Kecamatan Dalam Angka", href: "https://belitungtimurkab.bps.go.id" },
   { label: "Satu Data Belitung Timur", href: "https://sdi.beltim.go.id" },
+  { label: "Dispar Kab. Belitung — Gedung Nasional", href: "https://dispar.belitung.go.id/gedung-nasional/" },
+  { label: "DJKN Kemenkeu — UMKM Belitung (ecoprint/batik)", href: "https://www.djkn.kemenkeu.go.id" },
+  { label: "Jadesta Kemenpar — desa wisata/budaya", href: "https://jadesta.kemenpar.go.id" },
+  { label: "Jadesta Babel — desa wisata/budaya Beltim", href: "https://babel.jadesta.com" },
+  { label: "Pemprov Kep. Bangka Belitung", href: "https://babelprov.go.id" },
+  { label: "Portal Data Belitung Timur (dataset OSS)", href: "https://data.beltim.go.id" },
 ] as const;

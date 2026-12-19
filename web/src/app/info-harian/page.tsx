@@ -8,6 +8,7 @@ import { SECTION_ILLUSTRATIONS } from "@/lib/illustrations";
 import Link from "next/link";
 import { ArrowRight, CloudSun, ExternalLink, Fuel, Megaphone, MessageCircleQuestion, MoonStar, PhoneCall, Plane, ShoppingBasket, Siren, TrendingUp, BookOpen } from "lucide-react";
 import { getServerLang } from "@/lib/i18n-server";
+import { OfficialIcon } from "@/components/official-links";
 import { t } from "@/lib/i18n";
 
 export const metadata: Metadata = {
@@ -61,13 +62,16 @@ export default async function InfoHarianPage() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {ITEMS.map((it) => (
           <article key={it.href} className="rounded-lg border border-line bg-canvas p-4 shadow-card">
-            <h2 className="flex items-center gap-2 text-base font-semibold text-ink">
-              <it.icon className="size-5 text-accent" aria-hidden="true" /> {it.title}
+            <h2 className="flex items-center gap-2.5 text-base font-semibold text-ink">
+              {"external" in it && it.external
+                ? <OfficialIcon href={it.href} label={it.title} size={32} />
+                : <it.icon className="size-5 text-accent" aria-hidden="true" />} {it.title}
             </h2>
             <p className="mt-2 text-sm text-muted">{it.desc}</p>
             {"external" in it && it.external ? (
-              <a href={it.href} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
-                {lang === "en" ? "Open ChatHPT (official site)" : "Buka ChatHPT (situs resmi)"} <ExternalLink className="size-4" aria-hidden="true" />
+              <a href={it.href} target="_blank" rel="noopener noreferrer" className="group mt-3 inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent hover:shadow-card active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+                <OfficialIcon href={it.href} label={it.title} />
+                {lang === "en" ? "Open ChatHPT (official site)" : "Buka ChatHPT (situs resmi)"} <ExternalLink className="size-4 text-muted transition group-hover:text-accent" aria-hidden="true" />
               </a>
             ) : (
               <Link href={it.href} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">

@@ -16,6 +16,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { signOut, useSession } from "@/lib/session-client";
 import { MusicPlayer } from "@/components/music-player";
+import { OfficialIcon } from "@/components/official-links";
 import { CHANNELS } from "@/lib/seed-data";
 import { channelLabel } from "@/lib/labels";
 import { useLanguage } from "@/components/language-provider";
@@ -31,6 +32,16 @@ const CHANNEL_ICONS: Record<Channel, LucideIcon> = {
   budaya: Drama,
   legenda: ScrollText,
 };
+
+// Kanal media sosial resmi iTAP (terverifikasi dari akun/Linktree Teguh).
+// YouTube belum dipasang: URL kanal pastinya belum terverifikasi.
+const SOCIAL_LINKS = [
+  { href: "https://www.instagram.com/itapbelitung", label: "Instagram @itapbelitung" },
+  { href: "https://www.tiktok.com/@itap025", label: "TikTok @itap025" },
+  { href: "https://www.facebook.com/profile.php?id=100024572166024", label: "Facebook ITap Belitung" },
+  { href: "https://www.facebook.com/profile.php?id=61596532475511", label: "Facebook Kedai I&T Baso Aci" },
+  { href: "https://linktr.ee/itapbelitung", label: "Linktree @itapbelitung" },
+] as const;
 
 const MORE_LINKS = [
   { href: "/harga-pangan", key: "nav.foodPrices" },
@@ -275,6 +286,22 @@ export function SiteFooter() {
             {t("footer.tagline")}
           </p>
           <p className="mt-3 text-sm text-muted-on-dark">{t("footer.location")}</p>
+          <p className="mt-5 text-xs font-bold uppercase tracking-widest text-gold">{t("footer.follow")}</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {SOCIAL_LINKS.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent"
+                >
+                  <OfficialIcon href={l.href} label={l.label} />
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <nav aria-label={t("nav.channels")}>
           <p className="text-xs font-bold uppercase tracking-widest text-gold">{t("nav.channels")}</p>

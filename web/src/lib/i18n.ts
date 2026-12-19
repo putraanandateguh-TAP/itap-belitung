@@ -112,6 +112,7 @@ const id = {
 
   "footer.tagline": "Portal Belitung: kabar, kuliner, wisata, sejarah, budaya, dan legenda — ditulis warga, ditinjau redaksi.",
   "footer.location": "Tanjung Pandan, Belitung",
+  "footer.follow": "Ikuti iTAP",
   "footer.copyright": "© 2026 iTAP Belitung. Konten iTAP ditulis sendiri; kabar agregasi mencantumkan sumber aslinya.",
   "footer.demo": "Versi demo (data seed, tanpa database).",
   "layout.demoBanner": "Versi demo (M0–M3): data masih seed/palsu, belum terhubung ke database. Lihat README.",
@@ -1402,6 +1403,7 @@ export const dict: Record<Lang, typeof id> = {
 
     "footer.tagline": "Belitung portal: news, food, travel, history, culture, and legends — written by locals, reviewed by the editors.",
     "footer.location": "Tanjung Pandan, Belitung",
+    "footer.follow": "Follow iTAP",
     "footer.copyright": "© 2026 iTAP Belitung. iTAP content is written in-house; aggregated news credits its original source.",
     "footer.demo": "Demo version (seed data, no database).",
     "layout.demoBanner": "Demo version (M0–M3): data is still seed/placeholder, not yet connected to a database. See README.",

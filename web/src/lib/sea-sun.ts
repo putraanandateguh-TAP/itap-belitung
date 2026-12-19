@@ -16,6 +16,8 @@ const LNG = 107.63;
 export interface WaveInfo {
   heightM: number;
   label: string;
+  /** Jam data yang dipakai, "HH.00 WIB" — label waktu update di kartu. */
+  timeLabel: string;
 }
 
 function waveLabel(h: number): string {
@@ -25,33 +27,64 @@ function waveLabel(h: number): string {
   return "Tinggi";
 }
 
-async function fetchWave(): Promise<WaveInfo | null> {
-  try {
-    const url =
-      `https://marine-api.open-meteo.com/v1/marine?latitude=${SEA_LAT}&longitude=${SEA_LNG}` +
-      `&hourly=wave_height&timezone=Asia%2FJakarta&forecast_days=1`;
-    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
-    if (!res.ok) return null;
-    const json = (await res.json()) as {
-      hourly?: { time?: string[]; wave_height?: (number | null)[] };
-    };
-    const times = json.hourly?.time ?? [];
-    const heights = json.hourly?.wave_height ?? [];
-    const nowHour = new Intl.DateTimeFormat("en-CA", {
-      hour: "2-digit", hour12: false, timeZone: "Asia/Jakarta",
-    }).format(new Date());
-    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
-    const idx = times.findIndex((t) => t === `${today}T${nowHour}:00`);
-    const h = idx >= 0 ? heights[idx] : heights.find((v) => v !== null);
-    if (h === null || h === undefined || Number.isNaN(h)) return null;
-    return { heightM: Math.round(h * 10) / 10, label: waveLabel(h) };
-  } catch {
-    return null;
+async function fetchWaveOnce(): Promise<WaveInfo | null> {
+  const url =
+    `https://marine-api.open-meteo.com/v1/marine?latitude=${SEA_LAT}&longitude=${SEA_LNG}` +
+    `&hourly=wave_height&timezone=Asia%2FJakarta&forecast_days=2`;
+  const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
+  if (!res.ok) return null;
+  const json = (await res.json()) as {
+    hourly?: { time?: string[]; wave_height?: (number | null)[] };
+  };
+  const times = json.hourly?.time ?? [];
+  const heights = json.hourly?.wave_height ?? [];
+  // Jam WIB sekarang sebagai kunci "YYYY-MM-DDTHH" agar bisa dibandingkan
+  // leksikografis dengan time[] Open-Meteo (format sama, zona sama).
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", hour12: false, timeZone: "Asia/Jakarta",
+  }).formatToParts(new Date());
+  const part = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  const nowKey = `${part("year")}-${part("month")}-${part("day")}T${part("hour") === "24" ? "00" : part("hour")}`;
+  // Ambil jam terdekat yang tidak lewat dari sekarang dan nilainya ada;
+  // bila semua jam hari ini kosong, jam pertama berikutnya yang ada.
+  let best = -1;
+  for (let i = 0; i < times.length; i++) {
+    if (heights[i] === null || heights[i] === undefined) continue;
+    if (times[i].slice(0, 13) <= nowKey) best = i;
+    else if (best < 0) { best = i; break; }
+    else break;
   }
+  if (best < 0) return null;
+  const h = heights[best] as number;
+  if (Number.isNaN(h)) return null;
+  return {
+    heightM: Math.round(h * 10) / 10,
+    label: waveLabel(h),
+    timeLabel: `${times[best].slice(11, 13)}.00 WIB`,
+  };
 }
 
-export const getWaveCached = unstable_cache(fetchWave, ["wave-belitung"], {
-  revalidate: 3600,
+async function fetchWave(): Promise<WaveInfo | null> {
+  // Retry: kegagalan sesaat (timeout/jaringan) tidak boleh mengosongkan
+  // kartu — 19 Des 2026 malam kartu kosong padahal API sehat, karena satu
+  // fetch gagal ikut ter-cache 1 jam oleh unstable_cache.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const wave = await fetchWaveOnce();
+      if (wave) return wave;
+    } catch {
+      // coba lagi di bawah
+    }
+    if (attempt < 2) await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+  }
+  return null;
+}
+
+// revalidate 15 menit (bukan 1 jam): data memang per jam, dan bila sumber
+// benar-benar mati, kekosongan jujur tidak bertahan lama sebelum dicoba lagi.
+export const getWaveCached = unstable_cache(fetchWave, ["wave-belitung-v2"], {
+  revalidate: 900,
 });
 
 function fmtWIBMinutes(total: number): string {

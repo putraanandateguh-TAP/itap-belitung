@@ -17,6 +17,19 @@ export function formatNumber(value: number, digits = 2): string {
   }).format(value);
 }
 
+/** Persen perubahan pasar: nilai sudah dalam satuan persen (2.573 = 2,573%),
+ * BUKAN pecahan. Tampil format Indonesia bertanda: "+2,57%", "-0,50%".
+ * Jangan render mentah `{percent}%` — titik desimal JS terbaca pemisah
+ * ribuan Indonesia ("2.573%" = dua ribu persen). */
+export function formatPercent(value: number, lang: Lang = "id"): string {
+  const sign = value > 0 ? "+" : value < 0 ? "-" : "";
+  const abs = new Intl.NumberFormat(lang === "en" ? "en-US" : "id-ID", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(Math.abs(value));
+  return `${sign}${abs}%`;
+}
+
 /** "10 Okt 2026" / "10 Oct 2026" — selalu WIB (Asia/Jakarta). */
 export function formatDateWIB(iso: string, lang: Lang = "id"): string {
   return new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "id-ID", {

@@ -4,7 +4,6 @@
 import type { Metadata } from "next";
 import { getMarketRates } from "@/lib/data";
 import { formatDateLoose, formatDateTimeLoose, formatNumber, formatRupiah } from "@/lib/format";
-import { Badge } from "@/components/ui";
 import { OfficialLinks } from "@/components/official-links";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
@@ -13,6 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/kurs" },
   title: "Kurs, IHSG & Emas",
   description: "Kurs rupiah terhadap dolar dan mata uang lain, IHSG, dan harga emas — data terakhir dari sumber publik, sumbernya dicantumkan di halaman.",
+  openGraph: { title: "Kurs, IHSG & Emas · iTAP Belitung", description: "Kurs rupiah terhadap dolar dan mata uang lain, IHSG, dan harga emas — data terakhir dari sumber publik, sumbernya dicantumkan di halaman.", url: "/kurs" },
 };
 
 export default async function KursPage() {
@@ -35,7 +35,7 @@ export default async function KursPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "rates.title")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "rates.title")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "rates.lastUpdated")}: {formatDateTimeLoose(rates.fx_fetched_at, lang)}. {t(lang, "rates.notAdvice")}</p>
       </header>
 

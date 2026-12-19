@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
-import { errorToResponse, requireSession } from "@/lib/api";
+import { checkRateLimit, errorToResponse, requireSession } from "@/lib/api";
 import { deviceSchema, parseJsonBody } from "@/lib/validation";
 import { getDb, isDbConfigured } from "@/lib/db";
 import * as t from "@/lib/db/schema";
 
 // POST /api/devices — daftarkan token FCM perangkat. §3.1 (notifikasi, P4).
 export async function POST(req: Request) {
+  const limited = checkRateLimit(req, "device-register", 20);
+  if (limited) return limited;
   const s = await requireSession();
   if ("error" in s) return s.error;
   const parsed = await parseJsonBody(req, deviceSchema);

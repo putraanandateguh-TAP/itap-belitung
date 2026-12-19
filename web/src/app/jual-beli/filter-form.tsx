@@ -47,7 +47,7 @@ export function ListingFilterForm({
           id="filter-category"
           name="category"
           defaultValue={current.category}
-          className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
+          className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
         >
           <option value="">{t("market.allCategories")}</option>
           {categories.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
@@ -59,7 +59,7 @@ export function ListingFilterForm({
           id="filter-sort"
           name="sort"
           defaultValue={current.sort}
-          className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
+          className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
         >
           {(Object.keys(sortLabels) as ListingSort[]).map((s) => (
             <option key={s} value={s}>{sortLabels[s]}</option>

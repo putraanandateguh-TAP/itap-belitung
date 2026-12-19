@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/jasa" },
   title: "Jasa iTAP Belitung",
   description: "Jasa iTAP: website UMKM, chatbot WhatsApp, video AI sinematik, kelas kreator video AI, dan slot iklan.",
+  openGraph: { title: "Jasa iTAP Belitung · iTAP Belitung", description: "Jasa iTAP: website UMKM, chatbot WhatsApp, video AI sinematik, kelas kreator video AI, dan slot iklan.", url: "/jasa" },
 };
 
 export default async function JasaPage() {
@@ -24,7 +25,7 @@ export default async function JasaPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "jasa.title")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "jasa.title")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "jasa.subtitle")}</p>
       </header>
 

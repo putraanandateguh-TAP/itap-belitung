@@ -3,6 +3,7 @@
 // Foto dari bucket listing-photos; tanpa foto tampil placeholder jujur
 // (bukan gambar karangan). Harga dari price_cents (sen) -> Rupiah.
 import Link from "next/link";
+import Image from "next/image";
 import { SECTION_ILLUSTRATIONS } from "@/lib/illustrations";
 import { Badge, StatusBadge } from "./ui";
 import { useLanguage } from "@/components/language-provider";
@@ -23,23 +24,22 @@ export function ListingCard({ listing }: { listing: MarketplaceListing }) {
       <Link href={`/jual-beli/${listing.id}`} className="block focus-visible:outline-2 focus-visible:outline-accent" aria-label={`${listing.title} — ${formatListingPrice(listing.price_cents)}`}>
         {photoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={photoUrl} alt={t("market.photoAlt", { title: listing.title })} className="aspect-video w-full object-cover" loading="lazy" />
+          <img src={photoUrl} alt={t("market.photoAlt", { title: listing.title })} className="aspect-video w-full object-cover" loading="lazy" decoding="async" />
         ) : (
           // Penjual belum unggah foto -> ilustrasi jual beli + label jujur.
           <span className="relative block aspect-video w-full overflow-hidden bg-surface">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={SECTION_ILLUSTRATIONS.jualBeli.src} alt={`${SECTION_ILLUSTRATIONS.jualBeli.alt} (${t("market.noPhoto")})`} className="size-full object-cover" loading="lazy" data-illustration="true" />
-            <span className="absolute bottom-2 left-2 rounded-full bg-canvas/90 px-2 py-0.5 text-[11px] font-semibold text-ink">{t("market.noPhoto")}</span>
+            <Image src={SECTION_ILLUSTRATIONS.jualBeli.src} alt={`${SECTION_ILLUSTRATIONS.jualBeli.alt} (${t("market.noPhoto")})`} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover" data-illustration="true" />
+            <span className="absolute bottom-2 left-2 rounded-full bg-canvas/90 px-2 py-0.5 text-2xs font-semibold text-ink">{t("market.noPhoto")}</span>
           </span>
         )}
       </Link>
       <div className="flex flex-col gap-2 p-4">
         <div className="flex items-start justify-between gap-2">
-          <h3 className="text-base font-semibold leading-snug text-ink">
+          <h2 className="text-base font-semibold leading-snug text-ink">
             <Link href={`/jual-beli/${listing.id}`} className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">
               {listing.title}
             </Link>
-          </h3>
+          </h2>
           <StatusBadge status={listing.status} />
         </div>
         <p className="text-lg font-bold text-ink">{formatListingPrice(listing.price_cents)}</p>

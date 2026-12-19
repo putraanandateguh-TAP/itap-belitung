@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privasi" },
   title: "Privasi & Data Akun",
   description: "Kebijakan privasi iTAP Belitung: data apa yang kami simpan, untuk apa, dan hakmu atas datamu.",
+  openGraph: { title: "Privasi & Data Akun · iTAP Belitung", description: "Kebijakan privasi iTAP Belitung: data apa yang kami simpan, untuk apa, dan hakmu atas datamu.", url: "/privasi" },
 };
 
 function sections(lang: "id" | "en") {

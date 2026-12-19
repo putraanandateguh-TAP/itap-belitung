@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/info-harian/salat" },
   title: "Jadwal Salat Belitung",
   description: "Jadwal salat Kab. Belitung hari ini — data Kemenag.",
+  openGraph: { title: "Jadwal Salat Belitung · iTAP Belitung", description: "Jadwal salat Kab. Belitung hari ini — data Kemenag.", url: "/info-harian/salat" },
 };
 
 export default async function SalatPage() {
@@ -23,7 +24,7 @@ export default async function SalatPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.prayerTitle")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "info.prayerTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "info.prayerSource")}</p>
         {snap && <DailyStamp fetchedAt={snap.fetched_at} asOfDate={snap.as_of} />}
       </header>

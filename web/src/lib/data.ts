@@ -11,7 +11,7 @@
 // Otorisasi: baca publik difilter status di query (published/aktif/open);
 // tulis memakai `can()` dari lib/auth + konteks profil pemanggil (ctx).
 // RLS schema.sql adalah pertahanan kedua untuk akses langsung via client.
-import { and, asc, desc, eq, ilike, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, sql } from "drizzle-orm";
 import { unstable_cache } from "next/cache";
 import { getDb, isDbConfigured } from "./db";
 import * as t from "./db/schema";
@@ -32,8 +32,15 @@ import { applySensor, checkModerationWords } from "./moderation";
 const PER_PAGE = 9;
 
 /** true bila DB tersambung (dan fallback seed tidak dimatikan paksa). */
-function useSeed(): boolean {
-  return !isDbConfigured() && process.env.ITAP_ALLOW_SEED_FALLBACK !== "false";
+function isSeedMode(): boolean {
+  // Fail-closed di production Vercel: DATABASE_URL hilang/salah harus
+  // jadi error jujur, bukan data seed yang menyamar sebagai data nyata.
+  // Preview/demo lokal tidak berubah.
+  return (
+    !isDbConfigured() &&
+    process.env.ITAP_ALLOW_SEED_FALLBACK !== "false" &&
+    process.env.VERCEL_ENV !== "production"
+  );
 }
 
 export type Ctx = { profile?: SessionProfile | null };
@@ -99,7 +106,7 @@ async function categorySlugById(db: ReturnType<typeof getDb>, id: string | null)
 // --- 3.2 Portal & pencarian (F01, F02) -------------------------------------
 
 export async function listCategories(channel?: Channel): Promise<Category[]> {
-  if (useSeed()) return seed.listCategories(channel);
+  if (isSeedMode()) return seed.listCategories(channel);
   const db = getDb();
   const rows = await db.select().from(t.categories)
     .where(channel ? eq(t.categories.channel, channel) : undefined)
@@ -110,7 +117,7 @@ export async function listCategories(channel?: Channel): Promise<Category[]> {
 export async function listArticles(opts: {
   channel?: Channel; category?: string; page?: number; perPage?: number;
 }): Promise<Paginated<Article>> {
-  if (useSeed()) return seed.listArticles(opts);
+  if (isSeedMode()) return seed.listArticles(opts);
   const db = getDb();
   const conds = [eq(t.articles.status, "published")];
   if (opts.channel) conds.push(eq(t.articles.channel, opts.channel));
@@ -134,7 +141,7 @@ export async function getChannelTeasers(
   channels: Channel[],
   perChannel = 3,
 ): Promise<{ channel: Channel; items: Article[] }[]> {
-  if (useSeed()) {
+  if (isSeedMode()) {
     return Promise.all(
       channels.map(async (c) => ({
         channel: c,
@@ -272,7 +279,7 @@ export const categoryNameCached = unstable_cache(
 );
 
 export async function getArticle(slug: string, opts?: { countView?: boolean }): Promise<Article | null> {
-  if (useSeed()) return seed.getArticle(slug);
+  if (isSeedMode()) return seed.getArticle(slug);
   const db = getDb();
   const rows = await db.select().from(t.articles).where(eq(t.articles.slug, slug)).limit(1);
   const row = rows[0];
@@ -294,13 +301,13 @@ export async function getArticle(slug: string, opts?: { countView?: boolean }): 
  *  meng-cache hitungan view — increment jalan terpisah, paralel dengan
  *  bacaan cache di halaman artikel. */
 export async function incrementArticleViews(articleId: string): Promise<void> {
-  if (useSeed()) return;
+  if (isSeedMode()) return;
   const db = getDb();
   await db.execute(sql`select public.increment_article_views(${articleId})`).catch(() => undefined);
 }
 
 export async function getRelated(slug: string, limit = 4): Promise<Article[]> {
-  if (useSeed()) return seed.getRelated(slug, limit);
+  if (isSeedMode()) return seed.getRelated(slug, limit);
   const article = await getArticleCached(slug);
   if (!article) return [];
   const db = getDb();
@@ -317,7 +324,7 @@ export async function searchArticles(opts: {
   sort?: "terbaru" | "terpopuler" | "banyak-dicari";
   from?: string; to?: string; page?: number;
 }): Promise<Paginated<Article>> {
-  if (useSeed()) return seed.searchArticles(opts);
+  if (isSeedMode()) return seed.searchArticles(opts);
   const db = getDb();
   const q = opts.q.trim();
   const conds = [eq(t.articles.status, "published")];
@@ -342,7 +349,7 @@ export async function searchArticles(opts: {
 }
 
 export async function getPopular(limit = 5): Promise<Article[]> {
-  if (useSeed()) return seed.getPopular(limit);
+  if (isSeedMode()) return seed.getPopular(limit);
   const db = getDb();
   const rows = await db.select().from(t.articles)
     .where(eq(t.articles.status, "published"))
@@ -351,7 +358,7 @@ export async function getPopular(limit = 5): Promise<Article[]> {
 }
 
 export async function getLatest(limit = 6): Promise<Article[]> {
-  if (useSeed()) return seed.getLatest(limit);
+  if (isSeedMode()) return seed.getLatest(limit);
   const db = getDb();
   const rows = await db.select().from(t.articles)
     .where(eq(t.articles.status, "published"))
@@ -360,14 +367,14 @@ export async function getLatest(limit = 6): Promise<Article[]> {
 }
 
 export async function getFeatured(): Promise<Article | null> {
-  if (useSeed()) return seed.getFeatured();
+  if (isSeedMode()) return seed.getFeatured();
   const latest = await getLatest(1);
   return latest[0] ?? null;
 }
 
 /** Nama kategori dari id (uuid DB / slug seed). Async karena butuh DB. */
 export async function categoryName(id: string, lang: Lang = "id"): Promise<string> {
-  if (useSeed()) return seed.categoryName(id, lang);
+  if (isSeedMode()) return seed.categoryName(id, lang);
   try {
     const db = getDb();
     const rows = await db.select().from(t.categories).where(eq(t.categories.id, id)).limit(1);
@@ -395,7 +402,7 @@ function toComment(
 }
 
 export async function listComments(slug: string): Promise<Comment[]> {
-  if (useSeed()) return seed.listComments(slug);
+  if (isSeedMode()) return seed.listComments(slug);
   const db = getDb();
   const arts = await db.select().from(t.articles).where(eq(t.articles.slug, slug)).limit(1);
   if (!arts[0]) return [];
@@ -408,7 +415,7 @@ export async function listComments(slug: string): Promise<Comment[]> {
 }
 
 export async function listPendingComments(): Promise<Comment[]> {
-  if (useSeed()) return seed.listPendingComments();
+  if (isSeedMode()) return seed.listPendingComments();
   const db = getDb();
   const rows = await db.select().from(t.comments)
     .where(eq(t.comments.status, "pending")).orderBy(desc(t.comments.createdAt));
@@ -422,7 +429,7 @@ export async function listPendingComments(): Promise<Comment[]> {
 export async function addComment(
   slug: string, _authorName: string, text: string, ctx?: Ctx,
 ): Promise<Comment> {
-  if (useSeed()) return seed.addComment(slug, _authorName, text);
+  if (isSeedMode()) return seed.addComment(slug, _authorName, text);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "comment.create")) {
     throw new Error("UNAUTHORIZED: komentar butuh login + email terverifikasi.");
@@ -444,7 +451,7 @@ export async function addComment(
 }
 
 export async function moderateComment(id: string, decision: "approved" | "rejected", ctx?: Ctx): Promise<void> {
-  if (useSeed()) return seed.moderateComment(id, decision);
+  if (isSeedMode()) return seed.moderateComment(id, decision);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "article.review")) {
     throw new Error("FORBIDDEN: moderasi komentar hanya redaksi.");
@@ -456,7 +463,7 @@ export async function moderateComment(id: string, decision: "approved" | "reject
 /** A9 (M8) — komentar SAYA (semua status) agar penulis bisa melihat status
     moderasi komentarnya sendiri. Hanya milik pemanggil; butuh login. */
 export async function listMyComments(ctx?: Ctx): Promise<Comment[]> {
-  if (useSeed()) return seed.listMyComments();
+  if (isSeedMode()) return seed.listMyComments();
   const profile = await ctxProfile(ctx);
   if (!profile) return [];
   const db = getDb();
@@ -488,7 +495,7 @@ function toContribution(row: ArticleRow): Contribution {
 }
 
 export async function getContributorDashboard(ctx?: Ctx): Promise<ContributorDashboard> {
-  if (useSeed()) return seed.getContributorDashboard();
+  if (isSeedMode()) return seed.getContributorDashboard();
   const profile = await ctxProfile(ctx);
   if (!profile) throw new Error("UNAUTHORIZED: masuk dulu.");
   const db = getDb();
@@ -506,7 +513,7 @@ export async function getContributorDashboard(ctx?: Ctx): Promise<ContributorDas
 }
 
 export async function listPoints(userId?: string, ctx?: Ctx): Promise<ContributionPoint[]> {
-  if (useSeed()) return seed.listPoints();
+  if (isSeedMode()) return seed.listPoints();
   const profile = userId ? null : await ctxProfile(ctx);
   const uid = userId ?? profile?.id;
   if (!uid) return [];
@@ -523,7 +530,7 @@ export async function listPoints(userId?: string, ctx?: Ctx): Promise<Contributi
 }
 
 export async function listContributions(ctx?: Ctx): Promise<Contribution[]> {
-  if (useSeed()) return seed.listContributions();
+  if (isSeedMode()) return seed.listContributions();
   const profile = await ctxProfile(ctx);
   if (!profile) throw new Error("UNAUTHORIZED: masuk dulu.");
   const db = getDb();
@@ -533,7 +540,7 @@ export async function listContributions(ctx?: Ctx): Promise<Contribution[]> {
 }
 
 export async function getContribution(id: string, ctx?: Ctx): Promise<Contribution | null> {
-  if (useSeed()) return seed.getContribution(id);
+  if (isSeedMode()) return seed.getContribution(id);
   const db = getDb();
   const rows = await db.select().from(t.articles).where(eq(t.articles.id, id)).limit(1);
   if (!rows[0]) return null;
@@ -551,7 +558,7 @@ function slugify(s: string): string {
 }
 
 export async function createContribution(data: Partial<Contribution>, ctx?: Ctx): Promise<Contribution> {
-  if (useSeed()) return seed.createContribution(data, ctx);
+  if (isSeedMode()) return seed.createContribution(data, ctx);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "contribution.create")) {
     throw new Error("FORBIDDEN: hanya kontributor yang bisa membuat draf.");
@@ -576,7 +583,7 @@ export async function createContribution(data: Partial<Contribution>, ctx?: Ctx)
 }
 
 export async function updateContribution(id: string, data: Partial<Contribution>, ctx?: Ctx): Promise<Contribution | null> {
-  if (useSeed()) return seed.updateContribution(id, data);
+  if (isSeedMode()) return seed.updateContribution(id, data);
   const db = getDb();
   const rows = await db.select().from(t.articles).where(eq(t.articles.id, id)).limit(1);
   if (!rows[0]) return null;
@@ -607,7 +614,7 @@ export async function updateContribution(id: string, data: Partial<Contribution>
 }
 
 export async function submitContribution(id: string, ctx?: Ctx): Promise<Contribution | null> {
-  if (useSeed()) return seed.submitContribution(id, ctx);
+  if (isSeedMode()) return seed.submitContribution(id, ctx);
   const db = getDb();
   const rows = await db.select().from(t.articles).where(eq(t.articles.id, id)).limit(1);
   if (!rows[0]) return null;
@@ -654,12 +661,12 @@ function describeRevisionChanges(changes: unknown): string {
   if (c.kind === "auto_approve") return "Disetujui otomatis (kontributor terverifikasi + auto-approve aktif) dan diterbitkan.";
   if (c.kind === "edit") return "Draf diubah oleh penulis.";
   if (c.kind === "create") return "Draf dibuat.";
-  const { snapshot: _s, ...rest } = c;
+  const { snapshot: _snapshot, ...rest } = c; void _snapshot;
   return JSON.stringify(rest);
 }
 
 export async function listContributionRevisions(id: string): Promise<ContributionRevision[]> {
-  if (useSeed()) return seed.listContributionRevisions(id);
+  if (isSeedMode()) return seed.listContributionRevisions(id);
   const db = getDb();
   const rows = await db.select().from(t.articleRevisions)
     .where(eq(t.articleRevisions.articleId, id)).orderBy(desc(t.articleRevisions.createdAt));
@@ -682,7 +689,7 @@ export async function listContributionRevisions(id: string): Promise<Contributio
 // --- 3.5 CMS / redaksi / moderasi (F11, F08) ---------------------------------
 
 export async function listAdminArticles(filter?: string): Promise<Article[]> {
-  if (useSeed()) return seed.listAdminArticles(filter);
+  if (isSeedMode()) return seed.listAdminArticles(filter);
   const db = getDb();
   const rows = await db.select().from(t.articles)
     .where(filter && filter !== "semua" ? eq(t.articles.status, filter as Article["status"]) : undefined)
@@ -693,7 +700,7 @@ export async function listAdminArticles(filter?: string): Promise<Article[]> {
 export async function reviewArticle(
   id: string, decision: "publish" | "unpublish" | "return", note: string, ctx?: Ctx,
 ): Promise<void> {
-  if (useSeed()) return seed.reviewArticle(id, decision, note);
+  if (isSeedMode()) return seed.reviewArticle(id, decision, note);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "article.review")) {
     throw new Error("FORBIDDEN: putusan redaksi hanya admin portal / superadmin.");
@@ -720,7 +727,7 @@ export async function reviewArticle(
 }
 
 export async function createCategory(channel: Channel, name_id: string, name_en: string, ctx?: Ctx): Promise<Category> {
-  if (useSeed()) return seed.createCategory(channel, name_id, name_en);
+  if (isSeedMode()) return seed.createCategory(channel, name_id, name_en);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "category.manage")) {
     throw new Error("FORBIDDEN: kelola kategori hanya redaksi.");
@@ -733,7 +740,7 @@ export async function createCategory(channel: Channel, name_id: string, name_en:
 }
 
 export async function listAdminContributors(): Promise<{ id: string; name: string; email: string; verified: boolean; auto_approve: boolean; points: number }[]> {
-  if (useSeed()) return seed.listAdminContributors();
+  if (isSeedMode()) return seed.listAdminContributors();
   const db = getDb();
   const profs = await db.select().from(t.profiles).where(eq(t.profiles.role, "contributor"));
   const cps = await db.select().from(t.contributorProfiles);
@@ -752,7 +759,7 @@ export async function updateContributor(
   patch: { verification_status?: "unverified" | "pending" | "verified"; auto_approve?: boolean },
   ctx?: Ctx,
 ): Promise<{ id: string; name: string; email: string; verified: boolean; auto_approve: boolean; points: number } | null> {
-  if (useSeed()) return seed.setContributorPatch(id, patch);
+  if (isSeedMode()) return seed.setContributorPatch(id, patch);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "contributor.manage")) {
     throw new Error("FORBIDDEN: kelola kontributor hanya redaksi.");
@@ -777,7 +784,7 @@ export async function updateContributor(
 
 /** Kirim info warga (calon referensi AI) — masuk antrean kurasi redaksi. */
 export async function createInfoSubmission(text: string, ctx?: Ctx): Promise<InfoSubmission> {
-  if (useSeed()) return seed.createInfoSubmission(text, ctx);
+  if (isSeedMode()) return seed.createInfoSubmission(text, ctx);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "info.submit")) {
     throw new Error("FORBIDDEN: kirim info butuh email terverifikasi.");
@@ -801,7 +808,7 @@ export async function createInfoSubmission(text: string, ctx?: Ctx): Promise<Inf
 }
 
 export async function listReports(): Promise<Report[]> {
-  if (useSeed()) return seed.listReports();
+  if (isSeedMode()) return seed.listReports();
   const db = getDb();
   const rows = await db.select().from(t.reports).orderBy(desc(t.reports.createdAt));
   const profs = await db.select().from(t.profiles);
@@ -828,7 +835,7 @@ export type ReportAction = "hidden" | "dismissed" | "reviewed" | "unblock" | "di
  * listing/komentar/blokir seed yang terikat laporan) — dicatat jujur di UI.
  */
 export async function reviewReport(id: string, action: ReportAction, ctx?: Ctx, note = ""): Promise<void> {
-  if (useSeed()) return seed.reviewReport(id, action);
+  if (isSeedMode()) return seed.reviewReport(id, action);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "report.review")) {
     throw new Error("FORBIDDEN: moderasi laporan hanya redaksi.");
@@ -859,7 +866,7 @@ export async function reviewReport(id: string, action: ReportAction, ctx?: Ctx, 
 }
 
 export async function listModerationWords(): Promise<ModerationWord[]> {
-  if (useSeed()) return seed.listModerationWords();
+  if (isSeedMode()) return seed.listModerationWords();
   const db = getDb();
   const rows = await db.select().from(t.moderationWords).orderBy(asc(t.moderationWords.word));
   return rows.map((r) => ({ id: r.id, word: r.word, action: r.action }));
@@ -867,7 +874,7 @@ export async function listModerationWords(): Promise<ModerationWord[]> {
 
 /** Tambah kata kamus (superadmin saja — dicek route). */
 export async function addModerationWord(word: string, action: "sensor" | "hold", ctx?: Ctx): Promise<ModerationWord> {
-  if (useSeed()) return seed.addModerationWord(word, action);
+  if (isSeedMode()) return seed.addModerationWord(word, action);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "moderation-word.manage")) {
     throw new Error("FORBIDDEN: kamus kata hanya superadmin.");
@@ -883,7 +890,7 @@ export async function addModerationWord(word: string, action: "sensor" | "hold",
 export async function updateModerationWord(
   id: string, patch: { word?: string; action?: "sensor" | "hold" }, ctx?: Ctx,
 ): Promise<ModerationWord | null> {
-  if (useSeed()) return seed.updateModerationWord(id, patch);
+  if (isSeedMode()) return seed.updateModerationWord(id, patch);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "moderation-word.manage")) {
     throw new Error("FORBIDDEN: kamus kata hanya superadmin.");
@@ -899,7 +906,7 @@ export async function updateModerationWord(
 
 /** Hapus kata kamus (superadmin saja — dicek route). */
 export async function deleteModerationWord(id: string, ctx?: Ctx): Promise<void> {
-  if (useSeed()) return seed.deleteModerationWord(id);
+  if (isSeedMode()) return seed.deleteModerationWord(id);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "moderation-word.manage")) {
     throw new Error("FORBIDDEN: kamus kata hanya superadmin.");
@@ -911,7 +918,7 @@ export async function deleteModerationWord(id: string, ctx?: Ctx): Promise<void>
 // --- Info warga (kurasi redaksi, S22) ----------------------------------------
 
 export async function listInfoSubmissions(status?: string): Promise<InfoSubmission[]> {
-  if (useSeed()) return seed.listInfoSubmissions(status);
+  if (isSeedMode()) return seed.listInfoSubmissions(status);
   const db = getDb();
   const rows = await db.select().from(t.infoSubmissions)
     .where(status ? eq(t.infoSubmissions.status, status as (typeof t.infoSubmissions.$inferSelect)["status"]) : undefined)
@@ -927,7 +934,7 @@ export async function listInfoSubmissions(status?: string): Promise<InfoSubmissi
 
 /** Kurasi kiriman info warga: setujui (jadi referensi AI) atau tolak. */
 export async function reviewInfoSubmission(id: string, decision: "approved" | "rejected", ctx?: Ctx): Promise<InfoSubmission | null> {
-  if (useSeed()) return seed.reviewInfoSubmission(id, decision);
+  if (isSeedMode()) return seed.reviewInfoSubmission(id, decision);
   const profile = await ctxProfile(ctx);
   if (!can(profile, "info.review")) {
     throw new Error("FORBIDDEN: kurasi info warga hanya redaksi.");
@@ -960,7 +967,7 @@ function dailyPricesFromJson(): DailyPrices | null {
 }
 
 export async function getDailyPrices(): Promise<DailyPrices> {
-  if (useSeed()) return seed.getDailyPrices();
+  if (isSeedMode()) return seed.getDailyPrices();
   // 23 Nov 2026: ADAT Belitung (sumber cron DB) berhenti di 01-11-2026; data
   // harian kini dari JSON GitHub Actions. DB dipakai bila JSON lebih lama.
   const fromJson = dailyPricesFromJson();
@@ -997,7 +1004,7 @@ export async function getDailyPrices(): Promise<DailyPrices> {
     market: rows[0]?.market ?? "Pasar Tanjung Pandan",
     source_date: date ?? new Date().toISOString().slice(0, 10),
     fetched_at: fetchedAt,
-    items: rows.map((r, i) => ({
+    items: rows.map((r) => ({
       id: r.id, commodity: r.commodity, price: IDR(r.priceCents),
       unit: r.unit ?? "", previous_price: null, status: "—",
       change_note: "Harga kemarin tidak tersedia di sumber.",
@@ -1044,7 +1051,7 @@ function marketRatesFromJson(): MarketRates | null {
 }
 
 export async function getMarketRates(): Promise<MarketRates> {
-  if (useSeed()) return seed.getMarketRates();
+  if (isSeedMode()) return seed.getMarketRates();
   const db = getDb();
   let rows: (typeof t.marketRates.$inferSelect)[] = [];
   try {
@@ -1133,7 +1140,7 @@ export function getJobsUpdatedAt(): string {
 
 
 export async function listProducts() {
-  if (useSeed()) return seed.listProducts();
+  if (isSeedMode()) return seed.listProducts();
   const db = getDb();
   const rows = await db.select().from(t.digitalProducts)
     .where(eq(t.digitalProducts.active, true)).orderBy(asc(t.digitalProducts.name));
@@ -1145,7 +1152,7 @@ export async function listProducts() {
 }
 
 export async function listServices() {
-  if (useSeed()) return seed.listServices();
+  if (isSeedMode()) return seed.listServices();
   const db = getDb();
   const rows = await db.select().from(t.services)
     .where(eq(t.services.active, true)).orderBy(asc(t.services.sortOrder));
@@ -1158,7 +1165,7 @@ export async function listServices() {
 /** Info statis Kedai (bukan di DB) + menu dari DB. */
 export async function getKedai(): Promise<Kedai> {
   const seedKedai = await seed.getKedai();
-  if (useSeed()) return seedKedai;
+  if (isSeedMode()) return seedKedai;
   const db = getDb();
   const rows = await db.select().from(t.kedaiMenuItems)
     .where(eq(t.kedaiMenuItems.available, true)).orderBy(asc(t.kedaiMenuItems.category), asc(t.kedaiMenuItems.name));

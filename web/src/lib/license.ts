@@ -54,6 +54,7 @@ export async function activateLicense(code: string): Promise<ActivateResult> {
   try {
     const res = await fetch("/api/license/validate", {
       method: "POST",
+      signal: AbortSignal.timeout(10_000),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ code, action: "activate" }),
     });

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/info-harian/bbm" },
   title: "Harga BBM Belitung",
   description: "Harga BBM Pertamina yang berlaku di Belitung.",
+  openGraph: { title: "Harga BBM Belitung · iTAP Belitung", description: "Harga BBM Pertamina yang berlaku di Belitung.", url: "/info-harian/bbm" },
 };
 
 function fmtDate(iso: string, lang: string): string {
@@ -31,7 +32,7 @@ export default async function BbmPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.fuelTitle")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "info.fuelTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "info.fuelDesc")}</p>
         <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
           <span>{t(lang, "info.fuelEffective", { date: fmtDate(bbm.effective_since, lang) })}</span>
@@ -42,8 +43,8 @@ export default async function BbmPage() {
         </p>
       </header>
 
-      <div className="overflow-hidden rounded-lg border border-line bg-canvas shadow-card">
-        <table className="w-full text-sm">
+      <div tabIndex={0} role="region" aria-label={t(lang, "info.fuelTitle")} className="overflow-x-auto rounded-lg border border-line bg-canvas shadow-card focus-visible:outline-2 focus-visible:outline-accent">
+        <table className="w-full min-w-72 text-sm">
           <caption className="sr-only">{t(lang, "info.fuelTitle")} — {bbm.region}</caption>
           <thead className="bg-surface text-left text-xs uppercase text-muted">
             <tr><th scope="col" className="px-4 py-2">{t(lang, "info.fuelProduct")}</th><th scope="col" className="px-4 py-2 text-right">{t(lang, "info.fuelPerLiter")}</th></tr>
@@ -64,7 +65,7 @@ export default async function BbmPage() {
 
       <p className="text-xs text-muted">
         {t(lang, "info.fuelSourceNote", { region: bbm.region })}{" "}
-        <a href={bbm.source_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-accent hover:underline">
+        <a href={bbm.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
           {bbm.source}
         </a>
       </p>

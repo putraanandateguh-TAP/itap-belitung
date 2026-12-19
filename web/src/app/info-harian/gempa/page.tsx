@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/info-harian/gempa" },
   title: "Info Gempa Belitung",
   description: "Gempa terbaru dari BMKG dan kualitas udara Belitung.",
+  openGraph: { title: "Info Gempa Belitung · iTAP Belitung", description: "Gempa terbaru dari BMKG dan kualitas udara Belitung.", url: "/info-harian/gempa" },
 };
 
 export default async function GempaPage() {
@@ -23,7 +24,7 @@ export default async function GempaPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.quakeTitle")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "info.quakeTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "info.quakeDesc")}</p>
         {snap && <DailyStamp fetchedAt={snap.fetched_at} asOfDate={snap.as_of} />}
       </header>

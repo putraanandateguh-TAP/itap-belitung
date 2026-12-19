@@ -61,7 +61,7 @@ function SectionHead({ id, kicker, title, href, linkLabel }: { id: string; kicke
         </h2>
       </div>
       {href && linkLabel && (
-        <Link href={href} className="inline-flex h-10 shrink-0 items-center gap-1 rounded-full border border-line bg-canvas px-3.5 text-sm font-semibold text-surface-dark shadow-sm transition hover:bg-navy-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+        <Link href={href} className="inline-flex h-11 shrink-0 items-center gap-1 rounded-full border border-line md:h-10 bg-canvas px-3.5 text-sm font-semibold text-surface-dark shadow-sm transition hover:bg-navy-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
           {linkLabel} <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
       )}
@@ -105,12 +105,12 @@ function QuickCard({ href, icon: Icon, label, value, note, tone, iconTone }: {
 }) {
   return (
     <li className="min-w-0">
-      <Link href={href} className={`flex h-full items-center gap-3 rounded-card p-4 shadow-sm transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent ${tone}`}>
-        <Icon className={`size-9 shrink-0 ${iconTone}`} aria-hidden="true" />
+      <Link href={href} className={`flex h-full items-center gap-2.5 rounded-card p-3.5 shadow-sm sm:gap-3 sm:p-4 transition hover:shadow-card active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-accent ${tone}`}>
+        <Icon className={`size-7 shrink-0 sm:size-9 ${iconTone}`} aria-hidden="true" />
         <span className="min-w-0">
-          <span className="block truncate text-xs font-semibold text-muted">{label}</span>
-          <span className="block truncate text-xl font-extrabold tabular-nums text-ink sm:text-2xl">{value}</span>
-          <span className="block truncate text-xs text-muted">{note}</span>
+          <span className="block text-xs font-semibold leading-snug text-muted">{label}</span>
+          <span className="block break-words text-lg font-extrabold leading-tight tabular-nums text-ink sm:text-2xl">{value}</span>
+          <span className="block text-xs leading-snug text-muted">{note}</span>
         </span>
       </Link>
     </li>
@@ -119,7 +119,7 @@ function QuickCard({ href, icon: Icon, label, value, note, tone, iconTone }: {
 
 function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: LucideIcon; title: string; children: React.ReactNode; href: string; linkLabel: string }) {
   return (
-    <article className="flex flex-col rounded-card border border-line bg-canvas p-5 shadow-card">
+    <article className="flex min-w-0 flex-col rounded-card border border-line bg-canvas p-5 shadow-card">
       <h3 className="flex items-center gap-2 text-base font-bold text-ink">
         <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-turquoise-soft text-turquoise-ink">
           <Icon className="size-4" aria-hidden="true" />
@@ -127,7 +127,7 @@ function InfoCard({ icon: Icon, title, children, href, linkLabel }: { icon: Luci
         <span className="min-w-0">{title}</span>
       </h3>
       <div className="mt-3 flex-1">{children}</div>
-      <Link href={href} className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+      <Link href={href} className="mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent md:min-h-0 md:mt-4 hover:underline focus-visible:outline-2 focus-visible:outline-accent">
         {linkLabel} <ArrowRight className="size-4" aria-hidden="true" />
       </Link>
     </article>
@@ -208,7 +208,7 @@ export default async function HomePage() {
 
   const base = siteUrl();
   return (
-    <div className="flex flex-col gap-10 pb-6 pt-6 md:gap-14">
+    <div className="flex min-w-0 flex-col gap-10 pb-6 pt-6 md:gap-14 [&>*]:min-w-0">
       <JsonLd
         data={[
           {
@@ -253,11 +253,11 @@ export default async function HomePage() {
         {/* Pencarian: kartu menimpa bawah hero, tetap di dalam lebar layar */}
         <section aria-label={t(lang, "common.search")} className="relative z-10 mx-3 -mt-10 rounded-card border border-line bg-canvas p-3 shadow-pop sm:mx-6 sm:p-4">
           <form action="/cari" method="get" role="search" className="flex items-center gap-2">
-            <Search className="ml-2 size-5 shrink-0 text-muted" aria-hidden="true" />
+            <Search className="ml-1 hidden size-5 shrink-0 text-muted min-[400px]:block sm:ml-2" aria-hidden="true" />
             <label htmlFor="hero-cari" className="sr-only">{t(lang, "home.searchPlaceholder")}</label>
-            <input id="hero-cari" name="q" type="search" placeholder={t(lang, "home.searchPlaceholder")} className="h-11 min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-muted" />
-            <button type="submit" className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-turquoise px-5 text-sm font-bold text-surface-dark transition hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
-              {t(lang, "home.searchButton")} <ArrowRight className="size-4" aria-hidden="true" />
+            <input id="hero-cari" name="q" type="search" placeholder={t(lang, "home.searchPlaceholder")} className="h-11 min-w-0 flex-1 bg-transparent px-1 text-base text-ink outline-none placeholder:text-muted" />
+            <button type="submit" className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full bg-turquoise px-4 text-sm font-bold text-surface-dark transition hover:brightness-110 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent sm:px-5">
+              {t(lang, "home.searchButton")} <ArrowRight className="hidden size-4 sm:block" aria-hidden="true" />
             </button>
           </form>
           <ul className="mt-3 flex flex-wrap gap-2" aria-label={t(lang, "home.exploreTitle")}>
@@ -269,7 +269,7 @@ export default async function HomePage() {
               { href: "/lowongan", label: t(lang, "home.jobs") },
             ] as const).map((c) => (
               <li key={c.href}>
-                <Link href={c.href} className="inline-flex h-9 items-center rounded-full bg-sand-soft px-3.5 text-sm font-semibold text-surface-dark transition hover:bg-sand active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+                <Link href={c.href} className="inline-flex h-11 items-center rounded-full bg-sand-soft px-3.5 text-sm font-semibold md:h-9 text-surface-dark transition hover:bg-sand active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
                   {c.label}
                 </Link>
               </li>
@@ -282,7 +282,7 @@ export default async function HomePage() {
           salat berikutnya, matahari terbit–terbenam (astronomi). */}
       <section aria-labelledby="info-cepat-title" className="rise-in">
         <h2 id="info-cepat-title" className="sr-only">{t(lang, "home.quickTitle")}</h2>
-        <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
           <QuickCard
             href="/info-harian/cuaca" icon={CloudSun} tone="bg-turquoise-soft" iconTone="text-turquoise-ink"
             label={`${lang === "en" ? "Weather" : "Cuaca"} · BMKG`}
@@ -309,7 +309,7 @@ export default async function HomePage() {
           />
         </ul>
         {(weatherSnap || prayerSnap) && (
-          <p className="mt-2 text-xs text-muted">
+          <p className="mt-2 break-words text-xs leading-relaxed text-muted">
             {weatherSnap && `${lang === "en" ? "Weather" : "Cuaca"} ${t(lang, "common.updatedAt")} ${formatUpdatedWIB(weatherSnap.fetched_at)}${isCacheStale(weatherSnap.fetched_at, weatherSnap.as_of) ? ` · ${t(lang, "common.stale")}` : ""}`}
             {weatherSnap && prayerSnap && " · "}
             {prayerSnap && `${lang === "en" ? "Prayer" : "Salat"} ${t(lang, "common.updatedAt")} ${formatUpdatedWIB(prayerSnap.fetched_at)}${isCacheStale(prayerSnap.fetched_at, prayerSnap.as_of) ? ` · ${t(lang, "common.stale")}` : ""}`}
@@ -340,7 +340,7 @@ export default async function HomePage() {
                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-surface-dark/85 via-transparent to-transparent" />
                 <span className={`absolute left-2.5 top-2.5 flex size-8 items-center justify-center rounded-full ${c.tone}`}><c.icon className="size-4" aria-hidden="true" /></span>
                 <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 p-3 text-sm font-bold leading-tight text-ink-on-dark">
-                  <span className="min-w-0">{c.label}</span>
+                  <span className="min-w-0 break-words text-[13px] leading-tight sm:text-sm">{c.label}</span>
                   <span aria-hidden="true" className="flex size-6 shrink-0 items-center justify-center rounded-full bg-canvas text-surface-dark"><ArrowRight className="size-3.5" /></span>
                 </span>
               </Link>
@@ -381,7 +381,7 @@ export default async function HomePage() {
           linkLabel={t(lang, "home.allNews")}
         />
         {hero || latestUnique.length > 0 ? (
-          <div className="mt-4 grid gap-6 lg:grid-cols-[1.65fr_1fr]">
+          <div className="mt-4 grid grid-cols-1 gap-6 lg:grid-cols-[1.65fr_1fr]">
             {hero && <HeroStory article={hero} />}
             <div className="rounded-card border border-line bg-canvas p-4 shadow-card md:p-5">
               <h3 className="px-2 text-[13px] font-bold uppercase tracking-widest text-surface-dark">{t(lang, "home.latestNews")}</h3>
@@ -424,7 +424,7 @@ export default async function HomePage() {
           title={t(lang, "home.dataTitle")} href="/info-harian"
           linkLabel={t(lang, "common.showMore")}
         />
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <InfoCard icon={ShoppingBasket} title={foodTitle} href="/harga-pangan" linkLabel={t(lang, "home.viewAllPrices")}>
             {prices.items.length > 0 ? (
               <>
@@ -492,7 +492,7 @@ export default async function HomePage() {
           <p className="text-[11px] font-bold uppercase tracking-widest text-turquoise">{t(lang, "home.produkKicker")}</p>
           <h2 id="produk-title" className="mt-1 text-2xl font-extrabold">{t(lang, "home.produkTitle")}</h2>
 
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
             <div className="rounded-card border border-white/10 bg-white/5 p-5">
               <h3 className="flex items-center gap-2 font-bold">
                 <Coins className="size-5 text-turquoise" aria-hidden="true" /> {t(lang, "home.digitalProducts")}

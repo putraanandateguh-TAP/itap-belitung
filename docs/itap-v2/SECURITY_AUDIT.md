@@ -71,3 +71,58 @@ RLS live (anon key ke tiap tabel via PostgREST), uji penetrasi, status env
 produksi, isi fixture password e2e, perilaku Edge Function lama di proyek
 Supabase statis, link eksternal. Sebelum klaim aman apa pun: red-team akses
 anon per tabel dan laporkan apa yang bisa dibaca tanpa login.
+
+## Pembaruan v2.1 — status temuan (19 Desember 2026)
+
+Temuan bernomor di atas diperbarui sebagai berikut (bukti kode + QA lokal;
+**bukan** uji live/red-team production):
+
+1. **Proxy `/api/img` SSRF redirect — DIPERBAIKI v2.1.** Redirect manual
+   maks 3 hop, tiap hop divalidasi ulang (`web/src/lib/img-proxy.ts`),
+   baca body streaming berbatas 20 MB (tidak lagi `arrayBuffer()` penuh
+   sebelum cek ukuran). Unit test 6/6. Risiko sisa: DNS rebinding (host
+   publik resolve ke IP privat) belum tertutup — jangan klaim tuntas.
+2. **Fetch tanpa timeout — DIPERBAIKI v2.1.** Resend 8 dtk, WhatsApp OTP
+   10 dtk, hapus akun 10 dtk, fetch server lain ber-`AbortSignal.timeout`.
+   WhatsApp OTP sendiri belum aktif (env Meta kosong, 503 fail-closed) —
+   aktivasi = keputusan pemilik.
+3. **Rate limit in-memory — DIPERLUAS, batas tetap.** Kini 25 route,
+   `Retry-After` pada 429, sweep + cap bucket 5000 (anti bocor memori).
+   Tetap per instance serverless: batas efektif = limit × instance,
+   reset cold start. Store bersama berbayar = keputusan pemilik.
+4. **XSS statis lama — BELUM diperbaiki.** Situs lama tidak terlayani di
+   domain utama; penghapusan/arsip + perbaikan `innerHTML` menunggu
+   keputusan pemilik.
+5. **Lisensi localStorage kasir/generator — BELUM.** Port berlisensi
+   server-side/BYOK + biaya = keputusan pemilik. Pola ini tetap dilarang
+   untuk fitur berbayar baru.
+6. **File backup ter-track — BELUM dihapus** (izin pemilik; riwayat git
+   tetap menyimpan isinya).
+7. **Dua sistem cron — BELUM dikonsolidasi** (keputusan pemilik).
+   Perbandingan `CRON_SECRET` kini constant-time (`timingSafeEqual`).
+8. **Banner demo/env — DIPERBAIKI sebagian.** Logika baru seed/preview/
+   force: seed tidak bisa tampil tanpa label, production ber-DB tidak
+   berlabel demo. Status env Vercel production (termasuk `DATABASE_URL`)
+   tetap **NOT TESTED** dari repo.
+9. **Header — DITAMBAH v2.1**: HSTS, `upgrade-insecure-requests`,
+   `X-Permitted-Cross-Domain-Policies`. CSP script inline masih ada;
+   pengetatan nonce belum dikerjakan.
+
+Tambahan v2.1: stub AI feedback/itinerary kini implementasi nyata dengan
+auth, ownership, validasi, rate limit, 503 jujur tanpa DB (`reason`
+feedback tidak tersimpan — butuh migrasi). Service worker tidak pernah
+meng-cache `/api` dan halaman pribadi. Data lokal baru (riwayat pencarian,
+bookmark artikel, undangan builder) hanya `localStorage` perangkat.
+
+**NOT TESTED v2.1 (eksplisit):** Android asli, offline sungguhan saat
+jaringan putus, RLS/DB production live, Lighthouse, E2E existing penuh,
+link eksternal. RLS live per tabel tetap wajib sebelum klaim aman apa pun.
+
+**Blocked / keputusan pemilik (belum dikerjakan, jangan diklaim selesai):**
+merge PR #65 + deploy production; QRIS dinamis, PPOB transaksi, CCTV, push
+notification (butuh VAPID/env), WhatsApp OTP aktif (env Meta), port AI
+generator berlisensi/BYOK + biaya, kasir/POS penuh, undangan penuh
+(RSVP/tautan tamu/amplop), hapus backup sensitif ter-track + XSS statis lama
+(situs lama tidak terlayani di domain utama), rate-limit store bersama
+berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
+(termasuk `DATABASE_URL`).

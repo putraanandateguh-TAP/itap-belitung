@@ -18,7 +18,7 @@ const COMMENT_STATUS_KEY: Record<Comment["status"], string> = {
 };
 
 export function CommentSection({ slug, initialComments }: { slug: string; initialComments: Comment[] }) {
-  const [comments, setComments] = useState(initialComments);
+  const [comments] = useState(initialComments);
   const [mine, setMine] = useState<Comment[]>([]);
   const [text, setText] = useState("");
   const [error, setError] = useState("");

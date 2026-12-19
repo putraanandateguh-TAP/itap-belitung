@@ -265,7 +265,7 @@ export function MusicPlayer() {
               : "Putar musik latar"
         }
         title={failed ? "Musik gagal dimuat — ketuk untuk mencoba lagi" : undefined}
-        className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-turquoise ${
+        className={`inline-flex h-11 min-w-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-turquoise ${
           on ? "bg-turquoise text-surface-dark hover:brightness-110" : "text-ink-on-dark hover:bg-white/10"
         } ${!mounted ? "opacity-60" : ""}`}
       >

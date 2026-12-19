@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/site-url";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { listArticlesCached, listCategoriesCached } from "@/lib/data";
 import { CHANNELS } from "@/lib/seed-data";
 import type { Channel } from "@/lib/types";
@@ -12,6 +13,7 @@ import { ChannelFilterForm } from "./filter-form";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
 import { channelLabel } from "@/lib/labels";
+import { JsonLd } from "@/components/json-ld";
 
 const CHANNEL_DESCRIPTIONS: Record<Channel, string> = {
   berita: "Kabar terbaru Belitung dan Bangka Belitung dari media lokal — dengan sumber asli yang tercantum.",
@@ -40,10 +42,12 @@ export async function generateMetadata({ params }: { params: Promise<{ channel: 
   const lang = await getServerLang();
   const label = channelLabel(channel as Channel, lang);
   if (!CHANNELS[channel as Channel]) return { title: t(lang, "kanal.noNews") };
+  const description = lang === "en" ? CHANNEL_DESCRIPTIONS_EN[channel as Channel] : CHANNEL_DESCRIPTIONS[channel as Channel];
   return {
     title: `${label} Belitung`,
-    description: lang === "en" ? CHANNEL_DESCRIPTIONS_EN[channel as Channel] : CHANNEL_DESCRIPTIONS[channel as Channel],
+    description,
     alternates: { canonical: `${siteUrl()}/kanal/${channel}` },
+    openGraph: { title: `${label} Belitung · iTAP Belitung`, description, url: `/kanal/${channel}` },
   };
 }
 
@@ -70,6 +74,16 @@ export default async function ChannelPage({
 
   return (
     <div className="flex flex-col gap-6 py-8">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "iTAP Belitung", item: siteUrl() },
+            { "@type": "ListItem", position: 2, name: `${channelLabel(ch, lang)} Belitung`, item: `${siteUrl()}/kanal/${ch}` },
+          ],
+        }}
+      />
       <section aria-labelledby="kanal-title" className="rounded-xl bg-surface-dark px-6 py-10 text-ink-on-dark">
         <p className="text-xs font-medium uppercase tracking-widest text-accent-light">{t(lang, "kanal.kicker")}</p>
         <h1 id="kanal-title" className="mt-2 text-xl font-bold md:text-display">{channelLabel(ch, lang)}</h1>
@@ -82,7 +96,7 @@ export default async function ChannelPage({
         <EmptyState
           title={t(lang, "kanal.noNews")}
           desc={t(lang, "kanal.noNewsDesc", { channel: channelLabel(ch, lang).toLowerCase(), category: sp.category ? t(lang, "kanal.noNewsDescCat") : t(lang, "kanal.noNewsDescAll") })}
-          action={<a href="/kontributor/tulis" className="inline-flex h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark">{t(lang, "kanal.writeArticle")}</a>}
+          action={<Link href="/kontributor/tulis" className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark">{t(lang, "kanal.writeArticle")}</Link>}
         />
       ) : (
         <>

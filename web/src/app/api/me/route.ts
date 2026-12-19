@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { errorToResponse, requireSession } from "@/lib/api";
+import { checkRateLimit, errorToResponse, requireSession } from "@/lib/api";
 import { createSupabaseServer } from "@/lib/supabase/server";
 import { z } from "zod";
 
@@ -22,6 +22,8 @@ export async function GET() {
 }
 
 export async function DELETE(req: Request) {
+  const limited = checkRateLimit(req, "account-delete", 5);
+  if (limited) return limited;
   const s = await requireSession();
   if ("error" in s) return s.error;
   const body: unknown = await req.json().catch(() => null);
@@ -40,6 +42,7 @@ export async function DELETE(req: Request) {
     }
     const res = await fetch(`${url}/functions/v1/delete-account`, {
       method: "POST",
+      signal: AbortSignal.timeout(10000),
       headers: {
         Authorization: `Bearer ${session.access_token}`,
         "Content-Type": "application/json",

@@ -28,7 +28,7 @@ function isRemote(g: GalleryItem): boolean {
 
 export function AiBadge({ className = "", label = "Ilustrasi AI" }: { className?: string; label?: string }) {
   return (
-    <span className={`pointer-events-none absolute bottom-2 left-2 rounded-full bg-black/60 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur ${className}`}>
+    <span className={`pointer-events-none absolute bottom-2 left-2 rounded-full bg-surface-dark/70 px-2 py-0.5 text-2xs font-semibold text-ink-on-dark backdrop-blur ${className}`}>
       {label}
     </span>
   );

@@ -53,6 +53,7 @@ export async function POST(req: Request) {
     }
     const res = await fetch(`${url}/functions/v1/whatsapp-otp`, {
       method: "POST",
+      signal: AbortSignal.timeout(10000),
       headers: {
         Authorization: `Bearer ${session.access_token}`,
         "Content-Type": "application/json",

@@ -168,7 +168,7 @@ function EditorForm({ contributionId }: EditorProps) {
             role="tab"
             aria-selected={tab === langCode}
             onClick={() => setTab(langCode)}
-            className={`h-10 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${tab === langCode ? "border-b-2 border-accent text-accent" : "text-muted"}`}
+            className={`min-h-11 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${tab === langCode ? "border-b-2 border-accent text-accent" : "text-muted"}`}
           >
             {langCode === "id" ? "Bahasa Indonesia" : "English"}
             {langCode === "en" && enMissing && <span className="ml-2 rounded-full bg-warning-soft px-2 py-0.5 text-xs font-semibold text-warning">{t("tulis.enMissingBadge")}</span>}
@@ -204,7 +204,7 @@ function EditorForm({ contributionId }: EditorProps) {
                 { label: t("tulis.list"), icon: <List className="size-4" aria-hidden="true" />, fn: () => insertAround(bodyRef.current, "- ", "", bodyValue, setBodyValue) },
                 { label: t("tulis.link"), icon: <Link2 className="size-4" aria-hidden="true" />, fn: () => insertAround(bodyRef.current, "[", "](https://)", bodyValue, setBodyValue) },
               ].map((b) => (
-                <button key={b.label} type="button" aria-label={b.label} aria-pressed={false} onClick={b.fn} disabled={locked} className="flex size-9 items-center justify-center rounded-md text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50">
+                <button key={b.label} type="button" aria-label={b.label} aria-pressed={false} onClick={b.fn} disabled={locked} className="flex size-11 items-center justify-center rounded-md text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50">
                   {b.icon}
                 </button>
               ))}
@@ -275,7 +275,7 @@ function EditorForm({ contributionId }: EditorProps) {
           <div className="rounded-lg border border-line bg-canvas p-4">
             <h2 className="text-base font-semibold text-ink">{t("tulis.gallery")}</h2>
             <p className="mt-1 text-sm text-muted">{t("tulis.galleryNote")}</p>
-            <label htmlFor="foto" className="mt-3 inline-flex h-10 cursor-pointer items-center gap-2 rounded-md border border-line bg-canvas px-4 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
+            <label htmlFor="foto" className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-line bg-canvas px-4 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
               <ImagePlus className="size-4" aria-hidden="true" /> {t("tulis.choosePhoto")}
             </label>
             <input

@@ -1,9 +1,32 @@
 // Rate limit sederhana (token bucket in-memory, per proses).
-// Cukup untuk satu instance Vercel kecil; bila scale-out, ganti ke Upstash
-// Redis (env UPSTASH_REDIS_REST_URL/TOKEN) tanpa mengubah pemakaian.
-// Diterapkan di: signup, kirim OTP, reset kata sandi, kirim pesan, komentar.
-// Batas default: 5 percobaan / 15 menit per kunci (IP + aksi).
+// BATAS YANG DIKETAHUI (jangan diklaim lebih kuat dari ini): bucket hidup
+// per instance serverless — batas efektif = limit x jumlah instance aktif,
+// cold start mereset hitungan, dan kunci IP dari x-forwarded-for hanya
+// dapat dipercaya di belakang platform yang mengisinya (Vercel). Untuk
+// batas yang konsisten antar-instance perlu store bersama (mis. Upstash
+// Redis) — itu layanan/env baru, menunggu persetujuan pemilik; jangan
+// pasang diam-diam. Aksi paling sensitif (OTP/lisensi) juga punya batas
+// server-side di Edge Function/DB sebagai lapis kedua.
+// Diterapkan di: signup, OTP email/WA, reset kata sandi, lisensi, AI chat,
+// penerjemah, komentar, listing, pesan, kontribusi, info warga, view
+// artikel, report listing, registrasi device, login Google, hapus akun,
+// feedback/itinerary AI. Batas default: 5 / 15 menit per kunci (IP + aksi);
+// respons 429 menyertakan header Retry-After.
 const buckets = new Map<string, { tokens: number; resetAt: number }>();
+const MAX_BUCKETS = 5000;
+let callsSinceSweep = 0;
+
+/** Buang bucket kedaluwarsa; bila masih di atas cap, buang yang tertua. */
+function sweep(now: number): void {
+  for (const [key, b] of buckets) {
+    if (now >= b.resetAt) buckets.delete(key);
+  }
+  while (buckets.size > MAX_BUCKETS) {
+    const oldest = buckets.keys().next().value;
+    if (oldest === undefined) break;
+    buckets.delete(oldest);
+  }
+}
 
 export interface RateLimitResult { ok: boolean; retryAfterSec: number }
 
@@ -13,6 +36,12 @@ export function rateLimit(
   windowMs = 15 * 60 * 1000,
 ): RateLimitResult {
   const now = Date.now();
+  // Sapu berkala agar kunci unik (IP berputar) tidak menumpuk selamanya
+  // di instance berumur panjang (kebocoran memori / DoS memori).
+  if (++callsSinceSweep >= 256 || buckets.size > MAX_BUCKETS) {
+    callsSinceSweep = 0;
+    sweep(now);
+  }
   const b = buckets.get(key);
   if (!b || now >= b.resetAt) {
     buckets.set(key, { tokens: limit - 1, resetAt: now + windowMs });

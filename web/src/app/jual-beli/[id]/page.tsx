@@ -3,6 +3,7 @@
 // publik; detail penuh hanya bila login + email terverifikasi / pemilik / admin.
 // Aksi (simpan/suka, chat, lapor) di actions.tsx (client island).
 import type { Metadata } from "next";
+import Image from "next/image";
 import { SECTION_ILLUSTRATIONS } from "@/lib/illustrations";
 import { notFound } from "next/navigation";
 import { getListing } from "@/lib/marketplace";
@@ -15,15 +16,19 @@ import { ListingActions } from "./actions";
 import { getServerLang } from "@/lib/i18n-server";
 import { t, LISTING_CATEGORY_NAMES_EN } from "@/lib/i18n";
 import { OfficialIcon } from "@/components/official-links";
+import { JsonLd } from "@/components/json-ld";
+import { siteUrl } from "@/lib/site-url";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const listing = await getListing(id, null);
   if (!listing) return { title: "Penawaran tidak ditemukan" };
+  const description = `${listing.title} — ${formatListingPrice(listing.price_cents)} di Jual Beli Belitung (iTAP).`;
   return {
     title: listing.title,
-    description: `${listing.title} — ${formatListingPrice(listing.price_cents)} di Jual Beli Belitung (iTAP).`,
+    description,
     alternates: { canonical: `/jual-beli/${id}` },
+    openGraph: { title: `${listing.title} · Jual Beli Belitung`, description, url: `/jual-beli/${id}` },
   };
 }
 
@@ -38,8 +43,37 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
   const isOwner = profile?.id === listing.seller_id;
   const photoCount = listing.photos?.length ?? 0;
 
+  const base = siteUrl();
+  const firstPhoto = listing.photos?.[0] ? listingPhotoUrl(listing.photos[0].storage_path) : null;
   return (
     <div className="flex flex-col gap-6 py-8">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "Product",
+            name: listing.title,
+            url: `${base}/jual-beli/${listing.id}`,
+            ...(firstPhoto ? { image: firstPhoto } : {}),
+            offers: {
+              "@type": "Offer",
+              priceCurrency: "IDR",
+              price: Math.round(listing.price_cents / 100),
+              availability: listing.status === "terjual" ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+              url: `${base}/jual-beli/${listing.id}`,
+            },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "iTAP Belitung", item: base },
+              { "@type": "ListItem", position: 2, name: "Jual Beli Belitung", item: `${base}/jual-beli` },
+              { "@type": "ListItem", position: 3, name: listing.title, item: `${base}/jual-beli/${listing.id}` },
+            ],
+          },
+        ]}
+      />
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-medium uppercase tracking-widest text-accent">{t(lang, "nav.marketplace")} · {listing.category ? (lang === "en" ? LISTING_CATEGORY_NAMES_EN[listing.category] ?? listing.category : LISTING_CATEGORY_LABELS[listing.category as keyof typeof LISTING_CATEGORY_LABELS] ?? listing.category) : t(lang, "market.offer")}</p>
@@ -53,11 +87,11 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
 
       {photoCount > 0 ? (
         <div className="grid gap-3 sm:grid-cols-2">
-          {listing.photos!.map((p) => {
+          {listing.photos!.map((p, i) => {
             const url = listingPhotoUrl(p.storage_path);
             return url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img key={p.storage_path} src={url} alt={`Foto ${listing.title}`} className="aspect-video w-full rounded-lg border border-line object-cover" loading="lazy" />
+              <img key={p.storage_path} src={url} alt={`Foto ${listing.title}`} className="aspect-video w-full rounded-lg border border-line object-cover" loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : undefined} decoding="async" />
             ) : (
               <p key={p.storage_path} className="rounded-lg border border-line bg-canvas p-4 text-sm text-muted">
                 {t(lang, "market.photoStorageNote")}
@@ -68,8 +102,7 @@ export default async function ListingDetailPage({ params }: { params: Promise<{ 
       ) : (
         <figure className="overflow-hidden rounded-lg border border-line bg-surface">
           {/* Penjual belum unggah foto -> ilustrasi jual beli iTAP + keterangan jujur */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={SECTION_ILLUSTRATIONS.jualBeli.src} alt={SECTION_ILLUSTRATIONS.jualBeli.alt} className="aspect-video w-full object-cover" data-illustration="true" />
+          <Image src={SECTION_ILLUSTRATIONS.jualBeli.src} alt={SECTION_ILLUSTRATIONS.jualBeli.alt} width={1200} height={675} sizes="(max-width: 768px) 100vw, 768px" className="aspect-video w-full object-cover" data-illustration="true" />
           <figcaption className="px-4 py-2 text-center text-sm text-muted">{t(lang, "market.noPhotoDetail")}</figcaption>
         </figure>
       )}

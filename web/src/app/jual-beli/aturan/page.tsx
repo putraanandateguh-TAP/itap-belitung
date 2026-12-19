@@ -95,12 +95,12 @@ export default function AturanPage() {
         </Banner>
       ) : (
         <div className="flex flex-col gap-3 rounded-lg border border-line bg-canvas p-4">
-          <label className="flex items-start gap-2 text-sm text-ink">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink">
             <input
               type="checkbox"
               checked={agreed}
               onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 size-4 accent-accent"
+              className="size-5 shrink-0 accent-accent"
             />
             {t("rules.agreeLabel")}
           </label>

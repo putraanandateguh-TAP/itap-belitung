@@ -4,6 +4,79 @@ Format: commit terstruktur di atas fondasi `9cec2bf` (head PR #64, mockup
 navy–turquoise–pasir 19 Des 2026). Branch ini **belum merge** dan **belum
 deploy production**; menunggu review pemilik.
 
+## v2.1 — 19 Desember 2026 (belum commit terstruktur/merge; menunggu PR #65)
+
+Perubahan v2.1 di worktree branch `redesign/itap-v2` sesudah Fase 1–2.
+Belum merge ke `main`, belum deploy production.
+
+### Responsive Fase 2.1
+- Nav desktop 11/11 item terlihat satu baris di 1280–1536px; mobile
+  360–430px tanpa overflow horizontal; pencarian proporsional; kartu info
+  cepat tanpa truncate pemotong label/sumber; safe-area bottom nav +
+  footer; target sentuh mobile 44px (pil desktop 40px untuk mouse).
+- Banner demo logika baru seed/preview/force: tampil bila mode seed aktif,
+  environment preview, atau `NEXT_PUBLIC_DEMO_BANNER=true`; label seed
+  tidak bisa disembunyikan, production ber-DB tidak berlabel demo.
+  `useSeed` diganti nama `isSeedMode`. Bukti: `RESPONSIVE_QA.md`.
+
+### Keamanan
+- `/api/img`: redirect manual maks 3 hop dengan validasi ulang tiap hop +
+  batas baca streaming 20 MB (`web/src/lib/img-proxy.ts`), unit test 6/6.
+  Risiko sisa DNS rebinding dicatat, tidak diklaim tuntas.
+- Timeout fetch server: Resend 8 dtk, WhatsApp OTP 10 dtk, hapus akun
+  10 dtk, dan fetch server lain (`AbortSignal.timeout`).
+- Rate limit diperluas ke 25 route + header `Retry-After` + sweep/cap
+  bucket 5000; batas in-memory per instance didokumentasikan (store
+  bersama berbayar = keputusan pemilik).
+- Header: HSTS, `upgrade-insecure-requests`,
+  `X-Permitted-Cross-Domain-Policies`. Cron secret constant-time.
+- Redirect URL lama terverifikasi: `/generator`, `/paket-kreator`,
+  `/prompt-pack` → `/produk`; `/iklan`, `/jasa-web`, `/jasa-chatbot`,
+  `/kelas-ai` → `/jasa`; `/privasi.html` → `/privasi`.
+
+### Fitur stub jadi nyata + lokal perangkat
+- AI feedback + simpan itinerary: implementasi nyata (auth, ownership,
+  validasi, rate limit; 503 jujur tanpa DB). `reason` feedback belum
+  tersimpan — butuh migrasi kolom (keputusan pemilik).
+- PWA: manifest + ikon 192/512/maskable dari ikon existing, `sw.js`
+  network-first halaman publik (`/api` + halaman pribadi tak pernah
+  di-cache), `offline.html`, update terkontrol tombol muat ulang.
+  Push notification belum (VAPID/env).
+- Riwayat pencarian lokal + bookmark artikel lokal
+  (`/artikel/tersimpan`): hanya `localStorage`, bisa dihapus; sinkron
+  akun belum.
+- Undangan builder lokal gratis tanpa server; layanan penuh
+  RSVP/tautan tamu/amplop belum (DB+pembayaran+keputusan).
+
+### Visual/SEO/a11y/perf + lint
+- 51 file halaman/komponen diselaraskan token; metadata layout per
+  halaman; loading states per segmen; token warna kanal; sitemap/robots
+  diperbarui; alt/label/target sentuh diperbaiki.
+- ESLint 9 + `eslint-config-next`, config flat `web/eslint.config.mjs`:
+  0 error, 7 warning `exhaustive-deps` variabel `t`.
+
+### QA v2.1
+- Build hijau, typecheck hijau, lint 0 error, unit license 17/17 +
+  img-proxy 6/6. Script `web/tests/qa-final.mjs`: homepage 12 bagian,
+  54/54 link internal, overflow 0 di 360/390/1280/1440, axe 0 violations
+  di `/`, `/cari`, `/info-harian` (setelah fix aria logo), musik
+  play/pause/preferensi jalan (audio dibuat JS, bukan DOM awal),
+  manifest/SW/offline/redirect PASS.
+- NOT TESTED: Android asli, offline sungguhan putus jaringan, RLS/DB
+  production live, Lighthouse, E2E existing penuh, link eksternal.
+- Blocked/keputusan pemilik: merge PR #65 + deploy production; QRIS
+  dinamis, PPOB transaksi, CCTV, push (VAPID/env), WhatsApp OTP aktif
+  (env Meta), port AI generator berlisensi/BYOK + biaya, kasir/POS penuh,
+  undangan penuh, hapus backup sensitif ter-track + XSS statis lama,
+  rate-limit store bersama berbayar, migrasi kolom `reason`, verifikasi
+  env Vercel production (`DATABASE_URL`).
+
+### Dokumentasi v2.1
+- 16 dokumen `docs/itap-v2/` diperbarui ke keadaan setelah implementasi
+  v2.1 (9 dokumen lama + FEATURE_RECOVERY_ROADMAP, DATABASE_MAP,
+  API_INVENTORY, TECHNICAL_DEBT, RESPONSIVE_QA, VISUAL_AUDIT,
+  SECURITY_PRIORITIES).
+
 ## Fase 1–2 — 19 Desember 2026
 
 ### `fd9b324` feat(design): token palet master prompt + Plus Jakarta Sans
@@ -44,7 +117,8 @@ deploy production**; menunggu review pemilik.
 
 ## Belum dikerjakan (fase berikut, menunggu review/keputusan pemilik)
 
-Fase 3 redesign halaman lain, PWA/push, migrasi/redirect fitur statis
-(generator/kasir/undangan/QRIS/PPOB/CCTV), redirect rute jualan lama 404,
-timeout Resend/WhatsApp-OTP, validasi redirect proxy gambar, Lighthouse,
-uji Android asli, red-team RLS live.
+(Diperbarui v2.1: PWA dasar, redirect rute lama, timeout, dan validasi
+redirect proxy gambar sudah dikerjakan — lihat entri v2.1 di atas.) Masih
+belum: push notification, migrasi generator/kasir/undangan penuh/QRIS/
+PPOB/CCTV, Lighthouse, uji Android asli, red-team RLS live, merge PR #65
++ deploy production.

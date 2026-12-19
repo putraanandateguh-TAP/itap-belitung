@@ -48,3 +48,53 @@ Perbaikan temuan di atas adalah fase berikutnya dan sebagian menunggu
 keputusan pemilik (migrasi/redirect/arsip fitur statis). Branch ini berhenti
 di Fase 1–2 untuk review; **jangan merge/deploy production sebelum review
 Teguh**.
+
+## Hasil v2.1 (19 Desember 2026)
+
+### PASS (terbukti lokal, mode seed + fetch live; bukan DB production)
+
+| Uji | Hasil | Bukti/cara |
+|---|---|---|
+| Build produksi lokal `web/` | PASS | `next build` hijau |
+| Typecheck | PASS | hijau |
+| Lint ESLint 9 flat (`eslint-config-next`) | PASS 0 error | 7 warning `exhaustive-deps` variabel `t` (tercatat, bukan disembunyikan) |
+| Unit test license | PASS 17/17 | `web/tests/license.test.ts` |
+| Unit test img-proxy | PASS 6/6 | `web/tests/img-proxy.test.ts` (redirect maks 3 hop tervalidasi + batas streaming 20 MB) |
+| QA final homepage 12 bagian | PASS | `web/tests/qa-final.mjs` |
+| Link internal | PASS 54/54 | `qa-final.mjs` |
+| Overflow horizontal 360/390/1280/1440 | PASS 0 | `qa-final.mjs`; rentang penuh 360–430 + 1280–1536 di `RESPONSIVE_QA.md` (nav desktop 11/11) |
+| Axe `/`, `/cari`, `/info-harian` | PASS 0 violations | `qa-final.mjs`, setelah fix aria logo |
+| Musik play/pause/preferensi | PASS (lokal) | elemen audio dibuat JS, bukan di DOM awal |
+| Manifest / service worker / offline / redirect URL lama | PASS (lokal) | `qa-final.mjs`; redirect `/generator` dkk → `/produk`, `/iklan` dkk → `/jasa`, `/privasi.html` → `/privasi` |
+
+### NOT TESTED v2.1 (eksplisit, belum boleh diklaim PASS)
+
+- Android asli (install PWA, safe-area notch, keyboard, musik/MediaSession
+  di perangkat nyata).
+- Offline sungguhan saat jaringan putus (service worker baru terverifikasi
+  lokal, bukan uji putus jaringan nyata).
+- RLS/DB production live (red-team anon per tabel belum dijalankan ulang).
+- Lighthouse / Core Web Vitals.
+- E2E existing penuh (13 spec Playwright tidak dijalankan penuh di v2.1).
+- Link eksternal (wa.me, GrabFood/GoFood, operator, medsos) secara live.
+- Env Vercel production (termasuk `DATABASE_URL`, banner demo, kunci
+  Gemini/Resend/Meta WhatsApp).
+
+### Temuan lama yang kini tertutup v2.1
+
+Rute jualan lama 404 (redirect terverifikasi), PWA dasar di `web/`,
+simpan itinerary + AI feedback stub 501 (kini implementasi nyata, 503
+jujur tanpa DB; `reason` belum tersimpan), timeout Resend/WhatsApp-OTP/
+hapus akun, SSRF redirect `/api/img`, rate limit diperluas +
+`Retry-After` + cap bucket.
+
+### Masih terbuka / blocked
+
+**Blocked / keputusan pemilik (belum dikerjakan, jangan diklaim selesai):**
+merge PR #65 + deploy production; QRIS dinamis, PPOB transaksi, CCTV, push
+notification (butuh VAPID/env), WhatsApp OTP aktif (env Meta), port AI
+generator berlisensi/BYOK + biaya, kasir/POS penuh, undangan penuh
+(RSVP/tautan tamu/amplop), hapus backup sensitif ter-track + XSS statis lama
+(situs lama tidak terlayani di domain utama), rate-limit store bersama
+berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
+(termasuk `DATABASE_URL`).

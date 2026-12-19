@@ -36,8 +36,13 @@ export async function requireSession(): Promise<
 }
 
 /** Rate limit untuk satu aksi; kembalikan Response 429 bila kena batas. */
-export function checkRateLimit(req: Request, action: string, limit = 5): Response | null {
-  const r = rateLimit(rateLimitKey(req, action), limit);
+export function checkRateLimit(
+  req: Request,
+  action: string,
+  limit = 5,
+  windowMs?: number,
+): Response | null {
+  const r = rateLimit(rateLimitKey(req, action), limit, windowMs);
   return r.ok ? null : rateLimitResponse(r.retryAfterSec);
 }
 

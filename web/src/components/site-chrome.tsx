@@ -112,24 +112,24 @@ export function SiteHeader() {
       </div>
 
       {/* Baris logo + aksi */}
-      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-3 px-4">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-turquoise" aria-label="iTAP Belitung — Beranda">
-          <span className="inline-flex rounded-xl bg-canvas p-1"><Image src="/images/logo-itap-belitung.png" alt="" width={1536} height={1024} sizes="96px" className="h-9 w-auto" priority /></span>
+      <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-2 px-3 min-[400px]:px-4 sm:gap-3">
+        <Link href="/" className="flex min-h-11 min-w-0 shrink items-center gap-2 rounded-xl sm:gap-2.5 focus-visible:outline-2 focus-visible:outline-turquoise">
+          <span className="inline-flex rounded-xl bg-canvas p-1"><Image src="/images/logo-itap-belitung.png" alt="" width={1536} height={1024} sizes="96px" className="h-8 w-auto sm:h-9" priority /></span>
           <span className="leading-tight">
-            <span className="flex items-center gap-1.5 text-lg font-extrabold tracking-tight">iTAP <span className="rounded-md bg-turquoise px-1.5 py-0.5 text-[11px] font-extrabold tracking-widest text-surface-dark">BELITUNG</span></span>
+            <span className="flex items-center gap-1.5 whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg">iTAP <span className="rounded-md bg-turquoise px-1 py-0.5 text-[10px] font-extrabold tracking-widest text-surface-dark sm:px-1.5 sm:text-[11px]">BELITUNG</span></span>
             <span className="hidden text-[11px] text-white/75 sm:block">Cuaca • Wisata • Rasa • Cerita Pulau</span>
           </span>
         </Link>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
           <MusicPlayer />
-          <Link href="/cari" aria-label={t("nav.searchContent")} className="inline-flex h-10 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 text-sm font-semibold text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise">
+          <Link href="/cari" aria-label={t("nav.searchContent")} className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 text-sm font-semibold text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise">
             <Search className="size-5" aria-hidden="true" />
             <span className="hidden md:inline">{t("common.search")}</span>
           </Link>
           {session ? (
             <span className="hidden items-center gap-2 sm:inline-flex">
-              <Link href="/pengaturan" className="inline-flex h-10 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 text-sm font-semibold text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise">
+              <Link href="/pengaturan" className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 text-sm font-semibold text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise">
                 <User className="size-4" aria-hidden="true" />
                 {session.displayName ?? session.email}
               </Link>
@@ -137,20 +137,20 @@ export function SiteHeader() {
                 type="button"
                 onClick={async () => { await signOut(); router.push("/"); router.refresh(); }}
                 aria-label={t("nav.signOut")}
-                className="flex size-10 items-center justify-center rounded-full text-ink-on-dark hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-turquoise"
+                className="flex size-11 items-center justify-center rounded-full text-ink-on-dark hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-turquoise"
               >
                 <LogOut className="size-5" aria-hidden="true" />
               </button>
             </span>
           ) : (
-            <Link href="/masuk" className="hidden h-10 items-center gap-2 rounded-full bg-turquoise px-4 text-sm font-bold text-surface-dark shadow-sm hover:brightness-110 focus-visible:outline-2 focus-visible:outline-turquoise sm:inline-flex">
+            <Link href="/masuk" className="hidden h-11 items-center gap-2 rounded-full bg-turquoise px-4 text-sm font-bold text-surface-dark shadow-sm hover:brightness-110 focus-visible:outline-2 focus-visible:outline-turquoise sm:inline-flex">
               <UserRound className="size-4" aria-hidden="true" />
               {t("nav.signIn")}
             </Link>
           )}
           <button
             type="button"
-            className="flex size-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise"
+            className="flex size-11 items-center justify-center rounded-full border border-white/25 bg-white/10 text-ink-on-dark hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-turquoise"
             aria-expanded={menuOpen}
             aria-label={menuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             onClick={() => setMenuOpen((v) => !v)}
@@ -161,8 +161,11 @@ export function SiteHeader() {
       </div>
 
       {/* Baris kanal berbentuk pil — bisa digeser di HP */}
-      <nav aria-label={t("nav.mainChannels")} className="border-t border-white/10">
-        <ul ref={pillRow} className="swipe-row relative mx-auto max-w-[1200px] gap-2 px-4 py-2">
+      <nav aria-label={t("nav.mainChannels")} className="relative border-t border-white/10">
+        {/* Fase 2.1: <lg baris pil digeser (fade kanan = petunjuk geser);
+            >=lg pil kompak + wrap di tengah supaya SEMUA item terlihat,
+            tidak ada yang terpotong di tepi (temuan 1440px). */}
+        <ul ref={pillRow} className="swipe-row relative mx-auto max-w-[1200px] gap-1.5 px-4 py-2 lg:flex-wrap lg:justify-center lg:overflow-visible lg:gap-1 xl:gap-1.5">
           {PILL_LINKS.map((l) => {
             const active = isActive(l.href);
             const Icon = l.icon;
@@ -171,24 +174,25 @@ export function SiteHeader() {
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={`inline-flex h-9 items-center gap-2 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-turquoise ${active ? "bg-turquoise text-surface-dark shadow-sm" : "text-white/85 hover:bg-white/10"}`}
+                  className={`inline-flex h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-turquoise lg:h-10 lg:px-2.5 lg:text-[13px] xl:px-3 xl:text-sm ${active ? "bg-turquoise text-surface-dark shadow-sm" : "text-white/85 hover:bg-white/10"}`}
                 >
-                  <Icon className={`size-4 ${active ? "text-surface-dark" : "text-turquoise"}`} aria-hidden="true" />
+                  <Icon className={`size-4 shrink-0 lg:size-3.5 xl:size-4 ${active ? "text-surface-dark" : "text-turquoise"}`} aria-hidden="true" />
                   {l.label}
                 </Link>
               </li>
             );
           })}
         </ul>
+        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-surface-dark to-transparent lg:hidden" />
       </nav>
 
       {menuOpen && (
         <nav aria-label={t("nav.mobileMenu")} className="max-h-[70vh] overflow-y-auto border-t border-line bg-canvas px-4 py-3">
           <ul className="mx-auto grid max-w-[1200px] gap-1 sm:grid-cols-2 lg:grid-cols-3">
-            <li><Link href="/" onClick={() => setMenuOpen(false)} className="block rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">{t("nav.home")}</Link></li>
+            <li><Link href="/" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">{t("nav.home")}</Link></li>
             {CHANNEL_LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={() => setMenuOpen(false)} className="block rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">
+                <Link href={l.href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">
                   {l.label}
                 </Link>
               </li>
@@ -202,14 +206,14 @@ export function SiteHeader() {
               ...MORE_LINKS,
             ].map((l) => (
               <li key={l.href}>
-                <Link href={l.href} onClick={() => setMenuOpen(false)} className="block rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">
+                <Link href={l.href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center rounded-md px-3 py-2 text-sm font-semibold text-ink hover:bg-surface">
                   {t(l.key)}
                 </Link>
               </li>
             ))}
             {!session && (
               <li className="pt-2 sm:col-span-2 lg:col-span-3">
-                <Link href="/masuk" onClick={() => setMenuOpen(false)} className="flex h-10 items-center justify-center rounded-full bg-surface-dark px-4 text-sm font-semibold text-ink-on-dark">
+                <Link href="/masuk" onClick={() => setMenuOpen(false)} className="flex h-11 items-center justify-center rounded-full bg-surface-dark px-4 text-sm font-semibold text-ink-on-dark">
                   {t("nav.signIn")}
                 </Link>
               </li>
@@ -241,17 +245,17 @@ export function BottomNav() {
         <Link
           href={href}
           aria-current={active ? "page" : undefined}
-          className={`relative flex flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-accent ${active ? "text-accent" : "text-muted"}`}
+          className={`relative flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 py-1.5 text-[11px] font-semibold focus-visible:outline-2 focus-visible:outline-accent ${active ? "text-accent" : "text-muted"}`}
         >
           {active && <span aria-hidden="true" className="absolute -top-1.5 h-1 w-6 rounded-full bg-turquoise" />}
-          <Icon className="size-5" aria-hidden="true" />
-          {label}
+          <Icon className="size-5 shrink-0" aria-hidden="true" />
+          <span className="max-w-full truncate">{label}</span>
         </Link>
       </li>
     );
   };
   return (
-    <nav aria-label={t("nav.bottomNav")} className="fixed inset-x-3 bottom-3 z-40 md:hidden">
+    <nav aria-label={t("nav.bottomNav")} className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 md:hidden">
       <ul className="flex items-end rounded-3xl border border-line bg-canvas/95 px-2 pb-1 pt-2 shadow-pop backdrop-blur">
         <Item {...items[0]} />
         <Item {...items[1]} />
@@ -272,15 +276,15 @@ export function BottomNav() {
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ showDemo = false }: { showDemo?: boolean }) {
   const { lang, t } = useLanguage();
   const CHANNEL_LINKS = CHANNEL_KEYS.map((c) => ({
     href: `/kanal/${c}`,
     label: channelLabel(c, lang),
   }));
   return (
-    <footer className="mt-16 rounded-t-[28px] bg-surface-dark pb-24 text-ink-on-dark md:pb-0">
-      <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-12 md:grid-cols-4">
+    <footer className="mt-16 rounded-t-[28px] bg-surface-dark pb-[calc(7rem+env(safe-area-inset-bottom))] text-ink-on-dark md:pb-0">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 py-12 md:grid-cols-4 [&>*]:min-w-0">
         <div>
           <p className="inline-flex items-center gap-2 text-lg font-bold">
             <span className="inline-flex rounded-xl bg-canvas p-1"><Image src="/images/logo-itap-belitung.png" alt="" width={1536} height={1024} sizes="96px" className="h-8 w-auto" /></span>
@@ -309,38 +313,38 @@ export function SiteFooter() {
         </div>
         <nav aria-label={t("nav.channels")}>
           <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{t("nav.channels")}</p>
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
+          <ul className="mt-3 flex flex-col gap-0 text-sm md:gap-2">
             {CHANNEL_LINKS.map((l) => (
-              <li key={l.href}><Link href={l.href} className="text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent">{l.label}</Link></li>
+              <li key={l.href}><Link href={l.href} className="inline-flex min-h-11 items-center text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{l.label}</Link></li>
             ))}
             {/* Hub cerita budaya (/budaya) — label dibedakan ("Budaya Belitung")
                 supaya tidak dobel dengan "Budaya" (/kanal/budaya) di atas.
                 Sebelumnya tautan ini salah masuk di kolom "Info Harian". */}
-            <li><Link href="/budaya" className="text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("budaya.title")}</Link></li>
+            <li><Link href="/budaya" className="inline-flex min-h-11 items-center text-ink-on-dark hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("budaya.title")}</Link></li>
           </ul>
         </nav>
         <nav aria-label={t("nav.dailyInfo")}>
           <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{t("nav.dailyInfoItap")}</p>
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
-            <li><Link href="/info-harian" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.dailyInfo")}</Link></li>
-            <li><Link href="/cari" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.ai")}</Link></li>
-            <li><Link href="/penerjemah" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.translator")}</Link></li>
-            <li><Link href="/harga-pangan" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.foodPrices")}</Link></li>
-            <li><Link href="/kurs" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.rates")}</Link></li>
-            <li><Link href="/lowongan" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.jobs")}</Link></li>
-            <li><Link href="/produk" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.digitalProducts")}</Link></li>
-            <li><Link href="/jasa" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.services")}</Link></li>
-            <li><Link href="/kedai" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.kedai")}</Link></li>
+          <ul className="mt-3 flex flex-col gap-0 text-sm md:gap-2">
+            <li><Link href="/info-harian" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.dailyInfo")}</Link></li>
+            <li><Link href="/cari" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.ai")}</Link></li>
+            <li><Link href="/penerjemah" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.translator")}</Link></li>
+            <li><Link href="/harga-pangan" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.foodPrices")}</Link></li>
+            <li><Link href="/kurs" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.rates")}</Link></li>
+            <li><Link href="/lowongan" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.jobs")}</Link></li>
+            <li><Link href="/produk" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.digitalProducts")}</Link></li>
+            <li><Link href="/jasa" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.services")}</Link></li>
+            <li><Link href="/kedai" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.kedai")}</Link></li>
           </ul>
         </nav>
         <nav aria-label={t("nav.about")}>
           <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{t("nav.about")}</p>
-          <ul className="mt-3 flex flex-col gap-2 text-sm">
-            <li><Link href="/kontributor" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.becomeContributor")}</Link></li>
-            <li><Link href="/redaksi" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.editorial")}</Link></li>
-            <li><Link href="/privasi" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.privacy")}</Link></li>
-            <li><Link href="/ketentuan" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("nav.terms")}</Link></li>
-            <li><Link href="/masuk" className="hover:underline focus-visible:outline-2 focus-visible:outline-accent">{t("common.signInSignUp")}</Link></li>
+          <ul className="mt-3 flex flex-col gap-0 text-sm md:gap-2">
+            <li><Link href="/kontributor" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.becomeContributor")}</Link></li>
+            <li><Link href="/redaksi" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.editorial")}</Link></li>
+            <li><Link href="/privasi" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.privacy")}</Link></li>
+            <li><Link href="/ketentuan" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.terms")}</Link></li>
+            <li><Link href="/masuk" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("common.signInSignUp")}</Link></li>
           </ul>
         </nav>
       </div>
@@ -350,7 +354,7 @@ export function SiteFooter() {
           <p className="mt-2">
             {t("footer.copyright")}
             {/* P1 (M8): penanda demo di footer ikut saklar yang sama dengan banner atas. */}
-            {process.env.NEXT_PUBLIC_DEMO_BANNER !== "false" && ` ${t("footer.demo")}`}
+            {showDemo && ` ${t("footer.demo")}`}
           </p>
         </div>
       </div>

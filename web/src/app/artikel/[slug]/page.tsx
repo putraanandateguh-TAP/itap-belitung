@@ -17,6 +17,7 @@ import { CommentSection } from "./comments";
 import { ArticleContent } from "./article-content";
 import { JsonLd } from "@/components/json-ld";
 import { OfficialIcon } from "@/components/official-links";
+import { BookmarkButton } from "@/components/bookmark-button";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -110,6 +111,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         {" / "}
         <span aria-current="page">{categoryNameValue}</span>
       </nav>
+
+      <div className="mt-4">
+        <BookmarkButton slug={article.slug} title={article.title_id} channel={article.channel} />
+      </div>
 
       <ArticleContent
         article={article}

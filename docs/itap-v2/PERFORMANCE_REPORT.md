@@ -46,3 +46,26 @@ Lighthouse (mobile/desktop), Core Web Vitals lapangan, kecepatan di Android
 asli/jaringan Belitung, beban DB production, waktu respons API production,
 performa halaman selain homepage setelah perubahan token. Semua masuk QC
 fase berikutnya sebelum klaim performa apa pun.
+
+## Pembaruan v2.1 (19 Desember 2026)
+
+- Build produksi lokal hijau, typecheck hijau, lint 0 error (7 warning
+  `exhaustive-deps` `t`). Angka First Load JS v2.1 tidak dicatat ulang di
+  dokumen ini — jangan kutip angka Fase 1–2 (161 kB/103 kB) sebagai angka
+  v2.1.
+- **PWA**: service worker network-first halaman publik (selalu segar bila
+  online, cache hanya cadangan offline), `/api` dan halaman pribadi tidak
+  pernah di-cache — data harian tidak disajikan basi dari cache. Manifest
+  + ikon 192/512/maskable + `offline.html`.
+- **Responsive**: overflow horizontal 0 terukur di 360/390/1280/1440
+  (QA `web/tests/qa-final.mjs`) dan 360–430 + 1280–1536 pada
+  `RESPONSIVE_QA.md`; nav desktop 11/11 tanpa scroll tersembunyi.
+- **Loading states** per segmen mengurangi skeleton homepage yang salah
+  konteks; metadata per halaman + sitemap/robots diperbarui.
+- Proxy `/api/img`: baca body streaming berbatas 20 MB (memori fungsi
+  terlindung dari respons raksasa), redirect manual maks 3 hop.
+- Musik: elemen audio dibuat JS saat dibutuhkan (bukan di DOM awal);
+  play/pause/preferensi terverifikasi QA lokal.
+- **NOT TESTED tetap**: Lighthouse, Core Web Vitals, Android asli,
+  offline sungguhan putus jaringan, beban DB/API production, link
+  eksternal. Tidak ada klaim skor performa v2.1.

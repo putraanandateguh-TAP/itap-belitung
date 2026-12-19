@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/info-harian/darurat" },
   title: "Nomor Darurat Belitung",
   description: "Nomor darurat Belitung: polisi, damkar, ambulans, SAR, PLN, dan rumah sakit.",
+  openGraph: { title: "Nomor Darurat Belitung · iTAP Belitung", description: "Nomor darurat Belitung: polisi, damkar, ambulans, SAR, PLN, dan rumah sakit.", url: "/info-harian/darurat" },
 };
 
 export default async function DaruratPage() {
@@ -16,7 +17,7 @@ export default async function DaruratPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.emergencyTitle")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "info.emergencyTitle")}</h1>
         <p className="mt-1 text-sm text-muted">
           {t(lang, "info.emergencyTap")}
         </p>

@@ -43,7 +43,7 @@ export function ChannelFilterForm({
           id="filter-category"
           name="category"
           defaultValue={current.category}
-          className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
+          className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
         >
           <option value="">{t("kanal.allCategories")}</option>
           {categories.map((c) => (
@@ -57,7 +57,7 @@ export function ChannelFilterForm({
           id="filter-sort"
           name="sort"
           defaultValue={current.sort}
-          className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
+          className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
         >
           <option value="terbaru">{t("kanal.newest")}</option>
           <option value="terpopuler">{t("kanal.mostPopular")}</option>

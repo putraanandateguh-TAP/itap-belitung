@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/harga-pangan" },
   title: "Harga Pangan Harian Belitung",
   description: "Harga pangan harian di Pasar Tanjung Pandan, Belitung — dari ADAT Belitung dan Diskominfo Kab. Belitung.",
+  openGraph: { title: "Harga Pangan Harian Belitung · iTAP Belitung", description: "Harga pangan harian di Pasar Tanjung Pandan, Belitung — dari ADAT Belitung dan Diskominfo Kab. Belitung.", url: "/harga-pangan" },
 };
 
 export default async function HargaPanganPage() {
@@ -25,7 +26,7 @@ export default async function HargaPanganPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "food.title")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "food.title")}</h1>
         <p className="mt-1 text-sm text-muted">
           {prices.market} · {t(lang, "food.marketLabel")}: {formatDateLoose(prices.source_date, lang)} · {t(lang, "food.fetchedLabel")}: {formatDateTimeLoose(prices.fetched_at, lang)}
         </p>

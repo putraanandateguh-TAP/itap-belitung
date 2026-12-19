@@ -269,7 +269,7 @@ export function AiChat() {
                       type="button"
                       onClick={() => speak(m.text)}
                       aria-label={t("ai.listen")}
-                      className="inline-flex h-8 items-center gap-1 rounded-md border border-line bg-canvas px-2 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-md border border-line bg-canvas px-2 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
                     >
                       <Volume2 className="size-4" aria-hidden="true" /> {t("ai.listen")}
                     </button>
@@ -280,7 +280,7 @@ export function AiChat() {
                       disabled={voted[m.id] === "up"}
                       aria-label={t("ai.helpfulYes")}
                       aria-pressed={voted[m.id] === "up"}
-                      className={`inline-flex h-8 items-center gap-1 rounded-md border px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 ${voted[m.id] === "up" ? "border-accent bg-surface text-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
+                      className={`inline-flex min-h-11 items-center gap-1 rounded-md border px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 ${voted[m.id] === "up" ? "border-accent bg-surface text-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
                     >
                       <ThumbsUp className="size-4" aria-hidden="true" /> {t("common.yes")}
                     </button>
@@ -290,7 +290,7 @@ export function AiChat() {
                       disabled={voted[m.id] === "down"}
                       aria-label={t("ai.helpfulNo")}
                       aria-pressed={voted[m.id] === "down"}
-                      className={`inline-flex h-8 items-center gap-1 rounded-md border px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 ${voted[m.id] === "down" ? "border-accent bg-surface text-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
+                      className={`inline-flex min-h-11 items-center gap-1 rounded-md border px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 ${voted[m.id] === "down" ? "border-accent bg-surface text-accent" : "border-line bg-canvas text-ink hover:bg-surface"}`}
                     >
                       <ThumbsDown className="size-4" aria-hidden="true" /> {t("common.no")}
                     </button>
@@ -298,7 +298,7 @@ export function AiChat() {
                       type="button"
                       onClick={() => setReportFor(reportFor === m.id ? null : m.id)}
                       aria-expanded={reportFor === m.id}
-                      className="inline-flex h-8 items-center gap-1 rounded-md px-2 text-sm font-semibold text-danger hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
+                      className="inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-semibold text-danger hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
                     >
                       <Flag className="size-4" aria-hidden="true" /> {t("ai.reportWrong")}
                     </button>
@@ -372,7 +372,7 @@ export function AiChat() {
               aria-pressed={listening}
               aria-label={listening ? t("ai.voiceStop") : t("ai.voice")}
               title={voiceSupported ? t("ai.voiceNote") : t("ai.voiceUnsupported")}
-              className={`inline-flex h-10 items-center gap-2 rounded-md border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60 ${listening ? "border-danger bg-surface text-danger" : "border-line bg-canvas text-ink hover:bg-surface"}`}
+              className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60 ${listening ? "border-danger bg-surface text-danger" : "border-line bg-canvas text-ink hover:bg-surface"}`}
             >
               {listening ? <MicOff className="size-4" aria-hidden="true" /> : <Mic className="size-4" aria-hidden="true" />}
               {listening ? t("ai.voiceStop") : voiceSupported ? t("ai.voice") : t("ai.voiceUnsupportedShort")}

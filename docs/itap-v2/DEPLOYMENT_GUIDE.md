@@ -65,3 +65,42 @@ Vercel menyimpan deployment sebelumnya; rollback production = promosikan
 deployment lama dari dashboard Vercel (tindakan pemilik/atas persetujuan
 pemilik). Jangan mengedit `main` langsung untuk "memperbaiki cepat" tanpa
 PR, kecuali atas perintah eksplisit pemilik.
+
+## Pembaruan v2.1 (19 Desember 2026)
+
+- Keadaan: implementasi v2.1 selesai di branch `redesign/itap-v2`
+  (responsive, keamanan, PWA dasar, stub AI nyata, fitur lokal, visual/
+  SEO/a11y, lint ESLint 9). **Belum merge, belum deploy production** —
+  gerbangnya merge PR #65 + persetujuan eksplisit pemilik. Aturan keras
+  di atas tidak berubah.
+- Pemeriksaan lokal v2.1 yang sudah hijau: build, typecheck, lint
+  0 error (7 warning `exhaustive-deps` `t`), unit license 17/17 +
+  img-proxy 6/6, `web/tests/qa-final.mjs` (12 bagian, 54/54 link
+  internal, overflow 0, axe 0 di `/` `/cari` `/info-harian`, musik,
+  manifest/SW/offline/redirect PASS).
+- **Sebelum merge/deploy, verifikasi env Vercel production** (belum
+  terverifikasi dari repo — NOT TESTED): `DATABASE_URL` pooler port 6543
+  terisi (tanpa itu situs menyajikan seed berlabel banner demo),
+  `NEXT_PUBLIC_DEMO_BANNER` tidak dipaksa `true`, kunci
+  Gemini/Resend/Meta WhatsApp sesuai keputusan. Banner demo kini
+  otomatis: seed/preview/force.
+- Sesudah deploy (bila disetujui): verifikasi deployment READY, cek live
+  homepage + redirect URL lama (`/generator` → `/produk`, `/iklan` →
+  `/jasa`, `/privasi.html` → `/privasi`), manifest/service worker/
+  `offline.html` terlayani, header HSTS tampil, dan PWA tidak meng-cache
+  `/api`/halaman pribadi. Uji Android asli + offline putus jaringan +
+  RLS live tetap NOT TESTED sampai benar-benar dilakukan.
+- Rollback tidak berubah (promosikan deployment lama atas persetujuan
+  pemilik). Catatan PWA: service worker lama di perangkat pengguna
+  memperbarui lewat tombol muat ulang terkontrol; rollback server tidak
+  otomatis mencabut SW yang sudah terpasang — pertimbangkan saat
+  memutuskan rollback.
+
+**Blocked / keputusan pemilik (belum dikerjakan, jangan diklaim selesai):**
+merge PR #65 + deploy production; QRIS dinamis, PPOB transaksi, CCTV, push
+notification (butuh VAPID/env), WhatsApp OTP aktif (env Meta), port AI
+generator berlisensi/BYOK + biaya, kasir/POS penuh, undangan penuh
+(RSVP/tautan tamu/amplop), hapus backup sensitif ter-track + XSS statis lama
+(situs lama tidak terlayani di domain utama), rate-limit store bersama
+berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
+(termasuk `DATABASE_URL`).

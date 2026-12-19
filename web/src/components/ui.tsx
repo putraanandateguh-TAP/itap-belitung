@@ -7,7 +7,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import { cloneElement, isValidElement, type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactElement, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from "react";
 import { AlertTriangle, Info, Loader2, SearchX } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
 
@@ -27,10 +27,12 @@ const buttonVariants: Record<ButtonVariant, string> = {
   turquoise: "bg-turquoise font-bold text-surface-dark hover:brightness-110",
   coral: "bg-coral font-bold text-surface-dark hover:brightness-105",
 };
+// Target sentuh: md/lg ≥44px (V1 audit visual); sm 36px khusus baris
+// padat (tabel admin) — jangan pakai sm untuk CTA utama.
 const buttonSizes: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
-  lg: "h-12 px-6 text-base",
+  sm: "min-h-9 px-3 text-sm",
+  md: "min-h-11 px-4 text-sm",
+  lg: "min-h-12 px-6 text-base",
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -72,12 +74,18 @@ export function ButtonLink({ href, variant = "primary", size = "md", className =
 
 // --- #02 Kolom Input -----------------------------------------------------------
 export function Field({ label, hint, error, children, id }: { label: string; hint?: string; error?: string; children: ReactNode; id: string }) {
+  // Hubungkan hint/error ke kontrolnya (aria-describedby) supaya pembaca
+  // layar membacanya bersama label, bukan sebagai teks lepas.
+  const describedBy = error ? `${id}-error` : hint ? `${id}-hint` : undefined;
+  const control = isValidElement(children)
+    ? cloneElement(children as ReactElement<{ "aria-describedby"?: string }>, { "aria-describedby": describedBy })
+    : children;
   return (
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="text-sm font-semibold text-ink">
         {label}
       </label>
-      {children}
+      {control}
       {hint && !error && <p id={`${id}-hint`} className="text-sm text-muted">{hint}</p>}
       {error && (
         <p id={`${id}-error`} role="alert" className="text-sm text-danger">
@@ -89,7 +97,7 @@ export function Field({ label, hint, error, children, id }: { label: string; hin
 }
 
 const inputBase =
-  "h-10 w-full rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent disabled:bg-surface disabled:text-muted";
+  "min-h-11 w-full rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent disabled:bg-surface disabled:text-muted";
 
 export function TextInput({ error, ...rest }: InputHTMLAttributes<HTMLInputElement> & { error?: boolean }) {
   return <input aria-invalid={error || undefined} className={`${inputBase} ${error ? "border-danger" : ""}`} {...rest} />;
@@ -118,7 +126,7 @@ export function Switch({ checked, onChange, label, id }: { checked: boolean; onC
         aria-labelledby={`${id}-label`}
         id={id}
         onClick={() => onChange(!checked)}
-        className={`relative h-6 w-11 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-accent ${checked ? "bg-accent" : "bg-border"}`}
+        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors after:absolute after:-inset-y-2.5 after:inset-x-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-accent ${checked ? "bg-accent" : "bg-border"}`}
       >
         <span className={`absolute top-0.5 size-5 rounded-full bg-canvas shadow-sm transition-all ${checked ? "left-5" : "left-0.5"}`} />
       </button>
@@ -188,7 +196,7 @@ export function Banner({ tone = "info", children, onClose }: { tone?: "info" | "
       {tone === "info" ? <Info className="mt-0.5 size-5 shrink-0" aria-hidden="true" /> : <AlertTriangle className="mt-0.5 size-5 shrink-0" aria-hidden="true" />}
       <div className="flex-1">{children}</div>
       {onClose && (
-        <button type="button" onClick={onClose} aria-label={t("ui.closeWarning")} className="rounded p-1 hover:opacity-70 focus-visible:outline-2 focus-visible:outline-accent">
+        <button type="button" onClick={onClose} aria-label={t("ui.closeWarning")} className="-my-2 -mr-2 flex size-11 shrink-0 items-center justify-center rounded hover:opacity-70 focus-visible:outline-2 focus-visible:outline-accent">
           ✕
         </button>
       )}
@@ -239,11 +247,11 @@ export function Pagination({ page, totalPages, baseHref }: { page: number; total
   return (
     <nav aria-label={t("ui.pagination")} className="mt-8 flex items-center justify-center gap-2">
       {page > 1 ? (
-        <Link href={href(page - 1)} className="flex h-10 items-center rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
+        <Link href={href(page - 1)} className="flex min-h-11 items-center rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
           {t("ui.prev")}
         </Link>
       ) : (
-        <span aria-disabled="true" className="flex h-10 items-center rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-muted opacity-50">
+        <span aria-disabled="true" className="flex min-h-11 items-center rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-muted opacity-50">
           {t("ui.prev")}
         </span>
       )}
@@ -252,17 +260,17 @@ export function Pagination({ page, totalPages, baseHref }: { page: number; total
           key={p}
           href={href(p)}
           aria-current={p === page ? "page" : undefined}
-          className={`flex h-10 w-10 items-center justify-center rounded-md text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${p === page ? "bg-accent text-on-accent" : "border border-line bg-canvas text-ink hover:bg-surface"}`}
+          className={`flex min-h-11 w-11 items-center justify-center rounded-md text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${p === page ? "bg-accent text-on-accent" : "border border-line bg-canvas text-ink hover:bg-surface"}`}
         >
           {p}
         </Link>
       ))}
       {page < totalPages ? (
-        <Link href={href(page + 1)} className="flex h-10 items-center rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
+        <Link href={href(page + 1)} className="flex min-h-11 items-center rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
           {t("ui.next")}
         </Link>
       ) : (
-        <span aria-disabled="true" className="flex h-10 items-center rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-muted opacity-50">
+        <span aria-disabled="true" className="flex min-h-11 items-center rounded-md border border-line bg-canvas px-3 text-sm font-semibold text-muted opacity-50">
           {t("ui.next")}
         </span>
       )}
@@ -281,7 +289,7 @@ export function LanguagePicker({ value, onChange }: { value: "id" | "en"; onChan
           type="button"
           aria-pressed={value === lang}
           onClick={() => onChange(lang)}
-          className={`h-8 rounded-md px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${value === lang ? "bg-surface-alt text-accent-dark" : "text-muted"}`}
+          className={`min-h-10 min-w-11 rounded-md px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${value === lang ? "bg-surface-alt text-accent-dark" : "text-muted"}`}
         >
           {lang === "id" ? "ID" : "EN"}
         </button>

@@ -48,18 +48,18 @@ export function LicenseActivateForm({ onActivated }: { onActivated?: () => void 
           placeholder="ITAP-XXXX-XXXX-XXXX"
           autoComplete="off"
           autoCapitalize="characters"
-          className="h-10 min-w-0 flex-1 rounded-md border border-line bg-canvas px-3 text-sm text-ink"
+          className="min-h-11 min-w-0 flex-1 rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent"
         />
         <button
           type="submit"
           disabled={busy || code.trim().length < 8}
-          className="inline-flex h-10 shrink-0 items-center justify-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark disabled:opacity-50"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark disabled:opacity-50"
         >
           {busy ? "Memeriksa…" : "Aktifkan"}
         </button>
       </div>
       {msg && (
-        <p role="status" className={`text-sm ${msg.ok ? "text-green-700" : "text-red-700"}`}>
+        <p role="status" className={`text-sm ${msg.ok ? "text-success" : "text-danger"}`}>
           {msg.text}
         </p>
       )}

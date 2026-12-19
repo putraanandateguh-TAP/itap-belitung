@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/kedai" },
   title: "Kedai Bakso Aci iTAP",
   description: "Kedai Bakso Aci iTAP di Puri Kirana 3, Tanjung Pandan — buka setiap hari 11.00–22.00 WIB. Pesan via GrabFood atau GoFood.",
+  openGraph: { title: "Kedai Bakso Aci iTAP · iTAP Belitung", description: "Kedai Bakso Aci iTAP di Puri Kirana 3, Tanjung Pandan — buka setiap hari 11.00–22.00 WIB. Pesan via GrabFood atau GoFood.", url: "/kedai" },
 };
 
 // Foto asli per item menu resmi (petakan di komponen, bukan di seed-data).
@@ -84,7 +85,7 @@ export default async function KedaiPage() {
             className="h-28 w-auto"
           />
           <p className="mt-3 text-xs font-medium uppercase tracking-widest text-accent">{t(lang, "kedai.fromKitchen")}</p>
-          <h1 className="mt-2 text-xl font-bold text-ink">{kedai.name}</h1>
+          <h1 className="mt-2 text-xl font-bold text-ink md:text-display">{kedai.name}</h1>
           <p className="mt-2 flex items-start gap-2 text-sm text-muted">
             <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden="true" /> {kedai.address}
           </p>

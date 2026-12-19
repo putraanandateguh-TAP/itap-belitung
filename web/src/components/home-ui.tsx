@@ -23,20 +23,20 @@ export function HeroStory({ article }: { article: Article }) {
   const { lang } = useLanguage();
   const excerpt = article.body_id[0] ?? "";
   return (
-    <article className="relative overflow-hidden rounded-[28px] bg-surface-dark shadow-pop">
+    <article className="relative overflow-hidden rounded-card bg-surface-dark shadow-pop">
       <Link href={`/artikel/${article.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
         <div className="relative aspect-[6/5] sm:aspect-[16/10] lg:aspect-auto lg:h-[460px]">
           <Photo article={article} sizes="(max-width: 1024px) 100vw, 760px" dark priority />
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-surface-dark-deep via-surface-dark/40 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-5 md:p-8">
-            <span className="inline-flex rounded-full border border-white/30 bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-ink-on-dark backdrop-blur">
+            <span className="inline-flex rounded-full border border-ink-on-dark/30 bg-ink-on-dark/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-ink-on-dark backdrop-blur">
               {channelLabel(article.channel, lang)} · {article.location_name}
             </span>
             <h2 className="mt-3 max-w-2xl text-2xl font-bold leading-tight text-ink-on-dark md:text-[34px] md:leading-[40px]">
               {article.title_id}
             </h2>
-            {excerpt && <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-white/85 md:text-base">{excerpt}</p>}
-            <p className="mt-3 text-xs text-white/80">{formatDateWIB(article.published_at, lang)} · {formatViews(article.views, lang)}</p>
+            {excerpt && <p className="mt-2 line-clamp-2 max-w-2xl text-sm text-muted-on-dark md:text-base">{excerpt}</p>}
+            <p className="mt-3 text-xs text-muted-on-dark">{formatDateWIB(article.published_at, lang)} · {formatViews(article.views, lang)}</p>
           </div>
         </div>
       </Link>
@@ -49,7 +49,7 @@ export function RowCard({ article, rank }: { article: Article; rank?: number }) 
   const { lang, t } = useLanguage();
   const st = CHANNEL_STYLE[article.channel];
   return (
-    <article className="h-full w-[248px] overflow-hidden rounded-3xl border border-line bg-canvas shadow-card sm:w-[272px]">
+    <article className="h-full w-[248px] overflow-hidden rounded-card border border-line bg-canvas shadow-card sm:w-[272px]">
       <Link href={`/artikel/${article.slug}`} className="group flex h-full flex-col focus-visible:outline-2 focus-visible:outline-accent">
         <div className="relative aspect-[4/3] overflow-hidden bg-surface-alt">
           <Photo article={article} sizes="272px" />
@@ -57,11 +57,11 @@ export function RowCard({ article, rank }: { article: Article; rank?: number }) 
             <span aria-hidden="true" className="absolute left-3 top-3 flex size-7 items-center justify-center rounded-full bg-surface-dark text-xs font-bold text-ink-on-dark">{rank}</span>
           )}
           {article.external && (
-            <span className="absolute right-3 top-3 rounded-full bg-canvas/90 px-2 py-0.5 text-[11px] font-semibold text-ink">{t("article.aggregatedMedia")}</span>
+            <span className="absolute right-3 top-3 rounded-full bg-canvas/90 px-2 py-0.5 text-2xs font-semibold text-ink">{t("article.aggregatedMedia")}</span>
           )}
         </div>
         <div className="flex flex-1 flex-col p-4">
-          <p className={`text-[11px] font-bold uppercase tracking-widest ${st.text}`}>{channelLabel(article.channel, lang)}</p>
+          <p className={`text-2xs font-bold uppercase tracking-widest ${st.text}`}>{channelLabel(article.channel, lang)}</p>
           <h3 className="mt-1 line-clamp-3 text-base font-bold leading-snug text-ink group-hover:text-accent group-hover:underline">{article.title_id}</h3>
           {article.body_id[0] && <p className="mt-1 line-clamp-2 text-xs text-muted">{article.body_id[0]}</p>}
           <p className="mt-auto flex items-center gap-1 pt-3 text-xs text-muted">
@@ -85,7 +85,7 @@ export function ListItem({ article }: { article: Article }) {
           <Photo article={article} sizes="72px" size="sm" />
         </span>
         <span className="min-w-0">
-          <span className={`block text-[11px] font-bold uppercase tracking-widest ${st.text}`}>{channelLabel(article.channel, lang)}</span>
+          <span className={`block text-2xs font-bold uppercase tracking-widest ${st.text}`}>{channelLabel(article.channel, lang)}</span>
           <span className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-ink group-hover:text-accent group-hover:underline">{article.title_id}</span>
           <span className="mt-1 block text-xs text-muted">{formatDateWIB(article.published_at, lang)}</span>
         </span>

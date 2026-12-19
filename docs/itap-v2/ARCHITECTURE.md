@@ -65,10 +65,14 @@ wilayah — keputusan pemilik, belum dieksekusi.
 
 ## PWA
 
-`web/`: tidak ada manifest/service worker/install prompt/push. Root statis:
-lengkap (manifest standalone, SW precache ±70 aset, offline fallback, Web
-Push; generator & kasir punya manifest/SW sendiri). Migrasi PWA+push ke web
-adalah pekerjaan fase berikut.
+`web/` **v2.1**: manifest (`web/public/manifest.webmanifest`, ikon
+192/512/maskable dari ikon existing) + service worker `web/public/sw.js`
+network-first untuk halaman publik, `/api/**` dan halaman pribadi tidak
+pernah di-cache, `offline.html` sebagai cadangan, update terkontrol lewat
+tombol muat ulang. Push notification **belum** ada (butuh VAPID/env +
+keputusan pemilik). Root statis: lengkap (manifest standalone, SW precache
+±70 aset, offline fallback, Web Push; generator & kasir punya manifest/SW
+sendiri). Install/offline di Android asli: NOT TESTED.
 
 ## SEO
 
@@ -97,3 +101,56 @@ Branch `redesign/itap-v2` dari fondasi PR #64 (`9cec2bf`): token palet +
 Plus Jakarta Sans, homepage 12 bagian data nyata, perbaikan musik, dan
 dokumentasi ini. Tidak ada migrasi framework, tidak ada perubahan skema DB,
 tidak ada penghapusan fitur. Fase 3+ menunggu review pemilik.
+
+## Pembaruan v2.1 (19 Desember 2026)
+
+- **Lapisan lokal perangkat**: riwayat pencarian (`/cari`) dan bookmark
+  artikel (`/artikel/tersimpan`) hanya `localStorage`, bisa dihapus,
+  tidak dikirim ke server; sinkron akun belum ada. Undangan builder
+  (`/undangan`) berjalan lokal gratis tanpa server; layanan penuh
+  RSVP/tautan tamu/amplop belum (butuh DB+pembayaran+keputusan).
+- **API stub jadi nyata**: `POST /api/ai/feedback` dan
+  `/api/ai/itineraries` (+`[id]`) terimplementasi dengan auth, ownership,
+  validasi, rate limit; tanpa DB menjawab 503 jujur. Kolom `reason`
+  feedback belum ada di skema (butuh migrasi, keputusan pemilik) — nilai
+  `reason` divalidasi tetapi tidak tersimpan.
+- **Proxy gambar**: logika validasi dipindah/diperkuat di
+  `web/src/lib/img-proxy.ts` — redirect manual maks 3 hop, tiap hop
+  divalidasi ulang, baca body streaming berbatas 20 MB; unit test
+  `web/tests/img-proxy.test.ts` 6/6.
+- **Timeout fetch server**: Resend 8 dtk (`lib/email.ts`), WhatsApp OTP
+  10 dtk, hapus akun 10 dtk (`DELETE /api/me`), dan fetch server lain
+  memakai `AbortSignal.timeout`.
+- **Rate limit**: diperluas ke 25 route, respons 429 menyertakan
+  `Retry-After`, bucket Map dibersihkan + cap 5000. Tetap **in-memory per
+  instance** — batas efektif = limit × instance, reset saat cold start;
+  store bersama berbayar = keputusan pemilik.
+- **Header & redirect** (`web/next.config.ts`): HSTS,
+  `upgrade-insecure-requests`, `X-Permitted-Cross-Domain-Policies`;
+  redirect URL lama `/generator|/paket-kreator|/prompt-pack` → `/produk`,
+  `/iklan|/jasa-web|/jasa-chatbot|/kelas-ai` → `/jasa`,
+  `/privasi.html` → `/privasi` (terverifikasi QA).
+- **Banner demo/seed**: tampil bila mode seed (`isSeedMode()` di
+  `lib/data.ts`, nama baru dari `useSeed`), environment preview, atau
+  dipaksa `NEXT_PUBLIC_DEMO_BANNER=true`. Production tanpa
+  `DATABASE_URL` tetap menyajikan seed **berlabel** — verifikasi env
+  Vercel production masih pekerjaan pemilik/koordinator (NOT TESTED).
+- **SEO/metadata**: layout metadata per halaman, loading per segmen,
+  sitemap/robots diperbarui (termasuk `/ai`; `/undangan` noindex tidak
+  dicantumkan).
+- **Tooling**: ESLint 9 + `eslint-config-next`, config flat
+  `web/eslint.config.mjs`, `npm run lint` = `eslint .` (0 error,
+  7 warning `exhaustive-deps` `t`). QA script `web/tests/qa-final.mjs`.
+
+**NOT TESTED v2.1 (eksplisit):** Android asli, offline sungguhan saat
+jaringan putus, RLS/DB production live, Lighthouse, E2E existing penuh,
+link eksternal.
+
+**Blocked / keputusan pemilik (belum dikerjakan, jangan diklaim selesai):**
+merge PR #65 + deploy production; QRIS dinamis, PPOB transaksi, CCTV, push
+notification (butuh VAPID/env), WhatsApp OTP aktif (env Meta), port AI
+generator berlisensi/BYOK + biaya, kasir/POS penuh, undangan penuh
+(RSVP/tautan tamu/amplop), hapus backup sensitif ter-track + XSS statis lama
+(situs lama tidak terlayani di domain utama), rate-limit store bersama
+berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
+(termasuk `DATABASE_URL`).

@@ -12,7 +12,7 @@
     "sharp": "^0.35.5",
     "zod": "^4.6.7"
   },
-  "description": "Portal web iTAP Belitung — rebuild (clean-room) dari recon Satam Belitung, fase M0–M2 + backend Supabase (replica-backend). Next.js App Router + TypeScript + Tailwind v4 + Drizzle + Supabase Auth.",
+  "description": "Portal web iTAP Belitung \u2014 rebuild (clean-room) dari recon Satam Belitung, fase M0\u2013M2 + backend Supabase (replica-backend). Next.js App Router + TypeScript + Tailwind v4 + Drizzle + Supabase Auth.",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@electric-sql/pglite": "^0.5.16",
@@ -23,6 +23,8 @@
     "@types/react-dom": "^19.0.0",
     "dotenv": "^18.0.10",
     "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^15.1.0",
     "tailwindcss": "^4.0.0",
     "tsx": "^4.23.15",
     "typescript": "^5.7.0"
@@ -32,7 +34,7 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
-    "lint": "next lint",
+    "lint": "eslint .",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:migrate": "tsx scripts/migrate.ts",

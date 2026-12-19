@@ -28,7 +28,7 @@ export function DailyEmpty({ sourceName, reason }: { sourceName: string; reason:
       title={t("daily.notAvailable", { source: sourceName })}
       desc={t("daily.emptyDesc", { source: sourceName, reason })}
       action={
-        <Link href="/info-harian" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+        <Link href="/info-harian" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
           {t("daily.back")}
         </Link>
       }
@@ -44,7 +44,7 @@ export function DailyUnparsed({ sourceName }: { sourceName: string }) {
       title={t("daily.unreadable", { source: sourceName })}
       desc={t("daily.unreadableDesc", { source: sourceName })}
       action={
-        <Link href="/info-harian" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+        <Link href="/info-harian" className="inline-flex min-h-11 items-center font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
           {t("daily.back")}
         </Link>
       }

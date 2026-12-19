@@ -94,3 +94,34 @@ e2e axe di beranda/info harian (tidak dijalankan ulang di tahap ini).
 Kelemahan tercatat: sebagian `<img>` mentah vs `next/image`, target sentuh
 header 40px (di bawah anjuran 44–48px), `prefers-reduced-motion` belum
 terverifikasi menyeluruh. Visual browser/Android asli: **NOT TESTED**.
+
+## Pembaruan v2.1 (19 Desember 2026)
+
+- **Penyelarasan token menyeluruh**: 51 file halaman/komponen diselaraskan
+  ke token di `globals.css`; warna kanal kini token (`lib/channel-style.ts`
+  memetakan ke token, bukan palet Tailwind mentah bebas). Jangan hardcode
+  hex/class palet baru di komponen.
+- **Responsive Fase 2.1**: nav desktop 11/11 item satu baris di
+  1280–1536px (pil kompak ≥lg, tidak ada item dihilangkan); mobile
+  360–430px tanpa overflow horizontal, pil digeser dengan fade petunjuk,
+  pil aktif ter-geser otomatis ke area terlihat; search bar proporsional
+  (placeholder utuh di 360px); kartu info cepat tanpa truncate yang
+  memotong label/sumber; safe-area (`viewportFit: cover`, bottom nav +
+  padding footer memakai `env(safe-area-inset-bottom)`); target sentuh
+  mobile ≥44px (pengecualian terukur: pil nav desktop 40px untuk mouse,
+  skip-link sr-only). Bukti per viewport: `RESPONSIVE_QA.md`.
+- **Banner demo**: logika seed/preview/force (tampil bila mode seed aktif,
+  environment preview, atau `NEXT_PUBLIC_DEMO_BANNER=true`); teks banner
+  dinetralkan, tidak lagi mengklaim data palsu.
+- **Metadata & loading**: layout metadata per halaman (judul + noindex
+  halaman privat), `loading.tsx` per segmen + komponen `page-loading`,
+  sitemap/robots diperbarui.
+- **Aksesibilitas**: alt/label/target sentuh diperbaiki; axe 0 violations
+  di `/`, `/cari`, `/info-harian` pada QA lokal v2.1 (setelah fix aria
+  logo). Android asli dan Lighthouse tetap **NOT TESTED**.
+- **PWA**: manifest `theme_color` navy `#082c50`, `background_color`
+  `#faf6ee`, ikon 192/512/maskable dari ikon existing; `offline.html`
+  halaman cadangan; update service worker terkontrol lewat tombol muat
+  ulang (bukan reload paksa).
+- Musik latar tetap dipertahankan utuh; QA v2.1 membuktikan
+  play/pause/preferensi jalan (elemen audio dibuat JS, bukan di DOM awal).

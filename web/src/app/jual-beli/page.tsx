@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/jual-beli" },
   title: "Jual Beli Belitung",
   description: "Penawaran jual beli warga Belitung di iTAP: kendaraan, elektronik, rumah tangga, dan lainnya. Transaksi langsung antar pihak.",
+  openGraph: { title: "Jual Beli Belitung · iTAP Belitung", description: "Penawaran jual beli warga Belitung di iTAP: kendaraan, elektronik, rumah tangga, dan lainnya. Transaksi langsung antar pihak.", url: "/jual-beli" },
 };
 
 const SORT_KEYS: Record<ListingSort, string> = {

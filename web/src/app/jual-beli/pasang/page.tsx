@@ -242,7 +242,7 @@ export default function PasangPage() {
               {photos.map((p, i) => (
                 <li key={p.previewUrl} className="relative rounded-md border border-line bg-surface p-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.previewUrl} alt={t("pasang.photoPreview", { n: i + 1, name: p.originalName })} className="aspect-video w-full rounded object-cover" />
+                  <img src={p.previewUrl} alt={t("pasang.photoPreview", { n: i + 1, name: p.originalName })} className="aspect-video w-full rounded object-cover" decoding="async" />
                   <p className="mt-1 text-xs text-muted">{formatBytes(p.originalBytes)} → {formatBytes(p.compressedBytes)}</p>
                   <button
                     type="button"

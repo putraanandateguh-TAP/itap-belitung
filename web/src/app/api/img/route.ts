@@ -6,12 +6,14 @@
 // TANPA query DB per gambar (30 Nov 2026: cek DB per gambar menghabiskan
 // pool koneksi Supabase). Pembatas penyalahgunaan: hanya https, host
 // publik (bukan IP/localhost), respons wajib image/* non-SVG <= 20 MB,
-// tidak ada redirect ke luar (bukan open redirect); gagal -> 404 lalu
+// redirect diikuti manual maks 3 hop dengan validasi ulang tiap hop
+// (anti-SSRF ke host internal); gagal -> 404 lalu
 // browser mencoba URL asli langsung, baru kemudian ilustrasi.
 // keluaran selalu WebP <= 960 px, dan di-cache CDN. Bila server diblokir penerbit (mis. 403 ke
 // fetch server) -> 302 ke URL asli supaya browser memuatnya langsung
 // (tanpa referrer); bila tetap gagal, kartu jatuh ke ilustrasi (onError).
 import sharp from "sharp";
+import { isAllowedImageTarget, MAX_REDIRECTS, readBoundedBody, REDIRECT_STATUSES } from "@/lib/img-proxy";
 
 export const runtime = "nodejs";
 export const maxDuration = 20;
@@ -39,32 +41,41 @@ export async function GET(req: Request) {
   } catch {
     return fail(400);
   }
-  const host = target.hostname.toLowerCase();
-  if (
-    target.protocol !== "https:" ||
-    target.port !== "" ||
-    target.username !== "" ||
-    !host.includes(".") ||
-    /^[\d.]+$/.test(host) ||
-    host.includes(":") ||
-    /(^|\.)(localhost|local|internal|vercel\.app)$/.test(host)
-  ) {
-    return fail(400);
-  }
+  if (!isAllowedImageTarget(target)) return fail(400);
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 6000);
   try {
-    const res = await fetch(target, {
-      signal: ctrl.signal,
-      redirect: "follow",
-      headers: { "User-Agent": UA, Accept: "image/avif,image/webp,image/*,*/*;q=0.8" },
-    });
+    // Redirect diikuti MANUAL (maks 3 hop) dan tiap URL tujuan
+    // divalidasi ulang dengan aturan yang sama seperti URL awal.
+    let current = target;
+    let res: Response | null = null;
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      res = await fetch(current, {
+        signal: ctrl.signal,
+        redirect: "manual",
+        headers: { "User-Agent": UA, Accept: "image/avif,image/webp,image/*,*/*;q=0.8" },
+      });
+      if (!REDIRECT_STATUSES.has(res.status)) break;
+      const loc = res.headers.get("location");
+      await res.body?.cancel().catch(() => {});
+      if (!loc || hop === MAX_REDIRECTS) return fail(404);
+      let next: URL;
+      try {
+        next = new URL(loc, current);
+      } catch {
+        return fail(404);
+      }
+      if (!isAllowedImageTarget(next)) return fail(404);
+      current = next;
+      res = null;
+    }
+    if (!res) return fail(404);
     const type = res.headers.get("content-type") ?? "";
     if (res.status === 404 || res.status === 410) return fail(404);
     if (!res.ok || !/^image\//i.test(type) || /svg/i.test(type)) return fail(404);
-    const buf = Buffer.from(await res.arrayBuffer());
-    if (buf.length < 500 || buf.length > MAX_BYTES) return fail(404);
+    const buf = await readBoundedBody(res, MAX_BYTES);
+    if (!buf || buf.length < 500) return fail(404);
     const out = await sharp(buf, { failOn: "none" })
       .rotate()
       .resize({ width: w, withoutEnlargement: true })

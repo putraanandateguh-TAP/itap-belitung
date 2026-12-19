@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/info-harian" },
   title: "Info Harian Belitung",
   description: "Cuaca BMKG, jadwal salat, jadwal pesawat & kapal, harga BBM, info gempa, dan nomor darurat Belitung — dari sumber publik resmi.",
+  openGraph: { title: "Info Harian Belitung · iTAP Belitung", description: "Cuaca BMKG, jadwal salat, jadwal pesawat & kapal, harga BBM, info gempa, dan nomor darurat Belitung — dari sumber publik resmi.", url: "/info-harian" },
 };
 
 function items(lang: "id" | "en") {
@@ -51,7 +52,7 @@ export default async function InfoHarianPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.title")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "info.title")}</h1>
         <p className="mt-1 text-sm text-muted">
           {t(lang, "info.hubDesc")}
         </p>

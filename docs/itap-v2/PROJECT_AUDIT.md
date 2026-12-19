@@ -55,7 +55,8 @@ Nilai secret tidak dicetak di dokumen mana pun; hanya lokasi/jenisnya.
   → `/kanal/*`, `/daftar` → `/masuk`, `/akun` → `/pengaturan`, `/kasir/*` →
   `/kedai`, `/u/*` dan `/undangan/:path+` → `/undangan`. Rute jualan lama
   (`/generator`, `/kelas-ai`, `/jasa-web`, `/jasa-chatbot`, `/paket-kreator`,
-  `/prompt-pack`, `/iklan`) **404** di web — belum ada redirect.
+  `/prompt-pack`, `/iklan`) saat audit Fase 1 **404** di web — **diperbaiki
+  v2.1** dengan redirect terverifikasi (lihat bagian v2.1 di akhir).
 
 ## Integrasi eksternal (server-side, pola umum timeout + fallback)
 
@@ -65,8 +66,8 @@ MyQuran/Kemenag (salat kab. 0905), Open-Meteo Marine (gelombang, timeout
 BMKG), ADAT Belitung (harga pangan, scrape, tolak hasil <10 komoditas),
 Yahoo Finance (IHSG/kurs/emas proksi COMEX, dilabeli), Google News RSS
 (berita), Gemini (AI, fallback 3 model, tanpa kunci → 501 jujur), Supabase,
-Resend (email, **tanpa timeout**), Meta WhatsApp OTP (fail-closed 503 selama
-env kosong), Vercel Analytics. Dua sistem cron paralel: 7 cron Vercel
+Resend (email; saat audit tanpa timeout, **v2.1: timeout 8 dtk**), Meta
+WhatsApp OTP (fail-closed 503 selama env kosong; **v2.1: timeout 10 dtk**), Vercel Analytics. Dua sistem cron paralel: 7 cron Vercel
 (menulis DB) + 5 workflow GitHub Actions (menulis `data/*.json` statis) —
 sumber duplikasi dan risiko data basi berbeda umur.
 
@@ -123,3 +124,64 @@ Rinciannya di `TEST_REPORT.md`.
 
 Branch ini berhenti di Fase 1–2 untuk review pemilik. **Jangan merge ke
 `main`/deploy production sebelum review Teguh.**
+
+## Pembaruan v2.1 — setelah implementasi (19 Desember 2026)
+
+Bagian ini memperbarui audit Fase 1–2 di atas; pernyataan lama yang
+bertentangan dengan bagian ini dianggap superseded. Branch
+`redesign/itap-v2`, **belum merge/deploy production** (menunggu PR #65 +
+persetujuan pemilik).
+
+- **Responsive Fase 2.1 selesai**: nav desktop 11/11 item terlihat di
+  1280–1536px, mobile tanpa overflow horizontal 360–430px, pencarian,
+  kartu info cepat, safe-area, target sentuh 44px. Banner demo logika baru:
+  tampil bila mode seed aktif, environment preview, atau dipaksa
+  `NEXT_PUBLIC_DEMO_BANNER=true` — label seed tidak bisa disembunyikan
+  dengan `"false"`, dan production ber-DB tidak berlabel demo. Detail:
+  `RESPONSIVE_QA.md`.
+- **Keamanan**: `/api/img` memvalidasi redirect manual maks 3 hop per hop +
+  batas baca streaming 20 MB (`web/src/lib/img-proxy.ts`, unit test 6/6);
+  timeout Resend 8 dtk, WhatsApp OTP 10 dtk, hapus akun 10 dtk, dan fetch
+  server lain; rate limit diperluas (25 route) + header `Retry-After` +
+  cap bucket (batas in-memory per instance tetap ada, didokumentasikan);
+  header HSTS + `upgrade-insecure-requests` + `X-Permitted-Cross-Domain-Policies`;
+  redirect URL lama terverifikasi: `/generator`, `/paket-kreator`,
+  `/prompt-pack` → `/produk`; `/iklan`, `/jasa-web`, `/jasa-chatbot`,
+  `/kelas-ai` → `/jasa`; `/privasi.html` → `/privasi`.
+- **Stub AI jadi nyata**: feedback AI + simpan itinerary terimplementasi
+  (auth, ownership, validasi, rate limit; 503 jujur tanpa DB). Alasan bebas
+  (`reason`) feedback belum tersimpan — butuh migrasi kolom, keputusan
+  pemilik.
+- **PWA di `web/`**: manifest + ikon 192/512/maskable dari ikon existing,
+  `sw.js` network-first halaman publik, `/api` dan halaman pribadi tidak
+  pernah di-cache, `offline.html`, update terkontrol lewat tombol muat
+  ulang. Push notification belum ada (butuh VAPID/env).
+- **Lokal di perangkat**: riwayat pencarian + bookmark artikel
+  (`/artikel/tersimpan`) hanya `localStorage`, bisa dihapus; sinkron akun
+  belum. Undangan builder lokal gratis tanpa server; layanan penuh
+  RSVP/tautan tamu/amplop belum.
+- **Visual/SEO/a11y/perf**: 51 file halaman/komponen diselaraskan token,
+  metadata layout per halaman, loading states per segmen, token warna
+  kanal, sitemap/robots diperbarui, alt/label/target sentuh diperbaiki.
+- **Lint**: ESLint 9 + `eslint-config-next`, config flat, 0 error,
+  7 warning `exhaustive-deps` variabel `t`; `useSeed` diganti nama
+  `isSeedMode`.
+- **QA**: build + typecheck hijau, lint 0 error, unit license 17/17 +
+  img-proxy 6/6, script `web/tests/qa-final.mjs`: homepage 12 bagian,
+  54/54 link internal, overflow 0 di 360/390/1280/1440, axe 0 violations
+  di `/`, `/cari`, `/info-harian` (setelah fix aria logo), musik
+  play/pause/preferensi jalan (elemen audio dibuat JS, bukan di DOM awal),
+  manifest/SW/offline/redirect PASS. Detail: `TEST_REPORT.md`.
+
+**NOT TESTED v2.1 (eksplisit):** Android asli, offline sungguhan saat
+jaringan putus, RLS/DB production live, Lighthouse, E2E existing penuh,
+link eksternal.
+
+**Blocked / keputusan pemilik (belum dikerjakan, jangan diklaim selesai):**
+merge PR #65 + deploy production; QRIS dinamis, PPOB transaksi, CCTV, push
+notification (butuh VAPID/env), WhatsApp OTP aktif (env Meta), port AI
+generator berlisensi/BYOK + biaya, kasir/POS penuh, undangan penuh
+(RSVP/tautan tamu/amplop), hapus backup sensitif ter-track + XSS statis lama
+(situs lama tidak terlayani di domain utama), rate-limit store bersama
+berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
+(termasuk `DATABASE_URL`).

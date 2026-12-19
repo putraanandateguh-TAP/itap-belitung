@@ -63,11 +63,32 @@
   --color-coral: #f47c61;
   --color-coral-ink: #ab5744;
   --color-coral-soft: #fde9e4;
+  /* Warna kanal (V5 audit visual): hue pembeda per kanal, terdaftar sebagai
+     token — bukan class palet Tailwind mentah di channel-style.ts. Ink =
+     teks label, soft = latar placeholder. Kontras ink di putih / di soft
+     (dihitung WCAG 19 Des 2026): berita 6,70/5,69 · kuliner 5,96/5,09 ·
+     wisata 5,33/4,61 · sejarah 7,13/6,61 · budaya 6,98/5,92 ·
+     legenda 6,29/5,24 — semua ≥4,5:1. Wisata = turquoise-ink dan
+     sejarah = gold-ink supaya tetap satu keluarga palet master. */
+  --color-kanal-berita: #1d4ed8;
+  --color-kanal-berita-soft: #e3eef6;
+  --color-kanal-kuliner: #b33a08;
+  --color-kanal-kuliner-soft: #fde9e4;
+  --color-kanal-wisata: #0e7870;
+  --color-kanal-wisata-soft: #ddf3f0;
+  --color-kanal-sejarah: #7a4f00;
+  --color-kanal-sejarah-soft: #fff6dd;
+  --color-kanal-budaya: #7e22ce;
+  --color-kanal-budaya-soft: #f3e8ff;
+  --color-kanal-legenda: #be123c;
+  --color-kanal-legenda-soft: #ffe4e6;
 
   /* --font-jakarta diisi next/font (layout.tsx); fallback sistem bila gagal. */
   --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  --text-2xs: 11px;
+  --text-2xs-line: 14px;
   --text-xs: 12px;
   --text-xs-line: 16px;
   --text-sm: 14px;
@@ -158,6 +179,18 @@
   --color-coral: var(--color-coral);
   --color-coral-ink: var(--color-coral-ink);
   --color-coral-soft: var(--color-coral-soft);
+  --color-kanal-berita: var(--color-kanal-berita);
+  --color-kanal-berita-soft: var(--color-kanal-berita-soft);
+  --color-kanal-kuliner: var(--color-kanal-kuliner);
+  --color-kanal-kuliner-soft: var(--color-kanal-kuliner-soft);
+  --color-kanal-wisata: var(--color-kanal-wisata);
+  --color-kanal-wisata-soft: var(--color-kanal-wisata-soft);
+  --color-kanal-sejarah: var(--color-kanal-sejarah);
+  --color-kanal-sejarah-soft: var(--color-kanal-sejarah-soft);
+  --color-kanal-budaya: var(--color-kanal-budaya);
+  --color-kanal-budaya-soft: var(--color-kanal-budaya-soft);
+  --color-kanal-legenda: var(--color-kanal-legenda);
+  --color-kanal-legenda-soft: var(--color-kanal-legenda-soft);
 
   --color-canvas: var(--color-bg);
   --color-ink: var(--color-text);
@@ -176,6 +209,8 @@
   /* Tailwind v4 butuh ukuran dan line-height sebagai variabel terpisah.
      Format lama "ukuran / line-height" tidak valid untuk font-size sehingga
      SEMUA teks text-xs..text-display jatuh ke 16px (bug, diperbaiki 23 Nov 2026). */
+  --text-2xs: var(--text-2xs);
+  --text-2xs--line-height: var(--text-2xs-line);
   --text-xs: var(--text-xs);
   --text-xs--line-height: var(--text-xs-line);
   --text-sm: var(--text-sm);

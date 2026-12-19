@@ -5,10 +5,12 @@
 // bisa disalahartikan client sebagai "coba lagi sebagai FULL").
 import { NextResponse } from "next/server";
 import { getAuthUser } from "@/lib/supabase/server";
-import { requireSession } from "@/lib/api";
+import { checkRateLimit, requireSession } from "@/lib/api";
 import { callLicenseFunction } from "@/lib/license/server";
 
-export async function GET() {
+export async function GET(req: Request) {
+  const limited = checkRateLimit(req, "license-entitlement", 120);
+  if (limited) return limited;
   // Pengunjung anonim: jawab entitled:false (200) alih-alih 401 supaya
   // halaman /produk tidak memunculkan error di konsol untuk setiap tamu.
   if (!(await getAuthUser())) {

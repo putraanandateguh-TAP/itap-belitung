@@ -348,6 +348,7 @@ export function SiteFooter({ showDemo = false }: { showDemo?: boolean }) {
           <p className="text-xs font-bold uppercase tracking-widest text-turquoise">{t("nav.dailyInfoItap")}</p>
           <ul className="mt-3 flex flex-col gap-0 text-sm md:gap-2">
             <li><Link href="/info-harian" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{t("nav.dailyInfo")}</Link></li>
+            <li><Link href="/pelayanan-publik" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{lang === "en" ? "Public Services" : "Pelayanan Publik"}</Link></li>
             <li><Link href="/direktori" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{lang === "en" ? "Location Directory" : "Direktori Lokasi"}</Link></li>
             <li><Link href="/info-harian/cctv" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">CCTV Publik</Link></li>
             <li><Link href="/info-harian/darurat" className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-accent md:min-h-0">{lang === "en" ? "Important Numbers" : "Nomor Penting"}</Link></li>

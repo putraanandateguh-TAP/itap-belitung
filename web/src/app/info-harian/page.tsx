@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import { SectionIllustration } from "@/components/section-illustration";
 import { SECTION_ILLUSTRATIONS } from "@/lib/illustrations";
 import Link from "next/link";
-import { ArrowRight, Cctv, MapPin, CloudSun, ExternalLink, Fuel, Megaphone, MessageCircleQuestion, MoonStar, PhoneCall, Plane, ShoppingBasket, Siren, TrendingUp, BookOpen } from "lucide-react";
+import { ArrowRight, Building2, Cctv, MapPin, CloudSun, ExternalLink, Fuel, Megaphone, MessageCircleQuestion, MoonStar, PhoneCall, Plane, ShoppingBasket, Siren, TrendingUp, BookOpen } from "lucide-react";
 import { getServerLang } from "@/lib/i18n-server";
 import { OfficialIcon } from "@/components/official-links";
 import { t } from "@/lib/i18n";
@@ -42,6 +42,7 @@ function items(lang: "id" | "en") {
     { href: "/info-harian/darurat", icon: PhoneCall, title: lang === "en" ? "Important Numbers" : "Nomor Penting", desc: lang === "en" ? "Belitung & East Belitung: police 110, ambulance 119, fire 113, SAR, BPBD, PLN, hospitals, regency — verified from official sources, tap to call." : "Belitung & Belitung Timur: polisi 110, ambulans 119, damkar 113, SAR, BPBD, PLN, rumah sakit, pemkab — terverifikasi sumber resmi, ketuk untuk menelepon.", screen: "S40" },
     { href: "/info-harian/cctv", icon: Cctv, title: lang === "en" ? "Public CCTV" : "CCTV Publik", desc: lang === "en" ? "29 official public cameras of Belitung Regency — beaches, market, intersections — live on the official portal. East Belitung status explained honestly." : "29 kamera publik resmi Pemkab Belitung — pantai, pasar, persimpangan — live di portal resmi. Status Belitung Timur dijelaskan apa adanya.", screen: "S31" },
     { href: "/direktori", icon: MapPin, title: lang === "en" ? "Location Directory" : "Direktori Lokasi", desc: lang === "en" ? "UMKM, geosites, tourism, verified tin-mining heritage, and gardens across all 12 districts of Belitung & East Belitung — addresses, Google Maps, official sources." : "UMKM, geosite, wisata, tambang timah terverifikasi, dan kebun di seluruh 12 kecamatan Belitung & Belitung Timur — alamat, Google Maps, sumber resmi.", screen: "iTAP" },
+    { href: "/pelayanan-publik", icon: Building2, title: lang === "en" ? "Public Services" : "Pelayanan Publik", desc: lang === "en" ? "Capil ID/family card, permits/OSS/NIB for UMKM, tourism, education, health, taxes, Samsat — official links for both regencies." : "Capil KTP/KK/Akta, perizinan/OSS/NIB UMKM, pariwisata, pendidikan, kesehatan, pajak, Samsat — link resmi kedua kabupaten.", screen: "iTAP" },
     { href: "/harga-pangan", icon: ShoppingBasket, title: t(lang, "info.foodHubTitle"), desc: t(lang, "info.foodHubDesc"), screen: "S32" },
     { href: "/info-harian/kirim", icon: Megaphone, title: t(lang, "info.submitHubTitle"), desc: t(lang, "info.submitHubDesc"), screen: "S22" },
     { href: "/kurs", icon: TrendingUp, title: t(lang, "info.rates"), desc: t(lang, "info.ratesHubDesc"), screen: "iTAP" },

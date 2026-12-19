@@ -103,6 +103,7 @@ export default function NomorPentingPage() {
           PDAM kedua kabupaten, Dishub, KSOP Tanjung Pandan, dan UPP Manggar di situs resmi instansinya, dan belum ada
           bukti resmi nomor 112 sudah aktif di kedua kabupaten. iTAP tidak menampilkan nomor dari blog/aggregator.
           Bila instansi terkait menerbitkan nomor resminya, halaman ini akan diperbarui. Lihat juga{" "}
+          <Link href="/pelayanan-publik" className="font-semibold text-accent hover:underline">Pelayanan Publik kedua kabupaten</Link>,{" "}
           <Link href="/info-harian/cctv" className="font-semibold text-accent hover:underline">CCTV publik Belitung</Link> dan{" "}
           <Link href="/info-harian" className="font-semibold text-accent hover:underline">Info Harian lainnya</Link>.
         </p>

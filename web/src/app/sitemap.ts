@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const channels = ["berita", "kuliner", "wisata", "sejarah", "budaya", "legenda"];
   const statics = [
     "", "/cari", "/info-harian", "/info-harian/cuaca", "/info-harian/salat", "/info-harian/gempa",
-    "/info-harian/bbm", "/info-harian/transport", "/info-harian/darurat", "/info-harian/cctv", "/berita", "/direktori", "/harga-pangan", "/kurs",
+    "/info-harian/bbm", "/info-harian/transport", "/info-harian/darurat", "/info-harian/cctv", "/berita", "/direktori", "/pelayanan-publik", "/harga-pangan", "/kurs",
     "/lowongan", "/jual-beli", "/budaya", "/produk", "/jasa", "/kedai", "/penerjemah", "/ai",
     "/privasi", "/ketentuan",
   ];

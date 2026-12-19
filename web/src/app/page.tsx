@@ -9,7 +9,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, Briefcase, ChevronRight, CloudSun, Coins, MoonStar, PenLine,
+  ArrowRight, Briefcase, ChevronRight, Cloud, CloudFog, CloudLightning, CloudRain, CloudSun, Coins, MoonStar, PenLine, Sun,
   Search, ShoppingBasket, Siren, Store, Sunrise, TrendingUp,
   UtensilsCrossed, Waves, type LucideIcon,
 } from "lucide-react";
@@ -19,10 +19,10 @@ import {
   listProductsCached, listServicesCached, getKedaiCached,
 } from "@/lib/data";
 import { channelLabel } from "@/lib/labels";
-import { formatDateLoose, formatRupiah } from "@/lib/format";
+import { formatDateLoose, formatPercent, formatRupiah } from "@/lib/format";
 import { getDailySnapshotCached } from "@/lib/daily";
 import { getWaveCached, sunTimesWIB } from "@/lib/sea-sun";
-import { formatUpdatedWIB, isCacheStale, parsePrayerPayload, parseWeatherPayload } from "@/lib/daily-parse";
+import { formatUpdatedWIB, isCacheStale, parsePrayerPayload, parseWeatherPayload, pickWeatherNow, weatherConditionNote } from "@/lib/daily-parse";
 import type { Article, Channel } from "@/lib/types";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
@@ -180,7 +180,6 @@ export default async function HomePage() {
   const kedai = val<Awaited<ReturnType<typeof getKedaiCached>> | null>(11, null);
   const weather = weatherSnap ? parseWeatherPayload(weatherSnap.payload) : null;
   const prayer = prayerSnap ? parsePrayerPayload(prayerSnap.payload) : null;
-  const weatherNow = weather?.days[0]?.items[0];
   // perChannel 8: beranda dedupe antar bagian lalu slice 6, butuh buffer.
   const channelTeasers = await getChannelTeasersCached(ROW_CHANNELS, 8).catch(() => []);
   const teaserOf = (c: Channel) => channelTeasers.find((x) => x.channel === c)?.items ?? [];
@@ -213,6 +212,16 @@ export default async function HomePage() {
   // PIHPS memang H-1: jangan labeli "hari ini" bila tanggal sumbernya bukan
   // hari ini (WIB) — tampilkan tanggal sumbernya di judul kartu.
   const todayWib = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+  // Cuaca jam sekarang (bukan item pertama hari) + ikon sesuai kondisi BMKG.
+  const weatherNow = pickWeatherNow(weather, now, todayWib);
+  const weatherDesc = (weatherNow?.desc ?? "").toLowerCase();
+  const WeatherIcon = /petir/.test(weatherDesc) ? CloudLightning
+    : /hujan|gerimis/.test(weatherDesc) || (weatherNow?.rainMm ?? 0) > 0 ? CloudRain
+    : /kabut|asap/.test(weatherDesc) ? CloudFog
+    : /cerah berawan/.test(weatherDesc) ? CloudSun
+    : /cerah/.test(weatherDesc) ? Sun
+    : /berawan|mendung/.test(weatherDesc) ? Cloud
+    : CloudSun;
   const foodTitle = prices.source_date === todayWib
     ? t(lang, "home.foodPrices")
     : `${lang === "en" ? "Food prices" : "Harga pangan"} · ${lang === "en" ? "source" : "sumber"} ${formatDateLoose(prices.source_date, lang)}`;
@@ -295,16 +304,16 @@ export default async function HomePage() {
         <h2 id="info-cepat-title" className="sr-only">{t(lang, "home.quickTitle")}</h2>
         <ul className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
           <QuickCard
-            href="/info-harian/cuaca" icon={CloudSun} tone="bg-turquoise-soft" iconTone="text-turquoise-ink"
-            label={`${lang === "en" ? "Weather" : "Cuaca"} · BMKG`}
+            href="/info-harian/cuaca" icon={WeatherIcon} tone="bg-turquoise-soft" iconTone="text-turquoise-ink"
+            label={`${lang === "en" ? "Weather" : "Cuaca"} · BMKG${weatherNow ? ` · ${weatherNow.time} WIB` : ""}`}
             value={weatherNow?.temp != null ? `${weatherNow.temp}°C` : "—"}
-            note={weatherNow?.desc ?? t(lang, "home.viewForecast")}
+            note={weatherNow ? weatherConditionNote(weatherNow, lang) : t(lang, "home.viewForecast")}
           />
           <QuickCard
             href="/info-harian/cuaca" icon={Waves} tone="bg-navy-soft" iconTone="text-surface-dark"
             label={t(lang, "home.wave")}
             value={wave ? `${wave.heightM.toLocaleString("id-ID")} m` : "—"}
-            note={wave ? `${wave.label} · Open-Meteo Marine` : t(lang, "home.waveUnavailable")}
+            note={wave ? `${wave.label} · Open-Meteo Marine ${wave.timeLabel}` : t(lang, "home.waveUnavailable")}
           />
           <QuickCard
             href="/info-harian/salat" icon={MoonStar} tone="bg-sand-soft" iconTone="text-coral-ink"
@@ -463,7 +472,7 @@ export default async function HomePage() {
                   <div className="min-w-0 rounded-xl bg-surface px-1 py-2"><dt className="text-[11px] text-muted">IHSG</dt><dd className="truncate text-sm font-bold tabular-nums text-ink">{rates.ihsg.value ? rates.ihsg.value.toLocaleString("id-ID") : "—"}</dd></div>
                   <div className="min-w-0 rounded-xl bg-surface px-1 py-2"><dt className="text-[11px] text-muted">{t(lang, "home.goldPerGram")}</dt><dd className="truncate text-sm font-bold tabular-nums text-ink">{rates.gold.price_1g ? formatRupiah(rates.gold.price_1g) : "—"}</dd></div>
                 </dl>
-                {rates.ihsg.value > 0 && <p className="mt-2 text-xs text-muted">IHSG {rates.ihsg.percent}%</p>}
+                {rates.ihsg.value > 0 && <p className="mt-2 text-xs text-muted">IHSG <span className={rates.ihsg.percent < 0 ? "font-semibold text-danger" : "font-semibold text-success"}>{formatPercent(rates.ihsg.percent, lang)}</span></p>}
               </>
             ) : (
               <p className="text-sm text-muted">{t(lang, "home.emptyData")}</p>

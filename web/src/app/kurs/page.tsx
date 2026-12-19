@@ -3,7 +3,7 @@
 // IHSG Yahoo Finance tertunda, emas Antam 1 gram 17 Nov 2026).
 import type { Metadata } from "next";
 import { getMarketRates } from "@/lib/data";
-import { formatDateLoose, formatDateTimeLoose, formatNumber, formatRupiah } from "@/lib/format";
+import { formatDateLoose, formatDateTimeLoose, formatNumber, formatPercent, formatRupiah } from "@/lib/format";
 import { OfficialLinks } from "@/components/official-links";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
@@ -50,7 +50,7 @@ export default async function KursPage() {
           <p className="mt-1 text-lg font-bold text-ink">{formatNumber(rates.ihsg.value)}</p>
           <p className="text-sm">
             <span className={rates.ihsg.change < 0 ? "font-semibold text-danger" : "font-semibold text-success"}>
-              {rates.ihsg.change < 0 ? "↓" : "↑"} {formatNumber(rates.ihsg.change)} ({rates.ihsg.percent}%)
+              {rates.ihsg.change < 0 ? "↓" : "↑"} {formatNumber(rates.ihsg.change)} ({formatPercent(rates.ihsg.percent, lang)})
             </span>{" "}
             <span className="text-muted">· {formatDateLoose(rates.ihsg.as_of, lang)}</span>
           </p>

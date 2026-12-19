@@ -30,6 +30,42 @@ export type WeatherParsed = {
   days: WeatherDay[];
 };
 
+/** Item prakiraan untuk jam sekarang (WIB): hari ini, jam terakhir yang
+ * tidak lewat dari sekarang; bila hari ini sudah habis, item pertama hari
+ * berikutnya. BUKAN items[0] — itu kondisi dini hari, menyesatkan di kartu
+ * info cepat (temuan 19 Des 2026: kartu cuaca tanpa keterangan kondisi
+ * yang relevan dengan jam kunjungan). */
+export function pickWeatherNow(
+  parsed: WeatherParsed | null,
+  nowHHMM: string,
+  todayWib: string,
+): WeatherItem | null {
+  if (!parsed || parsed.days.length === 0) return null;
+  const today = parsed.days.find((d) => d.date === todayWib) ?? parsed.days[0];
+  let current: WeatherItem | null = null;
+  for (const item of today.items) {
+    if (item.time <= nowHHMM) current = item;
+    else break;
+  }
+  if (current) return current;
+  // Belum masuk jam pertama hari ini -> item pertama hari ini.
+  return today.items[0] ?? null;
+}
+
+/** Keterangan kondisi untuk kartu: desc BMKG apa adanya + kejelasan hujan.
+ * "Hujan Ringan · curah 1,2 mm" / "Berawan · tidak hujan" / desc saja bila
+ * curah tidak tersedia. Angka curah = tp BMKG (mm), bukan karangan. */
+export function weatherConditionNote(item: WeatherItem, lang: "id" | "en" = "id"): string {
+  const desc = item.desc && item.desc !== "—" ? item.desc : "";
+  const raining = /hujan|gerimis|petir/i.test(desc) || (item.rainMm !== null && item.rainMm > 0);
+  const rainText = item.rainMm !== null && item.rainMm > 0
+    ? `${lang === "en" ? "rain" : "curah"} ${item.rainMm.toLocaleString(lang === "en" ? "en-US" : "id-ID")} mm`
+    : raining
+      ? ""
+      : lang === "en" ? "no rain" : "tidak hujan";
+  return [desc, rainText].filter(Boolean).join(" · ") || (lang === "en" ? "See forecast" : "Lihat prakiraan");
+}
+
 export type PrayerParsed = {
   location: string;
   region: string;

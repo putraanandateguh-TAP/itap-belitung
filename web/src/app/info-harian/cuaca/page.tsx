@@ -3,7 +3,7 @@
 // pesan jujur, bukan prakiraan karangan.
 import type { Metadata } from "next";
 import { getDailySnapshot } from "@/lib/daily";
-import { parseWeatherPayload } from "@/lib/daily-parse";
+import { parseWeatherPayload, pickWeatherNow, weatherConditionNote } from "@/lib/daily-parse";
 import { DailyEmpty, DailyStamp, DailyUnparsed } from "@/components/daily-ui";
 import { OfficialLinks } from "@/components/official-links";
 import { formatDateWIB } from "@/lib/format";
@@ -41,6 +41,21 @@ export default async function CuacaPage() {
         return (
           <div className="flex flex-col gap-6">
             <p className="text-sm text-muted">{t(lang, "info.forecastLocation")}: <span className="font-semibold text-ink">{parsed.location}</span></p>
+            {(() => {
+              const nowHHMM = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Asia/Jakarta" }).format(new Date());
+              const todayWib = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });
+              const nowItem = pickWeatherNow(parsed, nowHHMM, todayWib);
+              if (!nowItem) return null;
+              return (
+                <section aria-label={lang === "en" ? "Current conditions" : "Kondisi saat ini"} className="rounded-card bg-turquoise-soft p-4 shadow-sm">
+                  <p className="text-xs font-semibold text-muted">{lang === "en" ? "Now" : "Saat ini"} · {nowItem.time} WIB · BMKG</p>
+                  <p className="mt-1 text-2xl font-extrabold text-ink">{nowItem.temp !== null ? `${nowItem.temp}°C` : "—"} <span className="text-base font-bold">{weatherConditionNote(nowItem, lang)}</span></p>
+                  <p className="mt-1 text-sm text-muted">
+                    {lang === "en" ? "Humidity" : "Kelembapan"} {nowItem.humidity !== null ? `${nowItem.humidity}%` : "—"} · {lang === "en" ? "Wind" : "Angin"} {nowItem.windKmh !== null ? `${nowItem.windKmh} ${lang === "en" ? "km/h" : "km/jam"} ${nowItem.windDir}` : "—"}
+                  </p>
+                </section>
+              );
+            })()}
             {parsed.days.map((day) => (
               <section key={day.date} aria-labelledby={`cuaca-${day.date}`}>
                 <h2 id={`cuaca-${day.date}`} className="text-base font-bold text-ink">
@@ -65,7 +80,7 @@ export default async function CuacaPage() {
                           <td className="px-4 py-3 font-semibold text-ink">{it.time}</td>
                           <td className="px-4 py-3 text-ink">{it.desc}</td>
                           <td className="px-4 py-3 text-ink">{it.temp !== null ? `${it.temp}°C` : "—"}</td>
-                          <td className="px-4 py-3 text-ink">{it.rainMm !== null ? `${it.rainMm} mm` : "—"}</td>
+                          <td className="px-4 py-3 text-ink">{it.rainMm !== null ? `${it.rainMm.toLocaleString(lang === "en" ? "en-US" : "id-ID")} mm` : "—"}</td>
                           <td className="px-4 py-3 text-ink">{it.humidity !== null ? `${it.humidity}%` : "—"}</td>
                           <td className="px-4 py-3 text-ink">{it.windKmh !== null ? `${it.windKmh} ${lang === "en" ? "km/h" : "km/jam"} ${it.windDir}` : "—"}</td>
                         </tr>

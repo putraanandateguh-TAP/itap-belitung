@@ -123,3 +123,10 @@ tidak mengubah kesimpulan viewport di atas. Tetap **NOT TESTED**: Android
 asli (safe-area notch, keyboard, gestur), offline sungguhan putus
 jaringan, Lighthouse, E2E existing penuh, link eksternal, env/DB
 production live. Merge PR #65 + deploy production menunggu pemilik.
+
+## Revisi mobile pasca-review screenshot (19 Des 2026)
+Desktop APPROVED visual oleh Teguh; revisi minor mobile saja:
+1. Ruang bawah konten: padding-bottom footer mobile 7rem → 9.5rem + `env(safe-area-inset-bottom)`; `scroll-padding-bottom: 7.5rem + safe-area` di html (<768px) agar anchor/scroll berhenti di atas bottom nav.
+2. Indikator geser horizontal: navigasi pil header kini fade + chevron dinamis di tepi yang masih punya menu tersembunyi (hilang saat mentok), baris kartu kanal beranda fade + chevron chip (<lg). Semua 11 menu pil tetap bisa diakses sampai menu terakhir (Penerjemah).
+3. Bottom nav: offset `0.75rem + env(safe-area-inset-bottom)` dipertahankan (aman gesture bar), tinggi minimum stabil 4rem, `transform-gpu` anti-lompat.
+Bukti headless Chromium viewport 360/375/390/414/430 (tinggi 800): overflow horizontal 0px semua; scroll paling bawah konten terakhir footer berakhir 95px di atas tepi atas bottom nav (tidak tertutup); menu terakhir pil terlihat penuh setelah digeser; target sentuh bottom nav 51–56px. Android asli/gesture bar nyata: NOT TESTED.

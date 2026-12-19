@@ -243,6 +243,13 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Revisi mobile 19 Des 2026: anchor/scroll berhenti di atas bottom
+       nav mengambang (tinggi nav + tonjolan tombol tengah + safe-area),
+       jadi konten terbawah tidak pernah tertutup navigasi. */
+    scroll-padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 768px) {
+    html { scroll-padding-bottom: 0; }
   }
   body {
     @apply bg-page font-sans text-ink antialiased;

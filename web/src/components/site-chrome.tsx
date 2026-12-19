@@ -9,7 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Bot, CalendarDays, Compass, Drama, House, Landmark, Languages, LogOut, MapPin, Menu, Newspaper,
+  Bot, CalendarDays, ChevronLeft, ChevronRight, Compass, Drama, House, Landmark, Languages, LogOut, MapPin, Menu, Newspaper,
   Palmtree, ScrollText, Search, Store, User, UserRound, UtensilsCrossed, X,
   type LucideIcon,
 } from "lucide-react";
@@ -75,6 +75,17 @@ export function SiteHeader() {
   const { session } = useSession();
   const { lang, t } = useLanguage();
   const pillRow = useRef<HTMLUListElement>(null);
+  // Indikator geser navigasi pil (<lg): fade + chevron di tepi yang masih
+  // punya menu tersembunyi; hilang di tepi yang sudah mentok.
+  const [pillEdge, setPillEdge] = useState({ left: false, right: true });
+  const syncPillEdge = () => {
+    const row = pillRow.current;
+    if (!row) return;
+    setPillEdge({
+      left: row.scrollLeft > 4,
+      right: row.scrollLeft + row.clientWidth < row.scrollWidth - 4,
+    });
+  };
   // Geser baris pil supaya kanal aktif terlihat (tanpa menggulir halaman).
   useEffect(() => {
     const row = pillRow.current;
@@ -82,6 +93,7 @@ export function SiteHeader() {
     if (!row || !active) return;
     const left = active.offsetLeft - row.clientWidth / 2 + active.clientWidth / 2;
     row.scrollTo({ left: Math.max(0, left) });
+    requestAnimationFrame(syncPillEdge);
   }, [pathname]);
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
@@ -165,7 +177,7 @@ export function SiteHeader() {
         {/* Fase 2.1: <lg baris pil digeser (fade kanan = petunjuk geser);
             >=lg pil kompak + wrap di tengah supaya SEMUA item terlihat,
             tidak ada yang terpotong di tepi (temuan 1440px). */}
-        <ul ref={pillRow} className="swipe-row relative mx-auto max-w-[1200px] gap-1.5 px-4 py-2 lg:flex-wrap lg:justify-center lg:overflow-visible lg:gap-1 xl:gap-1.5">
+        <ul ref={pillRow} onScroll={syncPillEdge} className="swipe-row relative mx-auto max-w-[1200px] gap-1.5 px-4 py-2 lg:flex-wrap lg:justify-center lg:overflow-visible lg:gap-1 xl:gap-1.5">
           {PILL_LINKS.map((l) => {
             const active = isActive(l.href);
             const Icon = l.icon;
@@ -183,7 +195,16 @@ export function SiteHeader() {
             );
           })}
         </ul>
-        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-surface-dark to-transparent lg:hidden" />
+        {pillEdge.left && (
+          <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 flex w-10 items-center justify-start bg-gradient-to-r from-surface-dark to-transparent lg:hidden">
+            <ChevronLeft className="size-5 text-turquoise" />
+          </span>
+        )}
+        {pillEdge.right && (
+          <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 flex w-10 items-center justify-end bg-gradient-to-l from-surface-dark to-transparent lg:hidden">
+            <ChevronRight className="size-5 animate-pulse text-turquoise motion-reduce:animate-none" />
+          </span>
+        )}
       </nav>
 
       {menuOpen && (
@@ -255,8 +276,8 @@ export function BottomNav() {
     );
   };
   return (
-    <nav aria-label={t("nav.bottomNav")} className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 md:hidden">
-      <ul className="flex items-end rounded-3xl border border-line bg-canvas/95 px-2 pb-1 pt-2 shadow-pop backdrop-blur">
+    <nav aria-label={t("nav.bottomNav")} className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 transform-gpu md:hidden">
+      <ul className="flex min-h-16 items-end rounded-3xl border border-line bg-canvas/95 px-2 pb-1 pt-2 shadow-pop backdrop-blur">
         <Item {...items[0]} />
         <Item {...items[1]} />
         <li className="flex-1">
@@ -283,7 +304,7 @@ export function SiteFooter({ showDemo = false }: { showDemo?: boolean }) {
     label: channelLabel(c, lang),
   }));
   return (
-    <footer className="mt-16 rounded-t-[28px] bg-surface-dark pb-[calc(7rem+env(safe-area-inset-bottom))] text-ink-on-dark md:pb-0">
+    <footer className="mt-16 rounded-t-[28px] bg-surface-dark pb-[calc(9.5rem+env(safe-area-inset-bottom))] text-ink-on-dark md:pb-0">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 py-12 md:grid-cols-4 [&>*]:min-w-0">
         <div>
           <p className="inline-flex items-center gap-2 text-lg font-bold">

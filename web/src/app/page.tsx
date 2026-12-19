@@ -9,7 +9,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, Briefcase, CloudSun, Coins, Landmark, MoonStar, Palmtree, PenLine,
+  ArrowRight, Briefcase, ChevronRight, CloudSun, Coins, Landmark, MoonStar, Palmtree, PenLine,
   Route, Search, ShoppingBasket, Siren, Store, Sunrise, TrendingUp,
   UtensilsCrossed, Waves, BarChart3, type LucideIcon,
 } from "lucide-react";
@@ -87,11 +87,20 @@ function ChannelRow({ id, kicker, title, href, linkLabel, items, emptyText }: {
     <section aria-labelledby={id}>
       <SectionHead id={id} kicker={kicker} title={title} href={href} linkLabel={linkLabel} />
       {items.length > 0 ? (
-        <ul className="swipe-row -mx-4 mt-4 px-4 pb-2" aria-label={title}>
-          {items.map((a) => (
-            <li key={a.id}><RowCard article={a} /></li>
-          ))}
-        </ul>
+        <div className="relative">
+          <ul className="swipe-row -mx-4 mt-4 px-4 pb-2" aria-label={title}>
+            {items.map((a) => (
+              <li key={a.id}><RowCard article={a} /></li>
+            ))}
+          </ul>
+          {items.length > 1 && (
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 -right-4 flex w-12 items-center justify-end bg-gradient-to-l from-page to-transparent pr-1 lg:hidden">
+              <span className="flex size-7 items-center justify-center rounded-full border border-line bg-canvas/95 shadow-sm">
+                <ChevronRight className="size-4 animate-pulse text-accent motion-reduce:animate-none" />
+              </span>
+            </span>
+          )}
+        </div>
       ) : (
         <EmptyNote>{emptyText}</EmptyNote>
       )}

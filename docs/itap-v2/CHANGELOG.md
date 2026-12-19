@@ -122,3 +122,4 @@ redirect proxy gambar sudah dikerjakan — lihat entri v2.1 di atas.) Masih
 belum: push notification, migrasi generator/kasir/undangan penuh/QRIS/
 PPOB/CCTV, Lighthouse, uji Android asli, red-team RLS live, merge PR #65
 + deploy production.
+- 19 Des 2026 revisi mobile pasca-review: ruang bawah konten diperbesar (footer 9.5rem+safe-area, scroll-padding-bottom), indikator geser fade+chevron dinamis navigasi pil + baris kanal, bottom nav tinggi stabil anti-lompat. Desktop tidak diubah.

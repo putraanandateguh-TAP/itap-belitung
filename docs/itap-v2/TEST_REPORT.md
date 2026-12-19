@@ -98,3 +98,7 @@ generator berlisensi/BYOK + biaya, kasir/POS penuh, undangan penuh
 (situs lama tidak terlayani di domain utama), rate-limit store bersama
 berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
 (termasuk `DATABASE_URL`).
+
+## Revisi mobile 19 Des 2026
+PASS: typecheck, lint 0 error (7 warning lama), build hijau shared JS 103 kB; viewport 360/375/390/414/430 overflow 0, konten terbawah bebas bottom nav (clearance 95px), menu terakhir navigasi horizontal terakses, indikator chevron tampil, target sentuh ≥51px.
+NOT TESTED: Android asli, gesture bar nyata, safe-area perangkat fisik (headless env()=0).

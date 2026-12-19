@@ -137,11 +137,15 @@ export async function getCultureStory(slug: string): Promise<CultureStory | null
   }
 }
 
-/** Nomor darurat Belitung — data statis iTAP (bukan dari sumber eksternal). */
+/** Nomor darurat nasional terverifikasi (19 Des 2026) untuk API
+ * /api/daily/emergency. Daftar lengkap Belitung + Belitung Timur beserta
+ * sumber resminya ada di @/lib/important-numbers (halaman Nomor Penting).
+ * 118 lama diganti 119: nomor ambulans nasional yang terverifikasi. */
 export const EMERGENCY_NUMBERS = [
-  { name: "Polres Belitung", number: "110" },
-  { name: "Damkar Belitung", number: "113" },
-  { name: "Ambulans / RSUD dr. H. Marsidi Judono", number: "118" },
-  { name: "SAR / Basarnas Belitung", number: "115" },
-  { name: "PLN Belitung", number: "123" },
+  { name: "Polri Call Center", number: "110" },
+  { name: "Ambulans / PSC 119", number: "119" },
+  { name: "Pemadam Kebakaran", number: "113" },
+  { name: "SAR / Basarnas", number: "115" },
+  { name: "BNPB Pusdalops (bencana)", number: "117" },
+  { name: "PLN Contact Center", number: "123" },
 ] as const;

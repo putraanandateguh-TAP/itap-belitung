@@ -7,7 +7,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { Flag, Send } from "lucide-react";
 import { useSession } from "@/lib/session-client";
 import { Badge, Banner, Button, ButtonLink, EmptyState, StatusBadge } from "@/components/ui";
@@ -24,7 +23,6 @@ const SUPABASE_CONFIGURED = Boolean(
 );
 
 export default function ChatRoomPage({ params }: { params: Promise<{ id: string }> }) {
-  const router = useRouter();
   const { session, loading: sessionLoading } = useSession();
   const { lang, t } = useLanguage();
   const [threadId, setThreadId] = useState<string | null>(null);
@@ -227,7 +225,7 @@ export default function ChatRoomPage({ params }: { params: Promise<{ id: string 
           maxLength={4000}
           placeholder={t("chat.messagePlaceholder")}
           autoComplete="off"
-          className="h-10 min-w-0 flex-1 rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent"
+          className="min-h-11 min-w-0 flex-1 rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent"
         />
         <Button type="submit" loading={sending} disabled={!text.trim()}>
           <Send className="size-4" aria-hidden="true" /> {t("chat.send")}

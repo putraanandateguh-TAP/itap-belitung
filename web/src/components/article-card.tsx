@@ -29,7 +29,7 @@ export function ArticleCard({ article, variant = "standard" }: { article: Articl
     );
   }
   return (
-    <article className="overflow-hidden rounded-3xl border border-line bg-canvas shadow-card">
+    <article className="overflow-hidden rounded-card border border-line bg-canvas shadow-card">
       <Link href={`/artikel/${article.slug}`} className="group block focus-visible:outline-2 focus-visible:outline-accent">
         <div className="relative aspect-video overflow-hidden bg-surface-alt">
           <ArticlePhoto article={article} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
@@ -47,7 +47,7 @@ export function ArticleCard({ article, variant = "standard" }: { article: Articl
         </Link>
         {excerpt && <p className="mt-1 line-clamp-3 text-sm text-muted">{excerpt}</p>}
         {article.source && (
-          <p className="mt-2 line-clamp-1 text-[11px] text-muted">
+          <p className="mt-2 line-clamp-1 text-2xs text-muted">
             <span className="font-semibold">{t("article.source")}:</span> {article.source}
           </p>
         )}

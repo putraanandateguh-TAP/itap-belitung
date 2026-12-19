@@ -11,6 +11,8 @@ import { listCulture } from "@/lib/daily";
 import { geminiGenerate, GeminiError, isGeminiConfigured } from "@/lib/server/gemini";
 import { rateLimit, rateLimitKey, rateLimitResponse } from "@/lib/rate-limit";
 import { getCurrentProfile } from "@/lib/auth";
+import { getDb, isDbConfigured } from "@/lib/db";
+import * as t from "@/lib/db/schema";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -132,9 +134,32 @@ export async function POST(req: Request) {
     const lower = clean.toLowerCase();
     let sources = ctx.filter((c) => lower.includes(c.title.toLowerCase().slice(0, 25)));
     if (sources.length === 0) sources = ctx.filter((c) => c.score >= 2).slice(0, 2);
+    // Simpan percakapan (tabel ai_conversations, migrasi 0001) agar
+    // feedback 👍/👎 punya rujukan sah milik pengguna. Gagal simpan tidak
+    // menggagalkan jawaban — conversation_id cukup tidak disertakan dan
+    // client menampilkan catatan jujur saat feedback dicoba.
+    let conversationId: string | undefined;
+    if (isDbConfigured()) {
+      try {
+        const inserted = await getDb()
+          .insert(t.aiConversations)
+          .values({
+            userId: user.id,
+            messages: [
+              { role: "user", text },
+              { role: "assistant", text: clean },
+            ],
+          })
+          .returning({ id: t.aiConversations.id });
+        conversationId = inserted[0]?.id;
+      } catch {
+        conversationId = undefined;
+      }
+    }
     return NextResponse.json({
       answer: clean,
       sources: sources.slice(0, 3).map((c) => ({ title: c.title, href: c.href })),
+      ...(conversationId ? { conversation_id: conversationId } : {}),
     });
   } catch (e) {
     const status = e instanceof GeminiError ? e.status : 502;

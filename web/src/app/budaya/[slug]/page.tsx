@@ -12,16 +12,20 @@ import { Badge, Banner } from "@/components/ui";
 import { cultureLabel } from "@/lib/labels";
 import { getServerLang } from "@/lib/i18n-server";
 import { t } from "@/lib/i18n";
+import { JsonLd } from "@/components/json-ld";
+import { siteUrl } from "@/lib/site-url";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const story = await getCultureStory(slug);
   const lang = await getServerLang();
   if (!story) return { title: t(lang, "budaya.notFound") };
+  const description = story.body.split("\n\n")[0]?.slice(0, 160);
   return {
     title: `${story.title} — Budaya Belitung`,
-    description: story.body.split("\n\n")[0]?.slice(0, 160),
+    description,
     alternates: { canonical: `/budaya/${slug}` },
+    openGraph: { type: "article", title: `${story.title} — Budaya Belitung · iTAP Belitung`, description, url: `/budaya/${slug}` },
   };
 }
 
@@ -31,11 +35,23 @@ export default async function BudayaDetailPage({ params }: { params: Promise<{ s
   if (!story) notFound();
   const lang = await getServerLang();
   const paragraphs = story.body.split("\n\n").filter(Boolean);
+  const base = siteUrl();
   return (
     <div className="flex flex-col gap-6 py-8">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "iTAP Belitung", item: base },
+            { "@type": "ListItem", position: 2, name: "Budaya Belitung", item: `${base}/budaya` },
+            { "@type": "ListItem", position: 3, name: story.title, item: `${base}/budaya/${slug}` },
+          ],
+        }}
+      />
       <header>
         <Badge tone="info">{cultureLabel(story.category, lang)}</Badge>
-        <h1 className="mt-2 text-xl font-bold text-ink">{story.title}</h1>
+        <h1 className="mt-2 max-w-3xl text-xl font-bold text-ink md:text-display">{story.title}</h1>
         <p className="mt-1 text-sm text-muted">
           <Link href="/budaya" className="font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
             {t(lang, "budaya.allStories")}

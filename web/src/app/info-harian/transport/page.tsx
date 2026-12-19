@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/info-harian/transport" },
   title: "Jadwal Pesawat & Kapal Belitung",
   description: "Jadwal penerbangan dan kapal dari dan ke Belitung.",
+  openGraph: { title: "Jadwal Pesawat & Kapal Belitung · iTAP Belitung", description: "Jadwal penerbangan dan kapal dari dan ke Belitung.", url: "/info-harian/transport" },
 };
 
 export default async function TransportPage() {
@@ -45,7 +46,7 @@ export default async function TransportPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.transportTitle")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "info.transportTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "info.transportDescLong")}</p>
         {snap && <DailyStamp fetchedAt={snap.fetched_at} asOfDate={snap.as_of} />}
       </header>

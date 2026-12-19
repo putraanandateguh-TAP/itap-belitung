@@ -19,7 +19,7 @@ import { Banner, Button } from "@/components/ui";
 import { useLanguage } from "@/components/language-provider";
 
 function VerifikasiForm() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState(searchParams.get("email") ?? "");
@@ -71,7 +71,7 @@ function VerifikasiForm() {
         // deteksi implicit ditolak ("Not a valid PKCE flow url."). Tukar token
         // fragment secara eksplisit via setSession — pola yang sama dipakai
         // skrip uji E2E (cookieFromFragmentTokens).
-        let { data } = await supabase.auth.getSession();
+        const { data } = await supabase.auth.getSession();
         let user = data.session?.user;
         if (!user && hasFragmentToken) {
           const accessToken = hashParams.get("access_token");
@@ -224,7 +224,8 @@ function VerifikasiForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="nama@contoh.id"
-          className="h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink"
+          autoComplete="email"
+          className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent"
         />
       </div>
 
@@ -235,7 +236,7 @@ function VerifikasiForm() {
             type="button"
             aria-pressed={channel === c}
             onClick={() => { setChannel(c); setError(""); setNotice(""); }}
-            className={`h-10 rounded-md px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${channel === c ? "bg-surface-alt text-accent-dark" : "text-muted"}`}
+            className={`min-h-11 rounded-md px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${channel === c ? "bg-surface-alt text-accent-dark" : "text-muted"}`}
           >
             {c === "email" ? "Email" : "WhatsApp"}
           </button>

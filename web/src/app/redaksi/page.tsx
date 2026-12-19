@@ -85,8 +85,8 @@ function ReviewModal({
               ["return", "redaksi.return"],
               ["unpublish", "redaksi.unpublish"],
             ] as const).map(([v, key]) => (
-              <label key={v} className="flex items-center gap-2 text-sm text-ink">
-                <input type="radio" name="decision" value={v} checked={decision === v} onChange={() => setDecision(v)} className="size-4 accent-[#2563EB]" />
+              <label key={v} className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink">
+                <input type="radio" name="decision" value={v} checked={decision === v} onChange={() => setDecision(v)} className="size-5 shrink-0 accent-accent" />
                 {t(key)}
               </label>
             ))}
@@ -316,7 +316,7 @@ function RedaksiContent() {
             role="tab"
             aria-selected={tab === tb.id}
             onClick={() => setTab(tb.id)}
-            className={`h-10 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${tab === tb.id ? "border-b-2 border-accent text-accent" : "text-muted"}`}
+            className={`min-h-11 px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${tab === tb.id ? "border-b-2 border-accent text-accent" : "text-muted"}`}
           >
             {t(tb.key)}
             {tb.id === "laporan" && reports.some((r) => r.status === "open") && <span className="ml-1 rounded-full bg-danger-soft px-2 py-0.5 text-xs font-semibold text-danger">{reports.filter((r) => r.status === "open").length}</span>}
@@ -332,7 +332,7 @@ function RedaksiContent() {
         <section aria-label={t("redaksi.tableContent")}>
           <div className="mb-3 flex gap-2">
             <label htmlFor="status-filter" className="sr-only">{t("redaksi.filterStatus")}</label>
-            <select id="status-filter" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base">
+            <select id="status-filter" value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent">
               <option value="semua">{t("redaksi.allStatuses")}</option>
               <option value="published">{t("ui.statusPublished")}</option>
               <option value="review">{t("ui.statusReview")}</option>
@@ -402,7 +402,7 @@ function RedaksiContent() {
               <TextInput id="kat-baru" value={newCatName} onChange={(e) => setNewCatName(e.target.value)} placeholder={t("redaksi.catPlaceholder")} />
             </Field>
             <Field label={t("redaksi.channel")} id="kat-kanal">
-              <select id="kat-kanal" value={newCatChannel} onChange={(e) => setNewCatChannel(e.target.value)} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base">
+              <select id="kat-kanal" value={newCatChannel} onChange={(e) => setNewCatChannel(e.target.value)} className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent">
                 <option value="berita">{channelLabel("berita", lang)}</option>
                 <option value="kuliner">{channelLabel("kuliner", lang)}</option>
                 <option value="wisata">{channelLabel("wisata", lang)}</option>
@@ -467,7 +467,7 @@ function RedaksiContent() {
         <section aria-label={t("redaksi.reportQueue")} className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="laporan-filter" className="sr-only">{t("redaksi.filterReports")}</label>
-            <select id="laporan-filter" value={reportFilter} onChange={(e) => setReportFilter(e.target.value)} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base">
+            <select id="laporan-filter" value={reportFilter} onChange={(e) => setReportFilter(e.target.value)} className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent">
               <option value="semua">{t("redaksi.allStatuses")}</option>
               <option value="open">{t("ui.statusOpen")}</option>
               <option value="reviewed">{t("ui.statusReviewed")}</option>
@@ -602,7 +602,7 @@ function RedaksiContent() {
         <section aria-label={t("redaksi.listingsModeration")} className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="penawaran-filter" className="sr-only">{t("redaksi.filterListings")}</label>
-            <select id="penawaran-filter" value={listingFilter} onChange={(e) => setListingFilter(e.target.value)} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base">
+            <select id="penawaran-filter" value={listingFilter} onChange={(e) => setListingFilter(e.target.value)} className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent">
               <option value="semua">{t("redaksi.allStatuses")}</option>
               <option value="aktif">{t("ui.statusAktif")}</option>
               <option value="dinonaktifkan">{t("ui.statusDinonaktifkan")}</option>
@@ -641,7 +641,7 @@ function RedaksiContent() {
         <section aria-label={t("redaksi.infoCuration")} className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <label htmlFor="info-filter" className="sr-only">{t("redaksi.filterInfo")}</label>
-            <select id="info-filter" value={infoFilter} onChange={(e) => setInfoFilter(e.target.value)} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base">
+            <select id="info-filter" value={infoFilter} onChange={(e) => setInfoFilter(e.target.value)} className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent">
               <option value="pending">{t("redaksi.infoPending")}</option>
               <option value="approved">{t("ui.statusApproved")}</option>
               <option value="rejected">{t("ui.statusRejected")}</option>

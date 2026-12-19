@@ -13,7 +13,7 @@ export function useSession(): { session: SessionProfile | null; loading: boolean
   useEffect(() => {
     let alive = true;
     setLoading(true);
-    fetch("/api/me/profile", { cache: "no-store" })
+    fetch("/api/me/profile", { cache: "no-store", signal: AbortSignal.timeout(8000) })
       .then((r) => (r.ok ? r.json() : null))
       .then((p) => { if (alive) setSession(p as SessionProfile | null); })
       .catch(() => { if (alive) setSession(null); })
@@ -27,5 +27,5 @@ export function useSession(): { session: SessionProfile | null; loading: boolean
 
 /** Keluar — hapus cookie sesi di server (scope global bila everywhere). */
 export async function signOut(everywhere = false): Promise<void> {
-  await fetch(`/api/auth/signout${everywhere ? "?everywhere=1" : ""}`, { method: "POST" });
+  await fetch(`/api/auth/signout${everywhere ? "?everywhere=1" : ""}`, { method: "POST", signal: AbortSignal.timeout(8000) });
 }

@@ -12,6 +12,8 @@ import { channelLabel } from "@/lib/labels";
 import { useLanguage } from "@/components/language-provider";
 import { ArticleCard } from "@/components/article-card";
 import { ArticleCardSkeleton, Button, EmptyState } from "@/components/ui";
+import { SearchHistory } from "@/components/search-history";
+import { recordSearch } from "@/lib/local-library";
 
 type Sort = "terbaru" | "terpopuler" | "banyak-dicari";
 
@@ -72,6 +74,15 @@ export function SearchClient() {
     return () => { if (timer.current) clearTimeout(timer.current); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
+
+  // Riwayat pencarian LOKAL: catat kata kunci setelah hasil tampil dan
+  // pengguna berhenti mengetik 2 detik (bukan tiap huruf). Hanya
+  // localStorage perangkat ini; bisa dihapus dari daftar riwayat.
+  useEffect(() => {
+    if (!q.trim() || loading || error || !result) return;
+    const id = setTimeout(() => recordSearch(q), 2000);
+    return () => clearTimeout(id);
+  }, [q, loading, error, result]);
 
   function applyFilters(e: React.FormEvent) {
     e.preventDefault();
@@ -173,6 +184,8 @@ export function SearchClient() {
           </fieldset>
         )}
       </form>
+
+      <SearchHistory onPick={(picked) => setQ(picked)} />
 
       <p aria-live="polite" className="text-sm text-muted">
         {loading

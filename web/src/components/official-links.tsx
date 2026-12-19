@@ -25,7 +25,7 @@ export function OfficialIcon({ href, label, size = 28 }: { href: string; label: 
   const [failed, setFailed] = useState(false);
   return (
     <span
-      className="inline-flex shrink-0 items-center justify-center rounded-lg border border-line bg-white shadow-sm"
+      className="inline-flex shrink-0 items-center justify-center rounded-lg border border-line bg-canvas shadow-sm"
       style={{ width: size, height: size }}
     >
       {src && !failed ? (
@@ -55,7 +55,7 @@ export function OfficialLinks({ links, note }: { links: OfficialLink[]; note?: s
       <div className="mt-3 flex flex-wrap gap-2">
         {links.map((l) => (
           <a key={l.href + l.label} href={l.href} target="_blank" rel="noopener noreferrer"
-            className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-white py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent hover:shadow-card active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
+            className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-canvas py-1.5 pl-1.5 pr-3.5 text-sm font-semibold text-ink shadow-sm transition hover:border-accent hover:shadow-card active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-accent">
             <OfficialIcon href={l.href} label={l.label} />
             {l.label}
             <ExternalLink className="size-4 text-muted transition group-hover:text-accent" aria-hidden="true" />

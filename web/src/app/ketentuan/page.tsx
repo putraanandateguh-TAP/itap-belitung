@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ketentuan" },
   title: "Ketentuan Penggunaan",
   description: "Ketentuan penggunaan portal iTAP Belitung: akun, jual beli, kontribusi, dan poin.",
+  openGraph: { title: "Ketentuan Penggunaan · iTAP Belitung", description: "Ketentuan penggunaan portal iTAP Belitung: akun, jual beli, kontribusi, dan poin.", url: "/ketentuan" },
 };
 
 function sections(lang: "id" | "en") {

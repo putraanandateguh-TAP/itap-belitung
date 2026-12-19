@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/produk" },
   title: "Produk Digital iTAP",
   description: "Produk digital iTAP Belitung: Epic Video Generator, iTAP Kasir, ebook, dan paket prompt — katalog harga, pembelian via WhatsApp.",
+  openGraph: { title: "Produk Digital iTAP · iTAP Belitung", description: "Produk digital iTAP Belitung: Epic Video Generator, iTAP Kasir, ebook, dan paket prompt — katalog harga, pembelian via WhatsApp.", url: "/produk" },
 };
 
 export default async function ProdukPage() {
@@ -33,7 +34,7 @@ export default async function ProdukPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "produk.title")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "produk.title")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "produk.subtitle")}</p>
       </header>
 
@@ -93,6 +94,7 @@ export default async function ProdukPage() {
               alt="Poster kelas AI Content Creator iTAP"
               width={1672}
               height={941}
+              sizes="(max-width: 1024px) 100vw, 50vw"
               className="aspect-video w-full object-cover"
             />
             <div className="flex flex-col gap-2 p-4">
@@ -116,7 +118,7 @@ export default async function ProdukPage() {
                 </a>
                 <a
                   href="/jasa"
-                  className="inline-flex h-10 items-center justify-center rounded-md border border-line bg-canvas px-4 text-sm font-semibold text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-accent"
+                  className="inline-flex min-h-11 items-center justify-center rounded-md border border-line bg-canvas px-4 text-sm font-semibold text-ink hover:bg-surface-alt focus-visible:outline-2 focus-visible:outline-accent"
                 >
                   {t(lang, "produk.viewAllServices")}
                 </a>

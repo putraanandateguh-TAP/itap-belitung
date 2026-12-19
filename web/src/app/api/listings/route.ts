@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createListing, listListings, type ListingSort } from "@/lib/marketplace";
-import { checkRateLimit, errorToResponse, getSessionProfile, requireSession } from "@/lib/api";
+import { checkRateLimit, errorToResponse, requireSession } from "@/lib/api";
 import { listingSchema, parseJsonBody } from "@/lib/validation";
 import { isListingCategory } from "@/lib/listings";
 

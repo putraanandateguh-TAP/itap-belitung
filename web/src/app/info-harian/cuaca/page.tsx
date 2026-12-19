@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/info-harian/cuaca" },
   title: "Cuaca Belitung — Prakiraan BMKG",
   description: "Prakiraan cuaca BMKG per jam untuk Tanjung Pandan, Belitung.",
+  openGraph: { title: "Cuaca Belitung — Prakiraan BMKG · iTAP Belitung", description: "Prakiraan cuaca BMKG per jam untuk Tanjung Pandan, Belitung.", url: "/info-harian/cuaca" },
 };
 
 export default async function CuacaPage() {
@@ -22,7 +23,7 @@ export default async function CuacaPage() {
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "info.weatherTitle")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "info.weatherTitle")}</h1>
         <p className="mt-1 text-sm text-muted">{t(lang, "info.forecastSource")}</p>
         {snap && <DailyStamp fetchedAt={snap.fetched_at} asOfDate={snap.as_of} />}
       </header>

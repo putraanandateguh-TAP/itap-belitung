@@ -25,6 +25,9 @@ const csp = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
+  // Hanya production: naikkan subresource http ke https (gambar fallback
+  // penerbit http memang sudah di-auto-upgrade browser di halaman https).
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 const nextConfig: NextConfig = {
@@ -40,6 +43,10 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // geolocation=(self): /jual-beli/pasang memakai lokasi untuk titik listing.
           { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=(self), payment=(), usb=()" },
+          // HSTS tanpa includeSubDomains/preload (keputusan subdomain =
+          // pemilik); hanya dihormati browser lewat HTTPS.
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
         ],
       },
     ];
@@ -66,7 +73,8 @@ const nextConfig: NextConfig = {
   // punya halaman sendiri — pendaftaran ada di /masuk (mode "daftar").
   async redirects() {
     return [
-      { source: "/berita", destination: "/kanal/berita", permanent: true },
+      // /berita kini laman berita lengkap sendiri (19 Des 2026) —
+      // redirect lama ke /kanal/berita dihapus.
       { source: "/wisata", destination: "/kanal/wisata", permanent: true },
       { source: "/kuliner", destination: "/kanal/kuliner", permanent: true },
       { source: "/daftar", destination: "/masuk", permanent: true },
@@ -78,6 +86,20 @@ const nextConfig: NextConfig = {
       { source: "/u", destination: "/undangan", permanent: false },
       { source: "/u/:path*", destination: "/undangan", permanent: false },
       { source: "/undangan/:path+", destination: "/undangan", permanent: false },
+      // Halaman jualan situs statis lama (audit URL lama 19 Des 2026):
+      // tujuan terbukti ada di katalog seed /produk & /jasa. Sementara
+      // (307) — generator/kelas bisa jadi rute sendiri lagi nanti.
+      // Bentuk "/generator/" dst. dinormalkan Next (trailing slash)
+      // ke source tanpa slash di bawah ini.
+      { source: "/generator", destination: "/produk", permanent: false },
+      { source: "/paket-kreator", destination: "/produk", permanent: false },
+      { source: "/prompt-pack", destination: "/produk", permanent: false },
+      { source: "/iklan", destination: "/jasa", permanent: false },
+      { source: "/jasa-web", destination: "/jasa", permanent: false },
+      { source: "/jasa-chatbot", destination: "/jasa", permanent: false },
+      { source: "/kelas-ai", destination: "/jasa", permanent: false },
+      // Halaman privasi lama -> padanan web yang terbukti ada (308).
+      { source: "/privasi.html", destination: "/privasi", permanent: true },
       // Browser & crawler meminta /favicon.ico; ikon asli ada di /icon.png.
       { source: "/favicon.ico", destination: "/icon.png", permanent: true },
     ];

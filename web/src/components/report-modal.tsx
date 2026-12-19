@@ -144,7 +144,7 @@ export function ReportBlockModal({
               id="report-reason"
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              className="h-10 w-full rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
+              className="min-h-11 w-full rounded-md border border-line-input bg-canvas px-3 text-base text-ink focus:border-accent focus:outline-2 focus:outline-accent"
             >
               {REPORT_REASONS.map((r) => <option key={r} value={r}>{t(REPORT_REASON_KEYS[r])}</option>)}
             </select>

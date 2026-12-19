@@ -64,7 +64,7 @@ function LanguageChips({
             type="button"
             onClick={() => onChange(l.code)}
             aria-pressed={value === l.code}
-            className={`h-9 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${
+            className={`min-h-11 rounded-full border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${
               value === l.code
                 ? "border-accent bg-accent text-on-accent"
                 : "border-line bg-canvas text-ink hover:bg-surface"
@@ -227,7 +227,7 @@ export function TranslatorClient({ queue }: { queue: TranslationQueueItem[] }) {
             onClick={() => speech.toggle(SPEECH_LANG[from] ?? "id-ID")}
             disabled={!speech.supported || busy}
             aria-pressed={speech.listening}
-            className={`inline-flex h-10 items-center gap-2 rounded-md border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60 ${speech.listening ? "border-danger bg-surface text-danger" : "border-line bg-canvas text-ink hover:bg-surface"}`}
+            className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-60 ${speech.listening ? "border-danger bg-surface text-danger" : "border-line bg-canvas text-ink hover:bg-surface"}`}
           >
             {speech.listening ? <MicOff className="size-4" aria-hidden="true" /> : <Mic className="size-4" aria-hidden="true" />}
             {speech.listening ? t("ai.voiceStop") : speech.supported ? t("translator.voice") : t("ai.voiceUnsupportedShort")}
@@ -305,7 +305,7 @@ export function TranslatorClient({ queue }: { queue: TranslationQueueItem[] }) {
                     onClick={() => markFavorite(h)}
                     aria-pressed={h.favorite}
                     aria-label={h.favorite ? t("translator.unfavorite") : t("translator.favoriteBtn")}
-                    className={`inline-flex h-8 items-center gap-1 rounded-md border px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${
+                    className={`inline-flex min-h-11 items-center gap-1 rounded-md border px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${
                       h.favorite ? "border-accent bg-surface text-accent" : "border-line bg-canvas text-ink hover:bg-surface"
                     }`}
                   >
@@ -322,7 +322,7 @@ export function TranslatorClient({ queue }: { queue: TranslationQueueItem[] }) {
                       setResultSource(t("translator.historySource"));
                       window.scrollTo({ top: 0, behavior: "smooth" });
                     }}
-                    className="inline-flex h-8 items-center rounded-md px-2 text-sm font-semibold text-accent hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
+                    className="inline-flex min-h-11 items-center rounded-md px-2 text-sm font-semibold text-accent hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent"
                   >
                     {t("translator.reuse")}
                   </button>

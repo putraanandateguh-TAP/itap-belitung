@@ -65,7 +65,7 @@ export default function TersimpanPage() {
             role="tab"
             aria-selected={tab === v}
             onClick={() => setTab(v)}
-            className={`h-10 rounded-md px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${tab === v ? "bg-accent text-on-accent" : "border border-line bg-canvas text-ink hover:bg-surface"}`}
+            className={`min-h-11 rounded-md px-4 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent ${tab === v ? "bg-accent text-on-accent" : "border border-line bg-canvas text-ink hover:bg-surface"}`}
           >
             {label} ({v === "semua" ? items.length : items.filter((l) => l.bookmark_type === v).length})
           </button>

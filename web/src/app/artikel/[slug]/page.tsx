@@ -16,7 +16,9 @@ import { t } from "@/lib/i18n";
 import { CommentSection } from "./comments";
 import { ArticleContent } from "./article-content";
 import { JsonLd } from "@/components/json-ld";
-import { OfficialIcon } from "@/components/official-links";
+import { OfficialIcon, OfficialLinks } from "@/components/official-links";
+import { CHANNEL_GUIDES } from "@/lib/channel-guides";
+import { BookmarkButton } from "@/components/bookmark-button";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
@@ -111,6 +113,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <span aria-current="page">{categoryNameValue}</span>
       </nav>
 
+      <div className="mt-4">
+        <BookmarkButton slug={article.slug} title={article.title_id} channel={article.channel} />
+      </div>
+
       <ArticleContent
         article={article}
         categoryName={categoryNameValue}
@@ -146,6 +152,15 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           )}
         </p>
       </footer>
+
+      {CHANNEL_GUIDES[article.channel] && (
+        <div className="mt-6">
+          <OfficialLinks
+            links={CHANNEL_GUIDES[article.channel]!.dinas}
+            note={`Dinas dan instansi resmi terkait ${channelLabel(article.channel, lang)} — untuk info dan konfirmasi terbaru. Panduan lengkapnya ada di kanal ${channelLabel(article.channel, lang)} iTAP.`}
+          />
+        </div>
+      )}
 
       <CommentSection slug={article.slug} initialComments={comments} />
 

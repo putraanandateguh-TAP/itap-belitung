@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/budaya" },
   title: "Budaya Belitung",
   description: "Cerita budaya Belitung: upacara, tari & musik, lagu, kuliner tradisi, cerita rakyat, bahasa, dan sejarah timah.",
+  openGraph: { title: "Budaya Belitung · iTAP Belitung", description: "Cerita budaya Belitung: upacara, tari & musik, lagu, kuliner tradisi, cerita rakyat, bahasa, dan sejarah timah.", url: "/budaya" },
 };
 
 export default async function BudayaPage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
@@ -25,7 +26,7 @@ export default async function BudayaPage({ searchParams }: { searchParams: Promi
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "budaya.title")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "budaya.title")}</h1>
         <p className="mt-1 text-sm text-muted">
           {t(lang, "budaya.subtitle")}
         </p>
@@ -63,10 +64,10 @@ export default async function BudayaPage({ searchParams }: { searchParams: Promi
               : "iTAP tidak menerbitkan lirik yang belum terverifikasi. Tahu lagu Belitung, kisahnya, atau lirik terverifikasinya? Tulis sebagai kontributor supaya tab ini terisi karya warga yang nyata."}</p>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            <Link href="/budaya?category=tari_musik" className="inline-flex h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent">
+            <Link href="/budaya?category=tari_musik" className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-dark focus-visible:outline-2 focus-visible:outline-accent">
               {lang === "en" ? "Read: Seni Campak Belitung" : "Baca: Seni Campak Belitung"}
             </Link>
-            <Link href="/kontributor/tulis" className="inline-flex h-10 items-center rounded-md border border-line bg-canvas px-4 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
+            <Link href="/kontributor/tulis" className="inline-flex min-h-11 items-center rounded-md border border-line bg-canvas px-4 text-sm font-semibold text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-accent">
               {t(lang, "budaya.writeAsContributor")}
             </Link>
           </div>
@@ -99,7 +100,7 @@ export default async function BudayaPage({ searchParams }: { searchParams: Promi
                 </Link>
               </h2>
               <p className="line-clamp-3 text-sm text-muted">{s.body.split("\n\n")[0]}</p>
-              <Link href={`/budaya/${s.slug}`} className="mt-auto text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
+              <Link href={`/budaya/${s.slug}`} className="mt-auto inline-flex min-h-11 items-center text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-accent">
                 {t(lang, "budaya.readStory")}
               </Link>
               </div>

@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/lowongan" },
   title: "Lowongan Kerja Belitung",
   description: "Lowongan kerja di Belitung dan Bangka Belitung — dikumpulkan dari sumber publik, dengan tautan ke sumber asli.",
+  openGraph: { title: "Lowongan Kerja Belitung · iTAP Belitung", description: "Lowongan kerja di Belitung dan Bangka Belitung — dikumpulkan dari sumber publik, dengan tautan ke sumber asli.", url: "/lowongan" },
 };
 
 const REGIONS = JOB_REGIONS;
@@ -35,7 +36,7 @@ export default async function LowonganPage({
   return (
     <div className="flex flex-col gap-6 py-8">
       <header>
-        <h1 className="text-xl font-bold text-ink">{t(lang, "jobs.title")}</h1>
+        <h1 className="text-xl font-bold text-ink md:text-display">{t(lang, "jobs.title")}</h1>
         <p className="mt-1 text-sm text-muted">
           {t(lang, "jobs.subtitle", { count: jobs.length, updated })}
         </p>
@@ -46,11 +47,11 @@ export default async function LowonganPage({
       <form method="get" role="search" aria-label={t(lang, "jobs.searchAria")} className="flex flex-col gap-3 rounded-lg border border-line bg-canvas p-4 sm:flex-row sm:items-end">
         <div className="flex flex-1 flex-col gap-1">
           <label htmlFor="loker-q" className="text-sm font-semibold text-ink">{t(lang, "jobs.keyword")}</label>
-          <input id="loker-q" name="q" type="search" defaultValue={sp.q ?? ""} placeholder={t(lang, "jobs.keywordPlaceholder")} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base" />
+          <input id="loker-q" name="q" type="search" defaultValue={sp.q ?? ""} placeholder={t(lang, "jobs.keywordPlaceholder")} className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent" />
         </div>
         <div className="flex flex-col gap-1">
           <label htmlFor="loker-region" className="text-sm font-semibold text-ink">{t(lang, "jobs.region")}</label>
-          <select id="loker-region" name="region" defaultValue={sp.region ?? ""} className="h-10 rounded-md border border-line-input bg-canvas px-3 text-base">
+          <select id="loker-region" name="region" defaultValue={sp.region ?? ""} className="min-h-11 rounded-md border border-line-input bg-canvas px-3 text-base text-ink placeholder:text-muted focus:border-accent focus:outline-2 focus:outline-accent">
             <option value="">{t(lang, "jobs.allRegions")}</option>
             {REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
           </select>
@@ -62,7 +63,7 @@ export default async function LowonganPage({
         <EmptyState
           title={t(lang, "jobs.emptyTitle")}
           desc={t(lang, "jobs.emptyDesc")}
-          action={<Link href="/lowongan" className="inline-flex h-10 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent">{t(lang, "jobs.viewAll")}</Link>}
+          action={<Link href="/lowongan" className="inline-flex min-h-11 items-center rounded-md bg-accent px-4 text-sm font-semibold text-on-accent">{t(lang, "jobs.viewAll")}</Link>}
         />
       ) : (
         <ul className="grid gap-4 md:grid-cols-2">

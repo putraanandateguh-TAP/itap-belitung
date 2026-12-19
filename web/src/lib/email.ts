@@ -21,11 +21,19 @@ export async function sendEmail(input: SendEmailInput): Promise<{ sent: boolean;
   const key = process.env.RESEND_API_KEY;
   if (!key) return { sent: false, reason: "resend-not-configured" };
   const from = process.env.RESEND_FROM ?? "iTAP Belitung <noreply@itapbelitung.my.id>";
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: input.to, subject: input.subject, html: input.html, text: input.text }),
-  });
-  if (!res.ok) return { sent: false, reason: `resend-http-${res.status}` };
-  return { sent: true };
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      // Timeout keras: Resend menggantung tidak boleh menggantung pemanggil.
+      signal: AbortSignal.timeout(8000),
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from, to: input.to, subject: input.subject, html: input.html, text: input.text }),
+    });
+    if (!res.ok) return { sent: false, reason: `resend-http-${res.status}` };
+    return { sent: true };
+  } catch (e) {
+    // Kontrak jujur dipertahankan saat timeout/gangguan jaringan.
+    const timedOut = e instanceof Error && (e.name === "TimeoutError" || e.name === "AbortError");
+    return { sent: false, reason: timedOut ? "resend-timeout" : "resend-network-error" };
+  }
 }

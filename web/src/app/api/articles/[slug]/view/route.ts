@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getArticle, incrementArticleViews } from "@/lib/data";
+import { checkRateLimit } from "@/lib/api";
 
 // POST /api/articles/:slug/view — hitung 1 view artikel (sekali per sesi).
 // Dipanggil ReadMarker (client, saat artikel benar-benar tampil), BUKAN
@@ -12,6 +13,10 @@ import { getArticle, incrementArticleViews } from "@/lib/data";
 // juga memasangnya saat POST sukses) supaya kunjungan berikutnya tidak
 // menghitung ulang.
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }) {
+  // Anti inflasi view: longgar (IP bersama/NAT tetap bisa membaca banyak
+  // artikel), cookie sesi tetap lapis pertama.
+  const limited = checkRateLimit(req, "article-view", 120);
+  if (limited) return limited;
   const { slug } = await params;
   const name = `itap_read_${slug}`;
   const cookieHeader = req.headers.get("cookie") ?? "";

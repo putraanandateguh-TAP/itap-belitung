@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createReport } from "@/lib/marketplace";
-import { errorToResponse, requireSession } from "@/lib/api";
+import { checkRateLimit, errorToResponse, requireSession } from "@/lib/api";
 import { parseJsonBody } from "@/lib/validation";
 import { z } from "zod";
 
@@ -9,6 +9,8 @@ const schema = z.object({ reason: z.string().trim().min(3).max(1000) });
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const limited = checkRateLimit(req, "listing-report", 10);
+  if (limited) return limited;
   const s = await requireSession();
   if ("error" in s) return s.error;
   const parsed = await parseJsonBody(req, schema);

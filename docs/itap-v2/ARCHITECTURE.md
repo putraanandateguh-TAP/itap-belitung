@@ -66,7 +66,7 @@ wilayah — keputusan pemilik, belum dieksekusi.
 ## PWA
 
 `web/` **v2.1**: manifest (`web/public/manifest.webmanifest`, ikon
-192/512/maskable dari ikon existing) + service worker `web/public/sw.js`
+ikon existing 512/180) + service worker `web/public/sw.js`
 network-first untuk halaman publik, `/api/**` dan halaman pribadi tidak
 pernah di-cache, `offline.html` sebagai cadangan, update terkontrol lewat
 tombol muat ulang. Push notification **belum** ada (butuh VAPID/env +

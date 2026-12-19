@@ -29,7 +29,7 @@ didokumentasikan, tidak dihapus diam-diam.
 | Akun | ADA-web | `/masuk`, `/pengaturan`, `/verifikasi`, `/hapus-akun`, peran kontributor/redaksi | WhatsApp OTP belum aktif (503 fail-closed) |
 | Bahasa | ADA-web | ID/EN, `language-provider.tsx`, `lib/i18n.ts` | — |
 | Notifikasi | SEBAGIAN | Toggle in-app + tabel `devices`; **tanpa push**. Statis: Web Push penuh | Push cuaca/gempa hilang di web |
-| PWA/install/offline | ADA-web (v2.1) | Manifest + ikon 192/512/maskable, `sw.js` network-first halaman publik (`/api` + halaman pribadi tak pernah di-cache), `offline.html`, update via tombol muat ulang | Push belum; install/offline Android asli NOT TESTED |
+| PWA/install/offline | ADA-web (v2.1) | Manifest + ikon existing 512/180, `sw.js` network-first halaman publik (`/api` + halaman pribadi tak pernah di-cache), `offline.html`, update via tombol muat ulang | Push belum; install/offline Android asli NOT TESTED |
 | Marketplace/jual beli | ADA-web | `/jual-beli` CRUD, foto, chat realtime, moderasi, laporan, blokir | Gerbang email terverifikasi + setuju aturan |
 | Produk digital | ADA-web | `/produk` + aktivasi lisensi server-side; seksi produk beranda | Beli via WhatsApp; statis via Lynk/QRIS |
 | UMKM | SEBAGIAN | Jasa website UMKM di `/jasa`; tidak ada direktori UMKM | — |

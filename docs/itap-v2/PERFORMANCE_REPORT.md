@@ -56,7 +56,7 @@ fase berikutnya sebelum klaim performa apa pun.
 - **PWA**: service worker network-first halaman publik (selalu segar bila
   online, cache hanya cadangan offline), `/api` dan halaman pribadi tidak
   pernah di-cache — data harian tidak disajikan basi dari cache. Manifest
-  + ikon 192/512/maskable + `offline.html`.
+  + ikon existing 512/180 + `offline.html`.
 - **Responsive**: overflow horizontal 0 terukur di 360/390/1280/1440
   (QA `web/tests/qa-final.mjs`) dan 360–430 + 1280–1536 pada
   `RESPONSIVE_QA.md`; nav desktop 11/11 tanpa scroll tersembunyi.

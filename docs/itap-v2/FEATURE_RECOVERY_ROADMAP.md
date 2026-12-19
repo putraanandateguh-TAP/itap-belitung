@@ -52,7 +52,7 @@ Satu fitur bisa berstatus gabungan.
 | Bahasa ID/EN | WEB | `language-provider.tsx`, `lib/i18n.ts` | Tanpa hreflang |
 | Bookmark/tersimpan | WEB sebagian (+DB) | Tabel `bookmarks` **hanya `listing_id`** (skema+migrasi); `/akun/tersimpan`, `api/me/saved` | Bookmark artikel: klaim audit lama tidak terbukti di skema — perlu verifikasi UI; anggap **belum** untuk artikel sampai dibuktikan |
 | Riwayat pencarian | **WEB lokal v2.1** | `/cari` + `localStorage` perangkat, bisa dihapus; statis lama `itap_recent` | Sinkron akun belum |
-| PWA install/offline | **WEB v2.1** | Manifest + ikon 192/512/maskable, `sw.js` network-first halaman publik (`/api`+pribadi tak di-cache), `offline.html`, update tombol muat ulang | Push belum; Android asli/offline putus jaringan NOT TESTED |
+| PWA install/offline | **WEB v2.1** | Manifest + ikon existing 512/180, `sw.js` network-first halaman publik (`/api`+pribadi tak di-cache), `offline.html`, update tombol muat ulang | Push belum; Android asli/offline putus jaringan NOT TESTED |
 | Push notification web | **STATIS** (web BELUM) | Statis `push.js`+Edge `push-alert`+workflow 15 mnt, tabel lama `push_subscriptions/push_state`; web hanya toggle in-app `/pengaturan` + tabel `devices` (FCM token) tanpa pengirim | Lihat §3.2; butuh DB (subscription) + VAPID baru |
 | Push mobile | BELUM | `mobile/src/lib/devices.ts` komentar eksplisit; tak ada expo-notifications di `package.json` | Butuh Firebase/EAS — biaya/keputusan |
 | AI generator (Epic Video Generator+studio) | **STATIS** (+API kunci pembeli) | `generator/index.html`, `studio.html/js`, `lock.js` lisensi localStorage; web hanya katalog+lisensi, `/generator` 404 | Lihat §3.3 |
@@ -225,7 +225,7 @@ Biaya = layanan/uang (bukan jam kerja); usaha = S/M/L kasar.
 
 Sudah dikerjakan di branch `redesign/itap-v2` (belum merge/deploy):
 
-- **§3.1 PWA: SELESAI dasar** — manifest + ikon 192/512/maskable dari ikon
+- **§3.1 PWA: SELESAI dasar** — manifest + ikon existing 512/180 dari ikon
   existing, `sw.js` network-first halaman publik, `/api` dan halaman
   pribadi tidak pernah di-cache, `offline.html`, update terkontrol tombol
   muat ulang. Uji install Android asli + offline putus jaringan NOT TESTED.

@@ -152,7 +152,7 @@ persetujuan pemilik).
   (auth, ownership, validasi, rate limit; 503 jujur tanpa DB). Alasan bebas
   (`reason`) feedback belum tersimpan — butuh migrasi kolom, keputusan
   pemilik.
-- **PWA di `web/`**: manifest + ikon 192/512/maskable dari ikon existing,
+- **PWA di `web/`**: manifest + ikon existing /icon.png 512 + /apple-icon.png 180,
   `sw.js` network-first halaman publik, `/api` dan halaman pribadi tidak
   pernah di-cache, `offline.html`, update terkontrol lewat tombol muat
   ulang. Push notification belum ada (butuh VAPID/env).

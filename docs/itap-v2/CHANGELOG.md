@@ -38,7 +38,7 @@ Belum merge ke `main`, belum deploy production.
 - AI feedback + simpan itinerary: implementasi nyata (auth, ownership,
   validasi, rate limit; 503 jujur tanpa DB). `reason` feedback belum
   tersimpan — butuh migrasi kolom (keputusan pemilik).
-- PWA: manifest + ikon 192/512/maskable dari ikon existing, `sw.js`
+- PWA: manifest + ikon existing /icon.png 512 + /apple-icon.png 180, `sw.js`
   network-first halaman publik (`/api` + halaman pribadi tak pernah
   di-cache), `offline.html`, update terkontrol tombol muat ulang.
   Push notification belum (VAPID/env).

@@ -120,7 +120,7 @@ terverifikasi menyeluruh. Visual browser/Android asli: **NOT TESTED**.
   di `/`, `/cari`, `/info-harian` pada QA lokal v2.1 (setelah fix aria
   logo). Android asli dan Lighthouse tetap **NOT TESTED**.
 - **PWA**: manifest `theme_color` navy `#082c50`, `background_color`
-  `#faf6ee`, ikon 192/512/maskable dari ikon existing; `offline.html`
+  `#faf6ee`, ikon existing /icon.png 512 + /apple-icon.png 180; `offline.html`
   halaman cadangan; update service worker terkontrol lewat tombol muat
   ulang (bukan reload paksa).
 - Musik latar tetap dipertahankan utuh; QA v2.1 membuktikan

@@ -487,7 +487,7 @@ export default async function HomePage() {
             )}
           </InfoCard>
           <InfoCard icon={Siren} title={t(lang, "home.tileEmergency")} href="/info-harian/darurat" linkLabel={t(lang, "home.tileAllInfo")}>
-            <p className="text-xl font-extrabold tabular-nums text-ink">110 · 113 · 118</p>
+            <p className="text-xl font-extrabold tabular-nums text-ink">110 · 113 · 119</p>
             <p className="mt-1 text-sm text-muted">
               {lang === "en"
                 ? "Police, fire, and ambulance — plus daily info links."

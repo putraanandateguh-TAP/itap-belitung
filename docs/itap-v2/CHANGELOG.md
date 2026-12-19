@@ -30,10 +30,10 @@ Permintaan Teguh sesudah review screenshot final. Belum merge/deploy.
 - **Laman Berita** (`/berita`, redirect lama ke kanal dihapus):
   seluruh berita satu laman, filter sumber/kategori, kredit sumber +
   link sumber asli tiap berita, label agregasi media.
-- **Pelayanan Publik** (`/pelayanan-publik`): 33 layanan resmi kedua
+- **Pelayanan Publik** (`/pelayanan-publik`): 35 layanan resmi kedua
   kabupaten (Capil, DPMPTSP/OSS/NIB, koperasi-UMKM, pariwisata,
   pendidikan, kesehatan/RSUD, Dishub, BPBD, Samsat, pajak daerah,
-  sosial, perpustakaan/arsip, PPID/SIPPN/portal) berikon asli, alamat/
+  sosial, perpustakaan/arsip, PPID/SIPPN/portal, BeSAdu Belitung, SP4N-LAPOR! Beltim) berikon asli, alamat/
   jam/nomor hanya bila resmi, Maps kantor, kait dua arah ke direktori/
   UMKM/wisata/nomor penting. Samsat Manggar + jam dinas belum
   terverifikasi, dinyatakan apa adanya.

@@ -97,5 +97,5 @@ berbayar, migrasi kolom `reason` feedback, verifikasi env Vercel production
 |---|---|---|---|
 | Nomor Penting Belitung + Beltim | ADA-web | `/info-harian/darurat` + alias `/nomor-penting`, data `web/src/lib/important-numbers.ts` | Hanya nomor terverifikasi sumber resmi; celah dicatat di halaman |
 | Direktori Lokasi | ADA-web | `/direktori`, 52 entri `web/src/lib/directory-data.ts` | UMKM/geosite/wisata/tambang terverifikasi/kebun, 12 kecamatan, Maps + sumber |
-| Pelayanan Publik | ADA-web | `/pelayanan-publik`, 33 layanan `web/src/lib/public-services.ts` | Capil/perizinan-NIB/UMKM/wisata/kesehatan/pajak kedua kabupaten |
+| Pelayanan Publik | ADA-web | `/pelayanan-publik`, 35 layanan `web/src/lib/public-services.ts` | Capil/perizinan-NIB/UMKM/wisata/kesehatan/pajak kedua kabupaten |
 | Panduan kanal + link dinas | ADA-web | `web/src/lib/channel-guides.ts` di `/kanal/[channel]` + artikel | Budaya/sejarah/wisata/kuliner/legenda detail bersumber |
